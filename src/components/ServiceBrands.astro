@@ -19,16 +19,14 @@ const brands = [
 </section>
 
 <style>
-  .brands { padding-block: clamp(1.75rem, 3vw, 3rem); background: white; border-top: 1px solid var(--line); }
+  .brands { padding-block: clamp(1.75rem, 3vw, 3rem); background: white; }
   ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-  li + li { border-inline-start: 1px solid var(--line); }
   a { display: grid; justify-items: center; padding: .5rem; }
   a:hover { background: var(--paper); }
   .brand-mark { display: flex; align-items: center; justify-content: center; height: 2.75rem; }
   img { width: auto; height: auto; max-height: 100%; max-width: min(8.5rem, 100%); }
   @media (max-width: 600px) {
     ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; }
-    li:nth-child(odd) { border-inline-start: 0; }
     .brand-mark { height: 2.25rem; }
     img { max-width: min(6.5rem, 100%); }
   }

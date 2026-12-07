@@ -23,8 +23,8 @@
 .nowrap { white-space: nowrap; }
 
 /* Price board overlaps the lower edge of the hero. */
-.board { position: relative; z-index: 1; margin-top: clamp(-4.5rem, -5vw, -3rem); background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--brand); box-shadow: 0 24px 48px -28px #1d212538; }
-.board__title { position: absolute; top: -2.15rem; left: 0; padding: .45rem .9rem .35rem; border-radius: 4px 4px 0 0; color: #fff; background: var(--brand-fill); font-size: 1rem; letter-spacing: .02em; }
+.board { position: relative; z-index: 1; margin-top: clamp(-4.5rem, -5vw, -3rem); background: #fff; box-shadow: 0 24px 48px -28px #1d212538; }
+.board__title { position: absolute; bottom: 100%; left: 0; padding: .45rem .9rem .35rem; border-radius: 4px 4px 0 0; color: #fff; background: var(--brand-fill); font-size: 1rem; letter-spacing: .02em; }
 .board__list { display: grid; grid-template-columns: repeat(var(--board-cols, 7), minmax(0, 1fr)); }
 .board__list li + li { border-inline-start: 1px solid var(--line); }
 .board__list a { display: grid; gap: .45rem; height: 100%; padding: 1.15rem 1.1rem 1.25rem; text-decoration: none; transition: background-color .2s cubic-bezier(.16, 1, .3, 1); }
@@ -34,23 +34,19 @@
 .board__price { color: var(--brand-text); font: 700 clamp(1.7rem, 2.3vw, 2.15rem)/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .board__price small { color: var(--muted); font-size: .55em; font-weight: 600; }
 
-/* Services index. On desktop the five groups share row lines through subgrid:
-   headings line up, and a name that wraps makes its whole row taller instead of shifting one column. */
+/* Subgrid aligns the five categories, even when a heading or service name wraps. */
 .index { padding-block: clamp(4rem, 8vw, 7rem) clamp(3.5rem, 7vw, 6rem); }
 .index__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; }
 .index__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto repeat(var(--index-rows), auto); column-gap: clamp(1.25rem, 2.4vw, 2.25rem); margin-top: clamp(1.75rem, 3vw, 2.5rem); }
 .index__group { display: grid; grid-row: span calc(var(--index-rows) + 1); grid-template-rows: subgrid; }
 .index__group ul { display: grid; grid-row: span var(--index-rows); grid-template-rows: subgrid; }
-.index__group h3 { padding-top: .55rem; border-top: 3px solid var(--brand); font-size: 1.3rem; line-height: 1.1; }
-/* Group headings are links to the group on the services page. No underline (the owner found the block too busy with it):
-   the arrow on a tinted tile marks them as links, on hover the name turns orange and the tile fills. */
-.index__group h3 a { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; min-height: 2.75rem; padding-block: .35rem .7rem; color: var(--ink); text-decoration: none; }
-.index__group h3 .icon { flex: none; box-sizing: content-box; width: 1rem; height: 1rem; padding: .4rem; border-radius: var(--radius); color: var(--brand-text); background: var(--brand-tint); transition: translate .2s cubic-bezier(.16, 1, .3, 1), background-color .2s, color .2s; }
-.index__group h3 a:hover { color: var(--brand-text); }
-.index__group h3 a:hover .icon { translate: 3px 0; color: #fff; background: var(--brand-fill); }
-.index__group li { border-bottom: 1px solid var(--line); }
+.index__group h3 { margin-bottom: .35rem; font-size: 1.3rem; line-height: 1.1; }
+.index__group h3 a { display: flex; justify-content: space-between; align-items: center; gap: .55rem; min-height: 2.75rem; height: 100%; padding: .55rem .65rem; border-radius: var(--radius); background: var(--brand-tint); text-decoration: none; }
+.index__group h3 .icon { width: .95rem; height: .95rem; color: var(--brand-text); transition: translate .2s cubic-bezier(.16, 1, .3, 1); }
+.index__group h3 a:hover { color: var(--brand-text); background: #ffe4d5; }
+.index__group h3 a:hover .icon { translate: 3px 0; }
 .index__group li a { display: flex; align-items: flex-start; height: 100%; min-height: 2.75rem; padding-block: .62rem; line-height: 1.3; color: var(--ink); text-decoration: none; }
-.index__group li a:hover { color: var(--brand-text); text-decoration: underline; text-decoration-color: #e9a27e; }
+.index__group li a:hover { color: var(--brand-text); }
 .index__group a:focus-visible { outline-offset: 0; }
 
 /* About */
@@ -70,8 +66,7 @@
   .index__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 2rem; }
   .index__group { display: block; grid-row: auto; }
   .index__group ul { grid-row: auto; grid-template-rows: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); column-gap: 1.5rem; }
-  /* Full-width headings: the arrow tile follows the name instead of sitting at the far edge. */
-  .index__group h3 a { justify-content: flex-start; align-items: center; padding-block: .25rem .45rem; }
+  .index__group h3 a { width: fit-content; }
 }
 @media (max-width: 60rem) {
   /* The photo keeps its own aspect ratio and fades into the dark ground at its lower edge. */
@@ -80,7 +75,7 @@
   .hero__photo::after { background: linear-gradient(180deg, rgb(13 15 17 / .15) 0%, rgb(13 15 17 / .35) 45%, rgb(13 15 17 / .85) 72%, #0d0f11 100%); }
   .hero__copy { margin-top: -12vw; padding-block: 0 3rem; }
   .hero h1 { font-size: min(4.25rem, calc((100vw - clamp(32px, 8vw, 128px)) / 8.7)); }
-  .hero__facts { display: grid; gap: .4rem; margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid rgb(255 255 255 / .25); color: rgb(255 255 255 / .85); font-size: .95rem; }
+  .hero__facts { display: grid; gap: .4rem; margin-top: 1.75rem; color: rgb(255 255 255 / .85); font-size: .95rem; }
   .hero__facts li { display: flex; align-items: flex-start; gap: .55rem; }
   .hero__facts .icon { margin-top: .2rem; width: 1rem; height: 1rem; color: var(--brand); }
   .board { margin-top: 0; }
@@ -102,7 +97,6 @@
   .hero__actions .button { flex: 1 1 100%; }
   .hero__callback { margin-top: .35rem; }
   .board__title { position: static; display: block; border-radius: 0; padding: .7rem 1rem .6rem; }
-  .board { border-top: 0; }
   .board__list { grid-template-columns: minmax(0, 1fr); }
   .board__list li:nth-child(2) { border-top: 1px solid var(--line); }
   .board__list li + li { border-inline-start: 0; }

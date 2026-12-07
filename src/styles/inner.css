@@ -23,7 +23,6 @@
 
 .contact-card {
   --contact-bg: var(--mist);
-  --contact-border: var(--line);
   --contact-text: var(--ink);
   --contact-muted: var(--muted);
 
@@ -31,7 +30,6 @@
   grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
   gap: clamp(1.75rem, 4vw, 3.5rem);
   padding: clamp(1.35rem, 4vw, 3.5rem);
-  border-top: 4px solid var(--brand);
   background: var(--contact-bg);
   color: var(--contact-text);
 }
@@ -61,7 +59,17 @@
   white-space: nowrap;
 }
 
-.contact-details__email,
+.contact-details__email {
+  color: var(--brand-text);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-details__email:hover {
+  color: var(--brand-hover);
+}
+
 .callback__privacy {
   color: var(--contact-text);
   text-decoration: underline;
@@ -89,7 +97,6 @@
   flex-wrap: wrap;
   gap: 0.15rem 0.85rem;
   padding-block: 0.55rem;
-  border-block-start: 1px solid var(--contact-border);
 }
 
 .contact-hours dd {
@@ -99,7 +106,6 @@
 .callback {
   padding: clamp(1.25rem, 3vw, 2.25rem);
   background: #fff;
-  border: 1px solid var(--contact-border);
   border-radius: var(--radius);
 }
 

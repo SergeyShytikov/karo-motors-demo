@@ -6,15 +6,17 @@ import '../styles/home.css';
 
 const board = ['hu-au', 'inspektion', 'fahrzeugdiagnose', 'bremsenwechsel', 'klimawartung', 'reifenwechsel', 'scheibenwechsel']
   .map(id => serviceById(id))
+  // A price board lists only services with a published price; the rest read "auf Anfrage" under Leistungen.
+  .filter((service): service is typeof service & { price: number } => service.price !== null)
   .map(service => ({ ...service, label: service.id === 'reifenwechsel' ? 'Räderwechsel' : service.title }));
 const index = groups.map(group => ({ ...group, items: services.filter(service => service.group === group.id) }));
 const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entry => `${entry.short} ${entry.time}`);
 ---
-<Layout active="home" title="Ihre Meisterwerkstatt in Hennigsdorf" description="KaRo Motors in Hennigsdorf. Werkstattleistungen mit Einstiegspreisen, HU/AU mit der GTÜ vor Ort. Termin telefonisch vereinbaren.">
+<Layout active="home" title="Kfz-Meisterwerkstatt in Hennigsdorf" description="KaRo Motors in Hennigsdorf. Werkstattleistungen mit Einstiegspreisen, HU/AU mit der GTÜ vor Ort. Termin telefonisch vereinbaren.">
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero__grid">
     <div class="hero__copy">
-      <h1 id="hero-title"><span>Ihre Meisterwerkstatt</span> <em>in Hennigsdorf.</em></h1>
+      <h1 id="hero-title"><span>Kfz-Meisterwerkstatt</span> <em>in Hennigsdorf.</em></h1>
       <p class="hero__intro">{homeCopy.intro}</p>
       <div class="hero__actions">
         <a class="button primary hero__call" href={workshop.phoneHref}><Icon name="phone" />{workshop.phone}</a>
@@ -35,12 +37,12 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
 
   <section class="board wrap" aria-labelledby="board-title">
     <h2 id="board-title" class="board__title">Einstiegspreise</h2>
-    <ul class="board__list">
+    <ul class="board__list" style={`--board-cols: ${board.length}`}>
       {board.map(item => (
         <li>
           <a href={`/leistungen/#${item.id}`}>
             <span class="board__name">{item.label}</span>
-            <span class="board__price"><small>ab</small> {formatPrice(item.price!)}</span>
+            <span class="board__price"><small>ab</small> {formatPrice(item.price)}</span>
           </a>
         </li>
       ))}

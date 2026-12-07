@@ -10,6 +10,8 @@ interface Props {
   active?: string;
 }
 const { title, description, active } = Astro.props;
+// The home page says "Kfz-Meisterwerkstatt" in its H1, so the header label and the mobile strip appear only on other pages.
+const showTag = active !== 'home';
 const navigation = [
   { id: 'home', text: 'Startseite', url: '/' },
   { id: 'leistungen', text: 'Leistungen & Preise', url: '/leistungen/' },
@@ -42,9 +44,12 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
     </div>
     <header class="masthead">
       <div class="wrap masthead__inner">
-        <a class="brand" href="/" aria-label="KaRo Motors – Startseite">
-          <img src="/media/karo-logo.webp" width="450" height="258" alt="KaRo Motors, Kfz-Meisterbetrieb" />
-        </a>
+        <div class:list={['brand-lockup', { 'brand-lockup--tagged': showTag }]}>
+          <a class="brand" href="/" aria-label="KaRo Motors – Startseite">
+            <img src="/media/karo-logo.webp" width="326" height="191" alt="KaRo Motors" />
+          </a>
+          {showTag && <span class="brand-lockup__tag">Kfz-Meisterwerkstatt</span>}
+        </div>
         <a class="call-button" href={workshop.phoneHref}>
           <Icon name="phone" />
           <span class="call-button__number">{workshop.phone}</span>
@@ -69,6 +74,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
         </nav>
       </div>
     </header>
+    {showTag && <div class="brand-strip"><p class="wrap">Kfz-Meisterwerkstatt</p></div>}
     <main id="inhalt" tabindex="-1">
       <slot />
       {active && <ServiceBrands />}
@@ -90,7 +96,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
     <footer class="footer">
       <div class="wrap footer__grid">
         <div class="footer__brand">
-          <img src="/media/karo-logo.webp" width="450" height="258" alt="KaRo Motors" loading="lazy" />
+          <img src="/media/karo-logo.webp" width="326" height="191" alt="KaRo Motors" loading="lazy" />
           <p>Kfz-Meisterbetrieb in Hennigsdorf</p>
         </div>
         <div>

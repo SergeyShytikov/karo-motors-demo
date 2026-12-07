@@ -198,7 +198,7 @@ export const services: Service[] = [
     id: 'reifenwechsel',
     group: 'reifen',
     title: 'Reifenservice',
-    price: 10,
+    price: null,
     priceFor: 'Reifen- und Räderwechsel',
     summary: 'Räderwechsel zur Saison, Einlagerung und neue Reifen.',
     scope: [
@@ -211,8 +211,8 @@ export const services: Service[] = [
   {
     id: 'scheibenwechsel',
     group: 'glas-karosserie',
-    title: 'Scheibenwechsel',
-    price: 250,
+    title: 'Autoglas: Scheibe tauschen',
+    price: null,
     summary: 'Ist eine Scheibe gerissen oder gebrochen, tauschen wir Front-, Seiten- oder Heckscheibe aus.',
     scope: [
       'Aus- und Einbau der Scheibe',

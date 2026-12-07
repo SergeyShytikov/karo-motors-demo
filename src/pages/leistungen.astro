@@ -60,7 +60,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
                   </ul>
                 )}
                 {service.note && <p class="svc__note">{service.note}</p>}
-                {service.priceFor && <p class="svc__price-for">Der Einstiegspreis gilt für: {service.priceFor}.</p>}
+                {service.price !== null && service.priceFor && <p class="svc__price-for">Der Einstiegspreis gilt für: {service.priceFor}.</p>}
                 <div class="svc__actions">
                   <a class="button primary" href={callback(service.id)} aria-label={`Rückruf anfragen: ${service.title}`}>Rückruf anfragen</a>
                   <a class="text-link" href={workshop.phoneHref}><Icon name="phone" />Anrufen</a>

@@ -30,6 +30,10 @@ Die Fotos illustrieren die Demo. Die Startseite zeigt oben zwei Autos auf Hebeb�
 
 Für die Pexels-Bilder gilt die [Pexels-Lizenz](https://www.pexels.com/license/), für die Unsplash-Bilder die [Unsplash-Lizenz](https://unsplash.com/license).
 
+## Logo
+
+Das Logo in Kopf- und Fußzeile ist das eigene Logo der Werkstatt, die [PNG-Datei](https://karo-motors.com/wp-content/uploads/2023/07/LOGO-png.png) stammt von ihrer früheren Website.
+
 ## Schriften und Icons
 
 Barlow und Barlow Semi Condensed liegen als WOFF2 in `public/fonts/` und stehen unter der [SIL Open Font License](public/fonts/OFL-Barlow.txt). Die Icons sind SVG-Pfade nach [Lucide](https://lucide.dev/) (ISC-Lizenz). Farben und Schriftregeln stehen in [DESIGN.md](DESIGN.md).

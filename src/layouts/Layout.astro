@@ -78,7 +78,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
     <main id="inhalt" tabindex="-1">
       <slot />
       {active && <ServiceBrands />}
-      {active && active !== 'kontakt' && (
+      {active === 'home' && (
         <section class="visit" aria-labelledby="visit-title">
           <div class="wrap visit__inner">
             <div class="visit__lead">

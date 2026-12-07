@@ -36,7 +36,7 @@ Das Logo in Kopf- und Fußzeile ist das eigene Logo der Werkstatt, die [PNG-Date
 
 ## Schriften und Icons
 
-Barlow und Barlow Semi Condensed liegen als WOFF2 in `public/fonts/` und stehen unter der [SIL Open Font License](public/fonts/OFL-Barlow.txt). Die Icons sind SVG-Pfade nach [Lucide](https://lucide.dev/) (ISC-Lizenz). Farben und Schriftregeln stehen in [DESIGN.md](DESIGN.md).
+Barlow und Barlow Semi Condensed liegen als WOFF2 in `public/fonts/` und stehen unter der [SIL Open Font License](public/fonts/OFL-Barlow.txt). Die Linien-Icons stammen von [Lucide](https://lucide.dev/) (ISC-Lizenz). Das WhatsApp-Symbol stammt aus [Bootstrap Icons 1.13.1](https://github.com/twbs/icons/blob/v1.13.1/icons/whatsapp.svg). Die MIT-Lizenz steht in der SVG-Datei. Farben und Schriftregeln stehen in [DESIGN.md](DESIGN.md).
 
 ## Marken vor dem Footer
 

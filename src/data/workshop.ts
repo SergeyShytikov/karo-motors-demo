@@ -1,11 +1,13 @@
 const street = 'Philipp-Pforr-Straße 9A';
 const city = '16761 Hennigsdorf';
+const phoneNumber = '4917622355822';
 
 export const workshop = {
   name: 'KaRo Motors',
   owner: 'Roman Krich',
   phone: '+49 176 223 558 22',
-  phoneHref: 'tel:+4917622355822',
+  phoneHref: `tel:+${phoneNumber}`,
+  whatsappHref: `https://wa.me/${phoneNumber}`,
   email: 'info@karo-motors.com',
   street,
   city,

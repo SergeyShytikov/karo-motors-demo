@@ -50,11 +50,17 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
           </a>
           {showTag && <span class="brand-lockup__tag">Kfz-Meisterwerkstatt</span>}
         </div>
-        <a class="call-button" href={workshop.phoneHref}>
-          <Icon name="phone" />
-          <span class="call-button__number">{workshop.phone}</span>
-          <span class="call-button__short">Anrufen</span>
-        </a>
+        <div class="masthead__contact">
+          <a class="call-button" href={workshop.phoneHref}>
+            <Icon name="phone" />
+            <span class="call-button__number">{workshop.phone}</span>
+            <span class="call-button__short">Anrufen</span>
+          </a>
+          <a class="button secondary whatsapp-button" href={workshop.whatsappHref} rel="noreferrer" aria-label="WhatsApp-Chat öffnen">
+            <img src="/media/whatsapp.svg" alt="" width="20" height="20" />
+            <span>WhatsApp</span>
+          </a>
+        </div>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
           <Icon name="menu" class="menu-toggle__open" />
           <Icon name="close" class="menu-toggle__close" />

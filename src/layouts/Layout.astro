@@ -11,6 +11,7 @@ interface Props {
   active?: string;
 }
 const { title, description, active } = Astro.props;
+const showTag = active !== 'home';
 const navigation = [
   { id: 'home', text: 'Startseite', url: '/' },
   { id: 'leistungen', text: 'Leistungen & Preise', url: '/leistungen/' },
@@ -47,7 +48,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
           <a class="brand" href="/" aria-label="KaRo Motors – Startseite">
             <img src={headerLogo} width="326" height="191" alt="KaRo Motors" />
           </a>
-          <span class="brand-lockup__tag">Kfz-Meisterwerkstatt</span>
+          {showTag && <span class="brand-lockup__tag">Kfz-Meisterwerkstatt</span>}
         </div>
         <div class="masthead__contact">
           <a class="call-button" href={workshop.phoneHref}>
@@ -79,7 +80,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
         </nav>
       </div>
     </header>
-    <div class="brand-strip"><p class="wrap">Kfz-Meisterwerkstatt</p></div>
+    {showTag && <div class="brand-strip"><p class="wrap">Kfz-Meisterwerkstatt</p></div>}
     <main id="inhalt" tabindex="-1">
       <slot />
       {active && <ServiceBrands />}

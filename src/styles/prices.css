@@ -32,7 +32,7 @@
 
 @media (max-width: 60rem) {
   .svc-layout { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
-  .svc-aside { min-width: 0; position: sticky; top: var(--header-h); z-index: 2; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; margin-inline: calc(-1 * clamp(16px, 4vw, 64px)); padding-inline: clamp(16px, 4vw, 64px); background: #fffffff2; border-bottom: 1px solid var(--line); }
+  .svc-aside { min-width: 0; position: sticky; top: var(--header-h); z-index: 2; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; margin-inline: calc(-1 * var(--wrap-gutter)); padding-inline: var(--wrap-gutter); background: #fffffff2; border-bottom: 1px solid var(--line); }
   .svc-nav { min-width: 0; }
   .svc-nav ul { display: flex; gap: .5rem; overflow-x: auto; padding-block: .65rem; padding-inline-end: 1rem; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 1rem), transparent); }
   .svc-nav li { flex: none; max-inline-size: 100%; }

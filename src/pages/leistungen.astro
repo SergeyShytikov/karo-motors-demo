@@ -9,15 +9,15 @@ const sections = groups.map(group => ({ ...group, items: services.filter(service
 
 <Layout active="leistungen" title="Leistungen & Preise in Hennigsdorf" description="Leistungen und Einstiegspreise von KaRo Motors in Hennigsdorf: HU/AU mit der GTÜ, Inspektion, Diagnose, Bremsen, Fahrwerk, Reifen und mehr.">
   <header class="page-hero">
-    <div class="wrap page-hero__grid">
-      <div>
+    <picture class="page-hero__photo">
+      <source media="(max-width: 40rem)" srcset="/media/workshop-service-small.webp" width="760" height="506" />
+      <img src="/media/workshop-service.webp" alt="Beispielfoto: Auto mit geöffneter Motorhaube zwischen Werkstattgeräten" width="1536" height="1022" fetchpriority="high" />
+    </picture>
+    <div class="wrap page-hero__content">
+      <div class="page-hero__copy">
         <h1>Leistungen <em>&amp;&nbsp;Preise</em></h1>
         <p>Für den Preis Ihres Fahrzeugs rufen Sie uns an oder bitten Sie um einen Rückruf.</p>
       </div>
-      <picture class="page-hero__photo">
-        <source media="(max-width: 40rem)" srcset="/media/workshop-service-small.webp" width="760" height="506" />
-        <img src="/media/workshop-service.webp" alt="Beispielfoto: Auto mit geöffneter Motorhaube zwischen Werkstattgeräten" width="1536" height="1022" fetchpriority="high" />
-      </picture>
     </div>
   </header>
 

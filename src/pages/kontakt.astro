@@ -14,15 +14,15 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückruf a
   active="kontakt"
 >
   <header class="page-hero">
-    <div class="wrap page-hero__grid">
-      <div>
+    <picture class="page-hero__photo page-hero__photo--contact">
+      <source media="(max-width: 40rem)" srcset="/media/impact-wrench-small.webp" width="760" height="507" />
+      <img src="/media/impact-wrench.webp" alt="Beispielfoto: Schlagschrauber an der Radmutter eines Autoreifens" width="1536" height="1024" fetchpriority="high" />
+    </picture>
+    <div class="wrap page-hero__content">
+      <div class="page-hero__copy">
         <h1 id="contact-title">Kontakt <em>&amp;&nbsp;Anfahrt</em></h1>
         <p>Rufen Sie uns an, planen Sie die Route oder bitten Sie um einen Rückruf.</p>
       </div>
-      <picture class="page-hero__photo">
-        <source media="(max-width: 40rem)" srcset="/media/impact-wrench-small.webp" width="760" height="507" />
-        <img src="/media/impact-wrench.webp" alt="Beispielfoto: Schlagschrauber an der Radmutter eines Autoreifens" width="1536" height="1024" fetchpriority="high" />
-      </picture>
     </div>
   </header>
   <div class="inner-page">

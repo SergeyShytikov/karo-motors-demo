@@ -21,7 +21,7 @@
   --display: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
   --text: "Barlow", "Helvetica Neue", Arial, sans-serif;
   --radius: 6px;
-  --radius-lg: 14px;
+  --wrap-gutter: clamp(16px, 4vw, 64px);
   --header-h: 84px;
   color-scheme: light;
   font-family: var(--text);
@@ -53,7 +53,7 @@ button, a { touch-action: manipulation; }
 button { cursor: pointer; }
 img, svg { display: block; max-width: 100%; }
 .icon { width: 1.15em; height: 1.15em; flex: none; }
-.wrap { width: min(1320px, calc(100% - clamp(32px, 8vw, 128px))); margin-inline: auto; }
+.wrap { width: min(1320px, calc(100% - 2 * var(--wrap-gutter))); margin-inline: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Buttons */
@@ -131,11 +131,21 @@ img, svg { display: block; max-width: 100%; }
 .visit__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .visit :focus-visible { outline-color: #fff; }
 
-/* Page header with photo (services, contact) */
-.page-hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4.5vw, 4rem); padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+/* Services and contact share a full-width photo and a gradient behind the copy. */
+.page-hero { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #0d0f11; }
+.page-hero__content { display: flex; align-items: center; min-height: clamp(24rem, 34vw, 32rem); padding-block: 3rem; }
+.page-hero__copy { max-width: 37rem; }
+.page-hero__photo { position: absolute; inset: 0; z-index: -1; display: block; }
+.page-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 41%; }
+.page-hero__photo--contact img { object-position: center 56%; }
+.page-hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(13 15 17 / .90), rgb(13 15 17 / .79) 43%, rgb(13 15 17 / .10) 81%, transparent);
+}
 .page-hero h1 { font-size: clamp(2.75rem, 5vw, 4.7rem); }
-.page-hero p { max-width: 34rem; margin-top: 1.1rem; color: var(--muted); font-size: clamp(1.06rem, 1.25vw, 1.2rem); }
-.page-hero__photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 22rem; object-fit: cover; border-radius: var(--radius-lg); }
+.page-hero p { max-width: 34rem; margin-top: 1.1rem; color: #f0f0f0; font-size: clamp(1.06rem, 1.25vw, 1.2rem); }
 
 /* Footer */
 .footer { background: var(--mist); font-size: .95rem; }
@@ -215,12 +225,19 @@ img, svg { display: block; max-width: 100%; }
   .site-nav__contact .icon { margin-top: .2rem; color: var(--brand-text); }
   .site-nav__contact strong { color: var(--brand-text); font-weight: 600; }
   .visit__inner { flex-direction: column; align-items: stretch; }
-  .page-hero__grid { grid-template-columns: minmax(0, 1fr); padding-block: 1.75rem 1.5rem; }
+  .page-hero__photo { position: relative; }
+  .page-hero__photo img { height: auto; }
+  .page-hero__photo::after {
+    background: linear-gradient(180deg, transparent 35%, rgb(13 15 17 / .25) 51%, rgb(13 15 17 / .85) 76%, #0d0f11);
+  }
+  .page-hero__content { min-height: 0; margin-top: calc(-1 * clamp(3.75rem, 16vw, 8rem)); padding-block: 0 1.75rem; }
+  .page-hero h1 { font-size: clamp(2.5rem, 11vw, 4.7rem); }
+  .page-hero p { margin-top: .85rem; }
   .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__brand { grid-column: 1 / -1; }
 }
 @media (max-width: 40rem) {
-  .wrap { width: calc(100% - 32px); }
+  :root { --wrap-gutter: 16px; }
   .footer__grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .visit__actions .button { flex: 1 1 12rem; }
 }
@@ -238,4 +255,8 @@ img, svg { display: block; max-width: 100%; }
 @media print {
   .masthead { position: static; }
   .skip-link, .menu-toggle { display: none !important; }
+  .page-hero { color: var(--ink); background: white; }
+  .page-hero__photo { display: none; }
+  .page-hero__content { min-height: 0; margin-top: 0; padding-block: 1.75rem; }
+  .page-hero p { color: var(--muted); }
 }

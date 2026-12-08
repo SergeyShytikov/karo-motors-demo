@@ -1,26 +1,24 @@
 /* Hero: the workshop photo fills the section behind the copy. A dark overlay on the photo (::after) keeps the text readable:
    it stays at 82 % or more under the title, so --brand keeps 3:1 even over the white ceiling frames in the photo.
    Phones show the photo uncropped on top and the copy below it on the dark ground; the title overlaps the photo's lower edge. */
-.hero { position: relative; isolation: isolate; color: #fff; background: #0d0f11; }
+.hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: var(--hero-height); color: #fff; background: #0d0f11; }
 .hero__photo { position: absolute; inset: 0; z-index: -1; display: block; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; }
 .hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(13 15 17 / .88) 0%, rgb(13 15 17 / .82) 45%, rgb(13 15 17 / .25) 100%); }
-.hero__copy { max-width: 44rem; padding-block: clamp(3.5rem, 6.5vw, 6rem) clamp(7rem, 10vw, 9rem); }
+.hero__copy { max-width: 44rem; padding-block: 1.25rem 6rem; }
 /* "Kfz-Meisterwerkstatt" is about 8.2em wide in Barlow Semi Condensed 700. This size and the phone one (column / 8.7) keep it on one line. */
 .hero h1 { font-size: min(5vw, 4.7rem); }
 .hero h1 > span, .hero h1 em { display: block; white-space: nowrap; }
 .hero h1 > span { color: var(--brand); }
 .hero h1 em { color: #fff; }
-.hero__intro { max-width: 30rem; margin-top: 1.4rem; color: rgb(255 255 255 / .88); font-size: clamp(1.06rem, 1.25vw, 1.2rem); line-height: 1.5; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.hero__intro { max-width: 30rem; margin-top: 1rem; color: rgb(255 255 255 / .88); font-size: clamp(1.06rem, 1.25vw, 1.2rem); line-height: 1.5; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem; }
 .hero__call { font-size: 1.35rem; font-variant-numeric: tabular-nums; padding-inline: 1.4rem 1.6rem; }
 .hero .button.secondary { color: #fff; border-color: rgb(255 255 255 / .7); background: transparent; }
 .hero .button.secondary:hover { border-color: #fff; }
-.hero__callback { margin-top: .6rem; color: #fff; }
+.hero__callback { margin-top: .25rem; color: #fff; }
 .hero__callback:hover { color: #fff; }
 .hero :focus-visible { outline-color: #fff; }
-.hero__facts { display: none; }
-.nowrap { white-space: nowrap; }
 
 /* Price board overlaps the lower edge of the hero. */
 .board { position: relative; z-index: 1; margin-top: clamp(-4.5rem, -5vw, -3rem); background: #fff; box-shadow: 0 24px 48px -28px #1d212538; }
@@ -70,14 +68,12 @@
 }
 @media (max-width: 60rem) {
   /* The photo keeps its own aspect ratio and fades into the dark ground at its lower edge. */
+  .hero { display: block; min-height: 0; }
   .hero__photo { position: relative; }
   .hero__photo img { height: auto; }
   .hero__photo::after { background: linear-gradient(180deg, rgb(13 15 17 / .15) 0%, rgb(13 15 17 / .35) 45%, rgb(13 15 17 / .85) 72%, #0d0f11 100%); }
-  .hero__copy { margin-top: -12vw; padding-block: 0 3rem; }
+  .hero__copy { margin-top: -12vw; padding-block: 0 1.5rem; }
   .hero h1 { font-size: min(4.25rem, calc((100vw - clamp(32px, 8vw, 128px)) / 8.7)); }
-  .hero__facts { display: grid; gap: .4rem; margin-top: 1.75rem; color: rgb(255 255 255 / .85); font-size: .95rem; }
-  .hero__facts li { display: flex; align-items: flex-start; gap: .55rem; }
-  .hero__facts .icon { margin-top: .2rem; width: 1rem; height: 1rem; color: var(--brand); }
   .board { margin-top: 0; }
   .board__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .board__list li { border-top: 1px solid var(--line); }
@@ -91,11 +87,12 @@
   .index__more { display: none; }
   .index__group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
 }
+@media (40rem < width <= 60rem) {
+  .hero__copy { padding-block-end: 2.5rem; }
+}
 @media (max-width: 40rem) {
-  .hero__intro { margin-top: 1rem; }
-  .hero__actions { margin-top: 1.5rem; }
-  .hero__actions .button { flex: 1 1 100%; }
-  .hero__callback { margin-top: .35rem; }
+  .hero__actions { gap: .625rem; margin-top: 1.15rem; }
+  .hero__actions .button { flex: 1 1 auto; gap: .45rem; min-height: 2.75rem; padding: .5rem; font-size: 1.04rem; white-space: nowrap; }
   .board__title { position: static; display: block; border-radius: 0; padding: .7rem 1rem .6rem; }
   .board__list { grid-template-columns: minmax(0, 1fr); }
   .board__list li:nth-child(2) { border-top: 1px solid var(--line); }

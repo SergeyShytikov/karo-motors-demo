@@ -23,7 +23,6 @@ const index = groups.map(group => {
 });
 // Desktop columns share row lines, so the grid needs the longest list length.
 const indexRows = Math.max(...index.map(group => group.items.length));
-const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entry => `${entry.short} ${entry.time}`);
 ---
 <Layout active="home" title="Kfz-Meisterwerkstatt in Hennigsdorf" description="KaRo Motors in Hennigsdorf. Werkstattleistungen mit Einstiegspreisen, HU/AU mit der GTÜ vor Ort. Termin telefonisch vereinbaren.">
   <section class="hero" aria-labelledby="hero-title">
@@ -32,19 +31,15 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
       <img src="/media/workshop-lifts.webp" alt="Beispielfoto: Autos auf Hebebühnen in einer Kfz-Werkstatt" width="1536" height="930" fetchpriority="high" />
     </picture>
     <div class="wrap">
-    <div class="hero__copy">
-      <h1 id="hero-title"><span>Kfz-Meisterwerkstatt</span> <em>in Hennigsdorf.</em></h1>
-      <p class="hero__intro">{homeCopy.intro}</p>
-      <div class="hero__actions">
-        <a class="button primary hero__call" href={workshop.phoneHref}><Icon name="phone" />{workshop.phone}</a>
-        <a class="button secondary" href={workshop.routeUrl} rel="noreferrer"><Icon name="route" />Route planen</a>
+      <div class="hero__copy">
+        <h1 id="hero-title"><span>Kfz-Meisterwerkstatt</span> <em>in Hennigsdorf.</em></h1>
+        <p class="hero__intro">{homeCopy.intro}</p>
+        <div class="hero__actions">
+          <a class="button primary hero__call" href={workshop.phoneHref}><Icon name="phone" />{workshop.phone}</a>
+          <a class="button secondary" href={workshop.routeUrl} rel="noreferrer"><Icon name="route" />Route planen</a>
+        </div>
+        <a class="text-link hero__callback" href="/kontakt/#rueckruf">Rückruf anfragen <Icon name="arrow" /></a>
       </div>
-      <a class="text-link hero__callback" href="/kontakt/#rueckruf">Rückruf anfragen <Icon name="arrow" /></a>
-      <ul class="hero__facts">
-        <li><Icon name="pin" />{workshop.street}, {workshop.city}</li>
-        <li><Icon name="clock" /><span><span class="nowrap">{hoursShort[0]}</span> · <span class="nowrap">{hoursShort[1]}</span></span></li>
-      </ul>
-    </div>
     </div>
   </section>
 

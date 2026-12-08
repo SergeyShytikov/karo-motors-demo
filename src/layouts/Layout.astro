@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import headerLogo from '../../public/media/karo-logo.webp?inline';
 import { workshop } from '../data/workshop';
 import Icon from '../components/Icon.astro';
 import ServiceBrands from '../components/ServiceBrands.astro';
@@ -10,8 +11,6 @@ interface Props {
   active?: string;
 }
 const { title, description, active } = Astro.props;
-// The home page says "Kfz-Meisterwerkstatt" in its H1, so the header label and the mobile strip appear only on other pages.
-const showTag = active !== 'home';
 const navigation = [
   { id: 'home', text: 'Startseite', url: '/' },
   { id: 'leistungen', text: 'Leistungen & Preise', url: '/leistungen/' },
@@ -44,11 +43,11 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
     </div>
     <header class="masthead">
       <div class="wrap masthead__inner">
-        <div class:list={['brand-lockup', { 'brand-lockup--tagged': showTag }]}>
+        <div class="brand-lockup">
           <a class="brand" href="/" aria-label="KaRo Motors – Startseite">
-            <img src="/media/karo-logo.webp" width="326" height="191" alt="KaRo Motors" />
+            <img src={headerLogo} width="326" height="191" alt="KaRo Motors" />
           </a>
-          {showTag && <span class="brand-lockup__tag">Kfz-Meisterwerkstatt</span>}
+          <span class="brand-lockup__tag">Kfz-Meisterwerkstatt</span>
         </div>
         <div class="masthead__contact">
           <a class="call-button" href={workshop.phoneHref}>
@@ -80,7 +79,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
         </nav>
       </div>
     </header>
-    {showTag && <div class="brand-strip"><p class="wrap">Kfz-Meisterwerkstatt</p></div>}
+    <div class="brand-strip"><p class="wrap">Kfz-Meisterwerkstatt</p></div>
     <main id="inhalt" tabindex="-1">
       <slot />
       {active && <ServiceBrands />}

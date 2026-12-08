@@ -68,15 +68,65 @@ const sections = groups.map(group => ({ ...group, items: services.filter(service
 
   <script is:inline>
     (() => {
-      const all = () => document.querySelectorAll('details.svc');
+      const catalog = document.querySelector('.svc-groups');
+      const navigation = document.querySelector('.svc-nav ul');
+      const groups = Array.from(navigation.querySelectorAll('a'), link => ({
+        link,
+        section: document.getElementById(link.hash.slice(1)),
+      }));
+      let activeLink = null;
+      let navigationWidth = 0;
+      let pendingFrame = 0;
+
+      const updateActiveGroup = () => {
+        pendingFrame = 0;
+        // Use the same offset that keeps anchor targets below the sticky navigation.
+        const root = document.documentElement;
+        const scrollPadding = getComputedStyle(root).scrollPaddingTop;
+        const readingLine = parseFloat(scrollPadding) + 8;
+        // On tall screens the last group can be visible without reaching the reading line.
+        const remainingScroll = root.scrollHeight - innerHeight - scrollY;
+        const cutoff = scrollY > 0 && remainingScroll <= 16 ? innerHeight : readingLine;
+        let nextLink = null;
+        if (catalog.getBoundingClientRect().bottom > readingLine) {
+          for (const { link, section } of groups) {
+            if (section.getBoundingClientRect().top > cutoff) break;
+            nextLink = link;
+          }
+        }
+
+        const width = navigation.clientWidth;
+        if (activeLink === nextLink && navigationWidth === width) return;
+        activeLink?.removeAttribute('aria-current');
+        nextLink?.setAttribute('aria-current', 'location');
+        activeLink = nextLink;
+        navigationWidth = width;
+
+        if (activeLink && navigation.scrollWidth > width) {
+          const linkBounds = activeLink.getBoundingClientRect();
+          const navBounds = navigation.getBoundingClientRect();
+          navigation.scrollLeft += linkBounds.left + linkBounds.width / 2 - navBounds.left - width / 2;
+        }
+      };
+
+      const scheduleActiveGroup = () => {
+        if (!pendingFrame) pendingFrame = requestAnimationFrame(updateActiveGroup);
+      };
+
       const openTarget = () => {
         const id = decodeURIComponent(location.hash.slice(1));
         const target = id && document.getElementById(id);
         if (target instanceof HTMLDetailsElement) target.open = true;
       };
+
+      addEventListener('scroll', scheduleActiveGroup, { passive: true });
+      addEventListener('resize', scheduleActiveGroup);
+      addEventListener('pageshow', scheduleActiveGroup);
+      catalog.addEventListener('toggle', scheduleActiveGroup, { capture: true });
+      scheduleActiveGroup();
       openTarget();
       addEventListener('hashchange', openTarget);
-      addEventListener('beforeprint', () => all().forEach(entry => { entry.open = true; }));
+      addEventListener('beforeprint', () => catalog.querySelectorAll('details').forEach(entry => { entry.open = true; }));
     })();
   </script>
 </Layout>

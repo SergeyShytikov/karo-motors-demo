@@ -1,15 +1,18 @@
-// Use explicit relative links so the demo opens both on a host and from Finder.
+// Keep links relative to the build. Finder needs filenames, GitHub Pages uses directory URLs.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const output = fileURLToPath(new URL('../dist/', import.meta.url));
+const onPages = process.env.DEMO_HOST === 'github-pages';
 
 function relativeUrl(url, file) {
   if (!url.startsWith('/') || url.startsWith('//')) return url;
   const [, pathname, suffix] = url.match(/^([^?#]*)(.*)$/s);
-  const target = pathname.endsWith('/') ? pathname + 'index.html' : pathname;
-  return path.relative(path.dirname(file), path.join(output, target)) + suffix;
+  const isPage = pathname.endsWith('/');
+  const target = isPage && !onPages ? pathname + 'index.html' : pathname;
+  const relative = path.relative(path.dirname(file), path.join(output, target));
+  return (isPage && onPages ? `${relative || '.'}/` : relative) + suffix;
 }
 
 for (const entry of await readdir(output, { recursive: true, withFileTypes: true })) {

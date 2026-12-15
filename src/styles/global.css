@@ -13,9 +13,6 @@
   --brand-text: #c23d00;
   --brand-hover: #b33800;
   --brand-tint: #fff1e8;
-  /* WhatsApp brand green with --ink text/icon (8.2:1) and dark green for links on light grounds (6.3:1 on --mist). */
-  --whatsapp: #25d366;
-  --whatsapp-hover: #1ebe5d;
   --whatsapp-text: #146642;
   --whatsapp-text-hover: #0f5134;
   --ink: #1d2125;
@@ -122,9 +119,7 @@ img, svg { display: block; max-width: 100%; }
 .call-button:hover { background: var(--brand-hover); }
 .call-button .icon { width: 1.05rem; height: 1.05rem; }
 .call-button__short { display: none; }
-.whatsapp-button { min-height: 3rem; padding: .55rem .85rem; color: var(--ink); background: var(--whatsapp); font-size: 1.05rem; }
-.whatsapp-button:hover { background: var(--whatsapp-hover); }
-.whatsapp-button img { width: 1.25rem; height: 1.25rem; }
+.whatsapp-button { min-height: 3rem; padding: .55rem .8rem; gap: .4rem; font-size: 1.05rem; }
 .menu-toggle { display: none; }
 .menu-toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

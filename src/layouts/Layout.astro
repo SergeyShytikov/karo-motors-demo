@@ -109,7 +109,9 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
         <div>
           <h2>Kontakt</h2>
           <p><a href={workshop.phoneHref}>{workshop.phone}</a><br /><a href={`mailto:${workshop.email}`}>{workshop.email}</a></p>
-          <a class="footer__action footer__action--whatsapp" href={workshop.whatsappHref} rel="noreferrer">WhatsApp</a>
+          <a class="footer__whatsapp" href={workshop.whatsappHref} rel="noreferrer" aria-label="WhatsApp-Chat öffnen">
+            <img src="/media/whatsapp.svg" alt="" width="24" height="24" />
+          </a>
         </div>
         <div>
           <h2>Adresse</h2>

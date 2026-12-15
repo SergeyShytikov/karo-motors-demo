@@ -13,8 +13,6 @@
   --brand-text: #c23d00;
   --brand-hover: #b33800;
   --brand-tint: #fff1e8;
-  --whatsapp-text: #146642;
-  --whatsapp-text-hover: #0f5134;
   --ink: #1d2125;
   --muted: #565c64;
   --line: #e2e5e9;
@@ -159,8 +157,9 @@ img, svg { display: block; max-width: 100%; }
 .footer a { color: var(--brand-text); font-weight: 600; text-decoration: none; }
 .footer a:hover { color: var(--brand-hover); }
 .footer__action { display: inline-block; margin-top: .35rem; }
-.footer a.footer__action--whatsapp { color: var(--whatsapp-text); }
-.footer a.footer__action--whatsapp:hover { color: var(--whatsapp-text-hover); }
+.footer__whatsapp { display: block; width: fit-content; padding: 10px; margin-inline-start: -10px; }
+.footer__whatsapp img { filter: brightness(.96); }
+.footer__whatsapp:hover img { filter: brightness(.8); }
 .footer__hours div { display: grid; grid-template-columns: 3.4rem 1fr; font-variant-numeric: tabular-nums; }
 .footer__hours dd { color: var(--muted); }
 .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.1rem 1.6rem; color: var(--muted); font-size: .875rem; }

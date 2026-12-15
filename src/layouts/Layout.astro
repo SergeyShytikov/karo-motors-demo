@@ -3,6 +3,7 @@ import '../styles/global.css';
 import headerLogo from '../../public/media/karo-logo.webp?inline';
 import { workshop } from '../data/workshop';
 import Icon from '../components/Icon.astro';
+import RouteLabel from '../components/RouteLabel.astro';
 import ServiceBrands from '../components/ServiceBrands.astro';
 
 interface Props {
@@ -56,7 +57,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
             <span class="call-button__number">{workshop.phone}</span>
             <span class="call-button__short">Anrufen</span>
           </a>
-          <a class="button secondary whatsapp-button" href={workshop.whatsappHref} rel="noreferrer" aria-label="WhatsApp-Chat öffnen">
+          <a class="button whatsapp-button" href={workshop.whatsappHref} rel="noreferrer" aria-label="WhatsApp-Chat öffnen">
             <img src="/media/whatsapp.svg" alt="" width="20" height="20" />
             <span>WhatsApp</span>
           </a>
@@ -73,7 +74,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
             ))}
           </ul>
           <div class="site-nav__contact">
-            <a href={workshop.routeUrl} rel="noreferrer"><Icon name="pin" /><span>{workshop.street}<br />{workshop.city}<br /><strong>Route planen</strong></span></a>
+            <a href={workshop.routeUrl} rel="noreferrer"><Icon name="pin" /><span>{workshop.street}<br />{workshop.city}<br /><strong><RouteLabel /></strong></span></a>
             <a href="/kontakt/#oeffnungszeiten"><Icon name="clock" /><span>{hoursShort.map(line => <>{line}<br /></>)}</span></a>
             <a href={`mailto:${workshop.email}`}><Icon name="mail" /><span>{workshop.email}</span></a>
           </div>
@@ -92,7 +93,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
               <a class="visit__phone" href={workshop.phoneHref}>{workshop.phone}</a>
             </div>
             <div class="visit__actions">
-              <a class="button on-brand" href={workshop.routeUrl} rel="noreferrer"><Icon name="route" />Route planen</a>
+              <a class="button on-brand" href={workshop.routeUrl} rel="noreferrer"><RouteLabel /></a>
               <a class="button on-brand-outline" href="/kontakt/#rueckruf">Rückruf anfragen</a>
             </div>
           </div>
@@ -108,11 +109,12 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
         <div>
           <h2>Kontakt</h2>
           <p><a href={workshop.phoneHref}>{workshop.phone}</a><br /><a href={`mailto:${workshop.email}`}>{workshop.email}</a></p>
+          <a class="footer__action footer__action--whatsapp" href={workshop.whatsappHref} rel="noreferrer">WhatsApp</a>
         </div>
         <div>
           <h2>Adresse</h2>
           <address>{workshop.street}<br />{workshop.city}</address>
-          <a class="footer__route" href={workshop.routeUrl} rel="noreferrer">Route planen</a>
+          <a class="footer__action" href={workshop.routeUrl} rel="noreferrer"><RouteLabel /></a>
         </div>
         <div>
           <h2>Öffnungszeiten</h2>

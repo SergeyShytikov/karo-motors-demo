@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import RouteLabel from '../components/RouteLabel.astro';
 import { services, workshop } from '../data/workshop';
 import '../styles/inner.css';
 
@@ -40,7 +41,7 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückruf a
             <h2 id="contact-address-title" class="contact-sub">Adresse</h2>
             <address>{workshop.street}<br />{workshop.city}</address>
             <a class="button secondary" href={workshop.routeUrl} rel="noreferrer">
-              <Icon name="route" />Route planen
+              <RouteLabel />
             </a>
           </section>
 

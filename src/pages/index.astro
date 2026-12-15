@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import RouteLabel from '../components/RouteLabel.astro';
 import { workshop, services, groups, homeCopy, serviceById, formatPrice, phoneServicesPerGroup } from '../data/workshop';
 import '../styles/home.css';
 
 // The board columns are narrow, so some services get a shorter label there.
 const boardLabels: Record<string, string> = { 'hu-au': 'HU/AU', reifenwechsel: 'Räderwechsel' };
-const board = ['hu-au', 'inspektion', 'fahrzeugdiagnose', 'bremsenwechsel', 'klimawartung', 'reifenwechsel', 'scheibenwechsel']
+const board = ['hu-au', 'inspektion', 'reifenwechsel', 'bremsenwechsel', 'oelwechsel', 'fahrzeugdiagnose', 'klimawartung']
   .map(id => serviceById(id))
   // A price board lists only services with a published price; the rest read "auf Anfrage" under Leistungen.
   .filter((service): service is typeof service & { price: number } => service.price !== null)
@@ -36,7 +37,7 @@ const indexRows = Math.max(...index.map(group => group.items.length));
         <p class="hero__intro">{homeCopy.intro}</p>
         <div class="hero__actions">
           <a class="button primary hero__call" href={workshop.phoneHref}><Icon name="phone" />{workshop.phone}</a>
-          <a class="button secondary" href={workshop.routeUrl} rel="noreferrer"><Icon name="route" />Route planen</a>
+          <a class="button secondary" href={workshop.routeUrl} rel="noreferrer"><RouteLabel /></a>
         </div>
         <a class="text-link hero__callback" href="/kontakt/#rueckruf">Rückruf anfragen <Icon name="arrow" /></a>
       </div>

@@ -1,7 +1,7 @@
 ---
 // Outline icons drawn on a 24px grid. Paths follow Lucide (lucide.dev, ISC license).
 interface Props {
-  name: 'phone' | 'pin' | 'clock' | 'arrow' | 'mail' | 'route' | 'menu' | 'close' | 'chevron';
+  name: 'phone' | 'pin' | 'clock' | 'arrow' | 'mail' | 'menu' | 'close' | 'chevron';
   class?: string;
 }
 const { name, class: className } = Astro.props;
@@ -12,7 +12,6 @@ const { name, class: className } = Astro.props;
   {name === 'clock' && <><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></>}
   {name === 'arrow' && <path d="M5 12h14M12 5l7 7-7 7" />}
   {name === 'mail' && <><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></>}
-  {name === 'route' && <path d="M3 11 22 2l-9 19-2-8-8-2Z" />}
   {name === 'menu' && <path d="M4 6h16M4 12h16M4 18h16" />}
   {name === 'close' && <path d="M18 6 6 18M6 6l12 12" />}
   {name === 'chevron' && <path d="m6 9 6 6 6-6" />}

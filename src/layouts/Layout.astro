@@ -78,6 +78,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
             <a href={workshop.routeUrl} rel="noreferrer"><Icon name="pin" /><span>{workshop.street}<br />{workshop.city}<br /><strong><RouteLabel /></strong></span></a>
             <a href="/kontakt/#oeffnungszeiten"><Icon name="clock" /><span>{hoursShort.map(line => <>{line}<br /></>)}</span></a>
             <a href={`mailto:${workshop.email}`}><Icon name="mail" /><span>{workshop.email}</span></a>
+            <a href={workshop.instagramUrl} rel="noreferrer"><img class="site-nav__social-icon" src="/media/instagram.svg" alt="" width="20" height="20" /><span>Instagram · {workshop.instagramHandle}</span></a>
           </div>
         </nav>
       </div>
@@ -110,9 +111,14 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
         <div>
           <h2>Kontakt</h2>
           <p><a href={workshop.phoneHref}>{workshop.phone}</a><br /><a href={`mailto:${workshop.email}`}>{workshop.email}</a></p>
-          <a class="footer__whatsapp" href={workshop.whatsappHref} rel="noreferrer" aria-label="WhatsApp-Chat öffnen">
-            <img src="/media/whatsapp.svg" alt="" width="24" height="24" />
-          </a>
+          <div class="footer__social">
+            <a class="footer__social-link" href={workshop.whatsappHref} rel="noreferrer" aria-label="WhatsApp-Chat öffnen">
+              <img src="/media/whatsapp.svg" alt="" width="24" height="24" />
+            </a>
+            <a class="footer__social-link" href={workshop.instagramUrl} rel="noreferrer" aria-label={`KaRo Motors auf Instagram (${workshop.instagramHandle})`}>
+              <img src="/media/instagram.svg" alt="" width="24" height="24" />
+            </a>
+          </div>
         </div>
         <div>
           <h2>Adresse</h2>

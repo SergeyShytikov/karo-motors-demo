@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import RouteLabel from '../components/RouteLabel.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
 import { services, workshop, jobKey } from '../data/workshop';
 import '../styles/inner.css';
 
@@ -34,7 +35,13 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückruf a
           <section aria-labelledby="contact-direct-title">
             <h2 id="contact-direct-title">Werkstatt erreichen</h2>
             <a class="button primary contact-details__phone" href={workshop.phoneHref}><Icon name="phone" />{workshop.phone}</a>
-            <a class="contact-details__email" href={emailHref}>{workshop.email}</a>
+            <div class="contact-details__links">
+              <a class="contact-details__email" href={emailHref}>{workshop.email}</a>
+              <a class="contact-details__instagram" href={workshop.instagramUrl} rel="noreferrer">
+                <img src="/media/instagram.svg" alt="" width="20" height="20" />
+                <span>Instagram ({workshop.instagramHandle})</span>
+              </a>
+            </div>
           </section>
 
           <section id="anfahrt" aria-labelledby="contact-address-title">
@@ -44,6 +51,8 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückruf a
               <RouteLabel />
             </a>
           </section>
+
+          <GoogleReviews compact />
 
           <section id="oeffnungszeiten" aria-labelledby="contact-hours-title">
             <h2 id="contact-hours-title" class="contact-sub">Öffnungszeiten</h2>

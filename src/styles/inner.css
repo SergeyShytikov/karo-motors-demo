@@ -59,6 +59,12 @@
   white-space: nowrap;
 }
 
+.contact-details__links {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+}
+
 .contact-details__email {
   color: var(--brand-text);
   font-weight: 600;
@@ -66,8 +72,25 @@
   overflow-wrap: anywhere;
 }
 
-.contact-details__email:hover {
+.contact-details__email:hover,
+.contact-details__instagram:hover {
   color: var(--brand-hover);
+}
+
+.contact-details__instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  color: var(--brand-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-details__instagram img {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
 }
 
 .callback__privacy {

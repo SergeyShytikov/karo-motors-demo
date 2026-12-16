@@ -8,15 +8,24 @@ export const workshop = {
   phone: '+49 176 223 558 22',
   phoneHref: `tel:+${phoneNumber}`,
   whatsappHref: `https://wa.me/${phoneNumber}`,
+  instagramHandle: '@karo_motors',
+  instagramUrl: 'https://www.instagram.com/karo_motors/',
   email: 'info@karo-motors.com',
   street,
   city,
   hours: [
-    { days: 'Montag–Freitag', short: 'Mo–Fr', time: '09:00–19:00' },
-    { days: 'Samstag', short: 'Sa', time: '10:00–16:00' },
+    { days: 'Montag–Freitag', short: 'Mo–Fr', time: '09:00–18:00' },
+    { days: 'Samstag', short: 'Sa', time: '10:00–14:00' },
     { days: 'Sonntag', short: 'So', time: 'Geschlossen' },
   ],
   routeUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${street}, ${city}`)}`,
+  reviews: {
+    rating: '4,9',
+    stars: 5,
+    count: 279,
+    checkedDate: '16.12.2026',
+    url: 'https://www.google.com/maps/place//data=!4m4!3m3!1s0x47a8ff8a1beb2ce1:0xf94f8814878878e2!9m1!1b1?hl=de',
+  },
 };
 
 export const homeCopy = {

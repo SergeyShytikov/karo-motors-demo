@@ -42,9 +42,9 @@ Das Logo in Kopf- und Fußzeile ist das eigene Logo der Werkstatt, die [PNG-Date
 
 ## Schriften und Icons
 
-Barlow und Barlow Semi Condensed liegen als WOFF2 in `public/fonts/` und stehen unter der [SIL Open Font License](public/fonts/OFL-Barlow.txt). Die zweifarbigen Piktogramme in [ServiceIcon.astro](src/components/ServiceIcon.astro) sind eigene Entwürfe. Die übrigen Linien-Icons stammen von [Lucide](https://lucide.dev/) (ISC-Lizenz). Das WhatsApp-Symbol stammt aus [Bootstrap Icons 1.13.1](https://github.com/twbs/icons/blob/v1.13.1/icons/whatsapp.svg). Die MIT-Lizenz steht in der SVG-Datei. Farben und Schriftregeln stehen in [DESIGN.md](DESIGN.md).
+Barlow und Barlow Semi Condensed liegen als WOFF2 in `public/fonts/` und stehen unter der [SIL Open Font License](public/fonts/OFL-Barlow.txt). Die zweifarbigen Piktogramme in [ServiceIcon.astro](src/components/ServiceIcon.astro) sind eigene Entwürfe. Die übrigen Linien-Icons stammen von [Lucide](https://lucide.dev/) (ISC-Lizenz). Das WhatsApp-Symbol und das Instagram-Symbol stammen aus [Bootstrap Icons 1.13.1](https://github.com/twbs/icons/tree/v1.13.1/icons) (`whatsapp.svg`, `instagram.svg`). Die MIT-Lizenz steht in beiden SVG-Dateien. Farben und Schriftregeln stehen in [DESIGN.md](DESIGN.md).
 
-Das [Google-Maps-Symbol](https://www.gstatic.com/images/branding/product/2x/maps_48dp.png) neben „Route planen“ wird lokal aus `public/media/google-maps.png` geladen. Erst ein Klick öffnet Google Maps.
+Das [Google-Maps-Symbol](https://www.gstatic.com/images/branding/product/2x/maps_48dp.png) neben „Route planen“ und bei den Bewertungen wird lokal aus `public/media/google-maps.png` geladen. Bewertungsdurchschnitt, Anzahl und Stand liegen lokal in [workshop.ts](src/data/workshop.ts). Erst ein Klick öffnet Google Maps oder Instagram.
 
 ## Marken vor dem Footer
 

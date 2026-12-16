@@ -29,6 +29,7 @@ const groups = home
     </ul>
   </section>
 )}
+<slot />
 <section class:list={['directory', 'wrap', { 'directory--catalog': !home }]} aria-labelledby="directory-title">
   {home ? (
     <div class="directory__head">

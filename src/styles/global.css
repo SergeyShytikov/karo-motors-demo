@@ -23,7 +23,7 @@
   --radius: 6px;
   --wrap-gutter: clamp(16px, 4vw, 64px);
   --header-h: 84px;
-  --hero-height: clamp(26rem, 35vw, 33rem);
+  --hero-height: clamp(28.5rem, 35vw, 33rem);
   color-scheme: light;
   font-family: var(--text);
   color: var(--ink);
@@ -131,7 +131,7 @@ img, svg { display: block; max-width: 100%; }
 .visit__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .visit :focus-visible { outline-color: #fff; }
 
-/* Services and contact share a full-width photo and a gradient behind the copy. */
+/* One frame for the homepage, services and contact. */
 .page-hero { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #0d0f11; }
 .page-hero__content { display: flex; align-items: center; min-height: var(--hero-height); padding-block: 3rem; }
 .page-hero__copy { max-width: 37rem; }
@@ -146,6 +146,15 @@ img, svg { display: block; max-width: 100%; }
 }
 .page-hero h1 { font-size: clamp(2.75rem, 5vw, 4.7rem); }
 .page-hero p { max-width: 34rem; margin-top: 1.1rem; color: #f0f0f0; font-size: clamp(1.06rem, 1.25vw, 1.2rem); }
+.services-hero p { font-size: 1rem; }
+@media (width > 60rem) {
+  /* Show the open bonnet and the floor, fading the left edge into the text area. */
+  .services-hero .page-hero__photo { left: auto; width: min(80%, 75rem); }
+  .services-hero .page-hero__photo img { object-position: center 22%; }
+  .services-hero .page-hero__photo::after {
+    background: linear-gradient(90deg, #0d0f11, rgb(13 15 17 / .82) 23%, rgb(13 15 17 / .1) 54%, transparent);
+  }
+}
 
 /* Footer */
 .footer { background: var(--mist); font-size: .95rem; }
@@ -184,7 +193,7 @@ img, svg { display: block; max-width: 100%; }
   .brand-lockup__tag { font-size: inherit; line-height: 1.1; }
 }
 @media (max-width: 60rem) {
-  :root { --header-h: 76px; }
+  :root { --header-h: 76px; --hero-height: calc(60vw + 14.5rem); }
   .topbar { display: none; }
   .masthead__inner { gap: .6rem; }
   /* The logo can shrink to keep both contact links and the menu in one row. */
@@ -228,12 +237,12 @@ img, svg { display: block; max-width: 100%; }
   .site-nav__contact .icon { margin-top: .2rem; color: var(--brand-text); }
   .site-nav__contact strong { color: var(--brand-text); font-weight: 600; }
   .visit__inner { flex-direction: column; align-items: stretch; }
-  .page-hero__photo { position: relative; }
+  .page-hero__photo { bottom: auto; }
   .page-hero__photo img { height: auto; }
   .page-hero__photo::after {
-    background: linear-gradient(180deg, transparent 35%, rgb(13 15 17 / .25) 51%, rgb(13 15 17 / .85) 76%, #0d0f11);
+    background: linear-gradient(180deg, transparent 44%, rgb(13 15 17 / .15) 58%, rgb(13 15 17 / .65) 80%, #0d0f11);
   }
-  .page-hero__content { min-height: 0; margin-top: calc(-1 * clamp(3.75rem, 16vw, 8rem)); padding-block: 0 1.75rem; }
+  .page-hero__content { padding-block: 62vw 1.75rem; }
   .page-hero h1 { font-size: clamp(2.5rem, 11vw, 4.7rem); }
   .page-hero p { margin-top: .85rem; }
   .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

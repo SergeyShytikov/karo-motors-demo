@@ -7,12 +7,12 @@ import { workshop, homeCopy } from '../data/workshop';
 import '../styles/home.css';
 ---
 <Layout active="home" title="Kfz-Meisterwerkstatt in Hennigsdorf" description="KaRo Motors in Hennigsdorf. HU/AU mit der GTÜ vor Ort, Reifenservice, Wartung und Reparaturen. Termin telefonisch vereinbaren.">
-  <section class="hero" aria-labelledby="hero-title">
-    <picture class="hero__photo">
+  <section class="page-hero hero" aria-labelledby="hero-title">
+    <picture class="page-hero__photo">
       <source media="(max-width: 40rem)" srcset="/media/workshop-lifts-small.webp" width="760" height="422" />
       <img src="/media/workshop-lifts.webp" alt="Beispielfoto: Autos auf Hebebühnen in einer Kfz-Werkstatt" width="1536" height="930" fetchpriority="high" />
     </picture>
-    <div class="wrap">
+    <div class="wrap page-hero__content">
       <div class="hero__copy">
         <h1 id="hero-title"><span>Kfz-Meisterwerkstatt</span> <em>in Hennigsdorf.</em></h1>
         <p class="hero__intro">{homeCopy.intro}</p>

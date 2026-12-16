@@ -1,5 +1,5 @@
 ---
-import { featured, further, services, serviceUrl } from '../data/workshop';
+import { featured, further, serviceGroups, services, serviceUrl } from '../data/workshop';
 import Icon from './Icon.astro';
 import ServiceIcon from './ServiceIcon.astro';
 import ExamplePrice from './ExamplePrice.astro';
@@ -9,7 +9,9 @@ interface Props {
   home?: boolean;
 }
 const { home = false } = Astro.props;
-const entries = home ? further : services;
+const groups = home
+  ? [further]
+  : serviceGroups.map(group => services.filter(service => service.group === group));
 ---
 {home && (
   <section class="board wrap" aria-labelledby="board-title">
@@ -20,7 +22,6 @@ const entries = home ? further : services;
           <a id={service.id} href={serviceUrl(service.id)}>
             <ServiceIcon name={service.id} />
             <span class="service-name">{service.title}</span>
-            <span class="job-label">{service.priceLabel ?? service.jobs[0].name}</span>
             <ExamplePrice price={service.jobs[0].price} />
           </a>
         </li>
@@ -28,7 +29,7 @@ const entries = home ? further : services;
     </ul>
   </section>
 )}
-<section class="directory wrap" aria-labelledby="directory-title">
+<section class:list={['directory', 'wrap', { 'directory--catalog': !home }]} aria-labelledby="directory-title">
   {home ? (
     <div class="directory__head">
       <h2 id="directory-title">Weitere Services</h2>
@@ -37,19 +38,21 @@ const entries = home ? further : services;
   ) : (
     <h2 id="directory-title" class="visually-hidden">Alle Services</h2>
   )}
-  <ul class:list={['directory__list', { 'directory__list--compact': home }]}>
-    {entries.map(service => (
-      <li>
-        <a id={service.id} href={serviceUrl(service.id)}>
-          <ServiceIcon name={service.id} />
-          <span class="directory__label">
-            <span class="service-name">{service.title}</span>
-            {!home && <span class="job-label">{service.priceLabel ?? service.jobs[0].name}</span>}
-          </span>
-          {!home && <ExamplePrice price={service.jobs[0].price} />}
-          <Icon name="arrow" />
-        </a>
-      </li>
-    ))}
-  </ul>
+  {groups.map(entries => (
+    <ul class:list={['directory__list', { 'directory__list--compact': home }]}>
+      {entries.map(service => (
+        <li>
+          <a id={service.id} href={serviceUrl(service.id)}>
+            <ServiceIcon name={service.id} />
+            <span class="directory__label">
+              <span class="service-name">{service.title}</span>
+              {!home && <span class="job-label">{service.priceLabel ?? service.jobs[0].name}</span>}
+            </span>
+            {!home && <ExamplePrice price={service.jobs[0].price} />}
+            <Icon name="arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  ))}
 </section>

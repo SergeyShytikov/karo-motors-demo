@@ -35,8 +35,11 @@ export type Job = {
   id?: string;
 };
 
+export const serviceGroups = ['wartung', 'fahrwerk', 'antrieb', 'elektrik', 'karosserie'] as const;
+
 export type Service = {
   id: string;
+  group: (typeof serviceGroups)[number];
   title: string;
   priceLabel?: string;
   summary: string;
@@ -48,6 +51,7 @@ export type Service = {
 export const services: Service[] = [
   {
     id: 'hu-au',
+    group: 'wartung',
     title: 'HU/AU',
     priceLabel: 'Pkw inkl. Prüfgebühr',
     summary: 'Ein Prüfingenieur der GTÜ nimmt die Hauptuntersuchung bei uns in Hennigsdorf ab. Auf Wunsch schauen wir uns Ihr Auto schon vor dem Prüftermin an.',
@@ -64,6 +68,7 @@ export const services: Service[] = [
   },
   {
     id: 'reifenwechsel',
+    group: 'fahrwerk',
     title: 'Reifenservice',
     priceLabel: '4 Räder inkl. Wuchten',
     summary: 'Sind Ihre Sommer- oder Winterreifen schon auf Felgen? Dann brauchen Sie einen Räderwechsel. Bringen Sie Reifen ohne Felgen mit, wählen Sie die Reifenmontage.',
@@ -83,6 +88,7 @@ export const services: Service[] = [
   },
   {
     id: 'oelwechsel',
+    group: 'wartung',
     title: 'Ölwechsel',
     priceLabel: 'Inkl. Motoröl und Filter',
     summary: 'Welches Öl Ihr Motor braucht und wie viel hineinpasst, hängt vom Fahrzeug ab. Wir prüfen die Herstellerfreigabe vor dem Wechsel.',
@@ -96,6 +102,7 @@ export const services: Service[] = [
   },
   {
     id: 'bremsenwechsel',
+    group: 'fahrwerk',
     title: 'Bremsen',
     priceLabel: 'Beläge vorn inkl. Einbau',
     summary: 'Quietscht oder schleift es beim Bremsen? Wir sehen nach, wie weit Beläge und Scheiben abgenutzt sind und welche Teile gewechselt werden müssen.',
@@ -113,6 +120,7 @@ export const services: Service[] = [
   },
   {
     id: 'inspektion',
+    group: 'wartung',
     title: 'Inspektion',
     priceLabel: 'Klein, mit Ölwechsel',
     summary: 'Der Wartungsplan, der Kilometerstand und der letzte Service bestimmen, welche Arbeiten jetzt fällig sind. Bringen Sie bitte Ihr Serviceheft mit, falls vorhanden.',
@@ -126,6 +134,7 @@ export const services: Service[] = [
   },
   {
     id: 'klimawartung',
+    group: 'wartung',
     title: 'Klimaservice',
     summary: 'Die Anlage kühlt kaum oder aus der Lüftung kommt ein muffiger Geruch? Wir prüfen, ob eine Wartung genügt oder ob die Anlage undicht ist.',
     scope: [
@@ -141,6 +150,7 @@ export const services: Service[] = [
   },
   {
     id: 'fahrzeugdiagnose',
+    group: 'elektrik',
     title: 'Fahrzeugdiagnose',
     summary: 'Eine Warnlampe leuchtet? Wir lesen die Fehlercodes aus und erklären Ihnen, was sie bedeuten. Ob zum Beispiel ein Sensor defekt oder nur ein Stecker lose ist, zeigt sich oft erst bei der weiteren Prüfung.',
     scope: [
@@ -156,6 +166,7 @@ export const services: Service[] = [
   },
   {
     id: 'batterie',
+    group: 'elektrik',
     title: 'Starterbatterie',
     summary: 'Dreht der Anlasser nur langsam? Wir prüfen, ob die 12-Volt-Batterie noch genügend Leistung für den nächsten Start hat.',
     scope: ['Ladezustand und Startleistung testen', 'Anschlüsse auf festen Sitz und Korrosion prüfen', 'Bei Bedarf eine passende Ersatzbatterie mit Ihnen auswählen'],
@@ -163,6 +174,7 @@ export const services: Service[] = [
   },
   {
     id: 'beleuchtung',
+    group: 'elektrik',
     title: 'Beleuchtung',
     summary: 'Ein Scheinwerfer fällt aus oder das Bremslicht bleibt dunkel? Wir prüfen die betroffene Leuchte und die Stromversorgung.',
     scope: ['Abblendlicht, Fernlicht und Blinker prüfen', 'Rückleuchten und Bremslicht kontrollieren', 'Defekte Leuchtmittel je nach Bauart wechseln'],
@@ -170,6 +182,7 @@ export const services: Service[] = [
   },
   {
     id: 'winter-check',
+    group: 'wartung',
     title: 'Winter-Check',
     summary: 'Vor dem ersten Frost prüfen wir, ob Ihr Auto zuverlässig startet, die Scheiben frei werden und der Frostschutz ausreicht.',
     scope: ['Batterie und Licht testen', 'Heizung, Gebläse, Scheibenwischer und Waschanlage prüfen', 'Frostschutz im Kühlmittel und Waschwasser messen', 'Bremsen, Reifendruck und Profil kontrollieren'],
@@ -177,6 +190,7 @@ export const services: Service[] = [
   },
   {
     id: 'fahrwerk',
+    group: 'fahrwerk',
     title: 'Fahrwerk',
     priceLabel: 'Erstprüfung, 30 Min.',
     summary: 'Poltert es auf Kopfsteinpflaster oder schwingt das Fahrzeug nach? Wir suchen nach Spiel in der Radaufhängung und prüfen die Stoßdämpfer.',
@@ -185,6 +199,7 @@ export const services: Service[] = [
   },
   {
     id: 'federn',
+    group: 'fahrwerk',
     title: 'Fahrwerksfedern',
     summary: 'Steht eine Seite des Autos tiefer als die andere? Eine gebrochene Feder ist oft erst auf der Hebebühne zu erkennen.',
     scope: ['Federn und Federsitze auf Bruch und Korrosion prüfen', 'Zustand der gegenüberliegenden Feder beurteilen', 'Wechsel an der betroffenen Achse mit Ihnen abstimmen'],
@@ -192,6 +207,7 @@ export const services: Service[] = [
   },
   {
     id: 'achsvermessung',
+    group: 'fahrwerk',
     title: 'Achsvermessung',
     summary: 'Steht das Lenkrad bei Geradeausfahrt schief oder nutzen sich die Reifen einseitig ab? Wir vergleichen die Stellung der Räder mit den Sollwerten Ihres Fahrzeugs.',
     scope: ['Reifen und Fahrwerk vor der Messung prüfen', 'Achsgeometrie messen und Abweichungen erklären', 'Spur bei Bedarf und nach Rücksprache einstellen'],
@@ -199,6 +215,7 @@ export const services: Service[] = [
   },
   {
     id: 'lenkung',
+    group: 'fahrwerk',
     title: 'Lenkung',
     priceLabel: 'Erstprüfung, 30 Min.',
     summary: 'Hat das Lenkrad Spiel oder geht es beim Einparken ungewöhnlich schwer? Wir prüfen die mechanischen Teile und die Lenkunterstützung.',
@@ -207,6 +224,7 @@ export const services: Service[] = [
   },
   {
     id: 'motor',
+    group: 'antrieb',
     title: 'Motorreparatur',
     priceLabel: 'Nur Motordiagnose',
     summary: 'Der Motor läuft unruhig, verliert Öl oder braucht plötzlich mehr Kühlmittel? Beschreiben Sie uns, wann das Problem auftritt. Das hilft bei der Fehlersuche.',
@@ -215,6 +233,7 @@ export const services: Service[] = [
   },
   {
     id: 'getriebe',
+    group: 'antrieb',
     title: 'Getriebe',
     priceLabel: 'Erstprüfung, 30 Min.',
     summary: 'Ein Gang lässt sich schwer einlegen oder das Getriebe macht Geräusche? Wir prüfen, woher die Schaltprobleme kommen.',
@@ -226,6 +245,7 @@ export const services: Service[] = [
   },
   {
     id: 'kupplung',
+    group: 'antrieb',
     title: 'Kupplung',
     priceLabel: 'Wechsel ohne Teile',
     summary: 'Steigt die Drehzahl beim Beschleunigen, ohne dass der Wagen schneller wird? Wir prüfen, ob die Kupplung rutscht oder die Betätigung klemmt.',
@@ -234,6 +254,7 @@ export const services: Service[] = [
   },
   {
     id: 'zahnriemen',
+    group: 'antrieb',
     title: 'Zahnriemen',
     priceLabel: 'Wechsel ohne Teile',
     summary: 'Wann der Zahnriemen fällig ist, hängt von Motor, Alter und Laufleistung ab. Wir gleichen diese Angaben mit dem Wartungsplan ab.',
@@ -242,6 +263,7 @@ export const services: Service[] = [
   },
   {
     id: 'wasserpumpe',
+    group: 'antrieb',
     title: 'Wasserpumpe',
     summary: 'Sinkt der Kühlmittelstand, prüfen wir, ob die Wasserpumpe undicht ist oder an einer anderen Stelle Kühlmittel austritt.',
     scope: ['Wasserpumpe und Anschlüsse auf Undichtigkeiten prüfen', 'Defekte Pumpe ersetzen und passendes Kühlmittel auffüllen', 'Kühlsystem entlüften und auf Dichtheit prüfen'],
@@ -249,6 +271,7 @@ export const services: Service[] = [
   },
   {
     id: 'auspuff',
+    group: 'antrieb',
     title: 'Auspuff',
     priceLabel: 'Sichtprüfung, 15 Min.',
     summary: 'Der Auspuff klappert oder ist lauter als sonst? Auf der Hebebühne sehen wir, ob eine Halterung lose oder ein Rohr undicht ist.',
@@ -257,6 +280,7 @@ export const services: Service[] = [
   },
   {
     id: 'scheibenwechsel',
+    group: 'karosserie',
     title: 'Autoglas',
     summary: 'Bei einem Steinschlag entscheiden Lage, Größe und Tiefe des Schadens, ob sich die Frontscheibe reparieren lässt oder ein Austausch nötig ist.',
     scope: ['Schaden begutachten und Reparaturmöglichkeit prüfen', 'Geeignete Steinschläge in der Frontscheibe reparieren', 'Beschädigte Front-, Seiten- oder Heckscheibe bei Bedarf ersetzen', 'Eine vorgeschriebene Kalibrierung der Frontkamera vorab mit Ihnen abstimmen'],
@@ -267,6 +291,7 @@ export const services: Service[] = [
   },
   {
     id: 'smart-repair',
+    group: 'karosserie',
     title: 'Smart Repair',
     summary: 'Eine kleine Delle in der Tür oder ein oberflächlicher Kratzer? Wir schauen uns die Stelle an und prüfen, ob sich der Schaden punktuell beheben lässt.',
     scope: ['Größe, Tiefe und Lage der betroffenen Stelle prüfen', 'Mit Ihnen besprechen, welche lokale Ausbesserung möglich ist', 'Kleine Schäden nach Absprache ausbessern'],
@@ -274,6 +299,7 @@ export const services: Service[] = [
   },
   {
     id: 'abschleppen',
+    group: 'karosserie',
     title: 'Abschleppen über Partner',
     summary: 'Ihr Auto ist nicht mehr fahrbereit? Ein externer Abschleppdienst kann es zu uns in die Werkstatt bringen.',
     scope: ['Abholort, Termin und Transportkosten direkt mit dem Abschlepppartner klären', 'Fahrzeugannahme mit unserer Werkstatt abstimmen', 'Fehlersuche und Reparatur bei uns separat vereinbaren'],

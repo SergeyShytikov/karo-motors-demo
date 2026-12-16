@@ -1,0 +1,20 @@
+---
+interface Props {
+  price: number | null;
+}
+const { price } = Astro.props;
+---
+{price === null ? (
+  <span class="by-request">Auf Anfrage</span>
+) : (
+  <span class="example-price">
+    <small>Musterpreis</small>
+    <strong>{price}&nbsp;€</strong>
+  </span>
+)}
+<style>
+  .example-price { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+  small { font: 500 .875rem/1.35 var(--text); color: var(--muted); }
+  strong { font: 700 1.8rem/1.1 var(--display); font-variant-numeric: tabular-nums; color: var(--brand-text); }
+  .by-request { color: var(--muted); font-weight: 600; font-size: .95rem; }
+</style>

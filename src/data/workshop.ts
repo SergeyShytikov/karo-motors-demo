@@ -25,308 +25,255 @@ export const homeCopy = {
   aboutBody: 'Wir warten und reparieren Fahrzeuge in der Philipp-Pforr-Straße 9A. Unser Kfz-Meisterbetrieb ist in der Handwerksrolle der Handwerkskammer Potsdam eingetragen.',
 };
 
-export type GroupId = 'pruefung' | 'bremsen-fahrwerk' | 'motor-antrieb' | 'reifen' | 'glas-karosserie';
-
-// The home page overview shows at most this many services per group on phones; the services page lists all.
-export const phoneServicesPerGroup = 4;
-
-// featured: services listed first in the home page overview, in this order. On phones only the first
-// phoneServicesPerGroup are shown, so a group with more services needs this list. Ids must belong to the group.
-export const groups: { id: GroupId; title: string; featured?: string[] }[] = [
-  { id: 'pruefung', title: 'Prüfung & Wartung', featured: ['hu-au', 'inspektion', 'oelwechsel', 'fahrzeugdiagnose'] },
-  { id: 'bremsen-fahrwerk', title: 'Bremsen, Fahrwerk & Lenkung' },
-  { id: 'reifen', title: 'Reifen & Räder' },
-  { id: 'motor-antrieb', title: 'Motor & Antrieb', featured: ['zahnriemen', 'kupplung', 'motor', 'getriebe'] },
-  { id: 'glas-karosserie', title: 'Glas, Karosserie & Abschleppen' },
-];
+// Demo only. Every amount is displayed with a visible "Musterpreis" label.
+// The first job is the example shown in the overview, never a price for the whole category.
+export type Job = {
+  name: string;
+  price: number | null;
+  unit?: string;
+  detail: string;
+  id?: string;
+};
 
 export type Service = {
   id: string;
-  group: GroupId;
   title: string;
-  // Label for the home page overview, where phones fit two services per line. Falls back to title.
-  shortTitle?: string;
-  // Starting price in euros as published by the workshop; null means "auf Anfrage".
-  price: number | null;
-  // What the starting price refers to, when the service covers more than one job.
-  priceFor?: string;
-  summary?: string;
-  scope?: string[];
+  boardLabel?: string;
+  summary: string;
+  scope: string[];
   note?: string;
+  jobs: [Job, ...Job[]];
 };
 
-// Services follow the owner's service posters (November 2026) and reviewed scope texts (December 2026).
 export const services: Service[] = [
   {
     id: 'hu-au',
-    group: 'pruefung',
-    title: 'HU/AU mit Vorab-Check',
-    shortTitle: 'HU/AU',
-    price: 165,
-    summary: 'Die Hauptuntersuchung (HU) nimmt ein Prüfingenieur der GTÜ, einer amtlich anerkannten Überwachungsorganisation, bei uns in der Werkstatt ab. Vor dem Termin prüfen wir Ihr Fahrzeug.',
+    title: 'HU/AU',
+    boardLabel: 'Pkw inkl. Prüfgebühr',
+    summary: 'Ein Prüfingenieur der GTÜ nimmt die Hauptuntersuchung bei uns in Hennigsdorf ab. Auf Wunsch schauen wir uns Ihr Auto schon vor dem Prüftermin an.',
     scope: [
-      'Vorab-Check von Bremsen, Beleuchtung, Reifen und Fahrwerk',
-      'Festgestellte Mängel vorab mit Ihnen besprechen',
-      'Reparaturen erst nach Ihrer Freigabe',
-      'HU vor Ort inklusive Abgasuntersuchung (AU), soweit vorgeschrieben',
+      'Beim Vorab-Check prüfen wir Bremsen, Licht, Reifen und Fahrwerk.',
+      'Wir besprechen mögliche Mängel mit Ihnen. Reparaturen geben Sie separat frei.',
+      'Zur HU gehört die Abgasuntersuchung, sofern sie für Ihr Fahrzeug vorgeschrieben ist.',
     ],
-    note: 'Über die Prüfplakette entscheidet der Prüfingenieur. Bei erheblichen Mängeln müssen diese unverzüglich behoben werden; die Nachprüfung ist innerhalb eines Monats mit dem Prüfbericht möglich.',
+    note: 'Über die Prüfplakette entscheidet der Prüfingenieur. Bitte bringen Sie die Zulassungsbescheinigung Teil I und bei einer Nachprüfung den Prüfbericht mit.',
+    jobs: [
+      { name: 'HU/AU für Pkw', unit: 'inkl. Prüfgebühr', price: 165, detail: 'Hauptuntersuchung mit Abgasuntersuchung für einen Pkw inklusive Prüfgebühr. Vorab-Check, Reparaturen und Nachprüfung sind separat.' },
+      { id: 'vorab-check', name: 'Vorab-Check zur HU', price: 35, detail: 'Sicht- und Funktionsprüfung vor dem Termin. Die eigentliche HU/AU ist separat.' },
+    ],
   },
   {
-    id: 'inspektion',
-    group: 'pruefung',
-    title: 'Inspektion',
-    price: 40,
-    summary: 'Wartung nach Herstellervorgabe – abhängig von Wartungsplan, Kilometerstand und letztem Service.',
+    id: 'reifenwechsel',
+    title: 'Reifenservice',
+    boardLabel: '4 Räder wechseln bis 17″',
+    summary: 'Sind Ihre Sommer- oder Winterreifen schon auf Felgen? Dann brauchen Sie einen Räderwechsel. Bringen Sie Reifen ohne Felgen mit, wählen Sie die Reifenmontage.',
     scope: [
-      'Wartungsumfang nach Herstellervorgabe prüfen',
-      'Bremsen, Fahrwerk, Reifen und Beleuchtung kontrollieren',
-      'Motoröl und Filter wechseln, soweit laut Wartungsplan fällig',
-      'Serviceanzeige zurücksetzen, sofern vorgesehen',
+      'Beim Räderwechsel kontrollieren wir Profil und Luftdruck und ziehen die Radschrauben mit dem vorgeschriebenen Drehmoment an.',
+      'Nach der Reifenmontage wuchten wir die Räder aus.',
+      'Wenn Sie die Räder bei uns einlagern möchten, fragen Sie bitte vorab nach einem freien Platz.',
     ],
-    note: 'Zusätzliche Arbeiten besprechen wir vorher mit Ihnen.',
+    note: 'Für ein Angebot brauchen wir die Anzahl der Räder und die Reifengröße. Bei 205/55 R16 steht die 16 für die Felgengröße in Zoll.',
+    jobs: [
+      { name: 'Räderwechsel', unit: '4 Räder bis 17 Zoll', price: 45, detail: 'Vier Kompletträder bis 17 Zoll am Pkw wechseln. Auswuchten und Einlagerung sind separat.' },
+      { id: 'einlagerung', name: 'Räder einlagern', unit: '4 Räder pro Saison', price: 40, detail: 'Ein Satz mit vier Pkw-Rädern für eine Saison. Der Räderwechsel ist separat.' },
+      { id: 'montage', name: 'Reifenmontage', unit: 'pro Reifen bis 17 Zoll', price: 24, detail: 'Pro Reifen bis 17 Zoll. Alten Reifen abnehmen, mitgebrachten Reifen aufziehen und Rad auswuchten. Entsorgung separat.' },
+      { id: 'auswuchten', name: 'Räder auswuchten', unit: 'pro losem Rad', price: 12, detail: 'Pro losem Pkw-Rad inklusive Ausgleichsgewichten. Bei der Reifenmontage bereits enthalten.' },
+      { id: 'entsorgung', name: 'Altreifen entsorgen', unit: 'pro Reifen ohne Felge', price: 4, detail: 'Pro Pkw-Reifen ohne Felge. Die Demontage ist separat.' },
+    ],
   },
   {
     id: 'oelwechsel',
-    group: 'pruefung',
     title: 'Ölwechsel',
-    price: null,
-    summary: 'Wechsel von Motoröl und Ölfilter mit passender Herstellerfreigabe.',
+    boardLabel: 'Filter und bis zu 4 l Öl',
+    summary: 'Welches Öl Ihr Motor braucht und wie viel hineinpasst, hängt vom Fahrzeug ab. Wir prüfen die Herstellerfreigabe vor dem Wechsel.',
     scope: [
-      'Altöl je nach Fahrzeug ablassen oder absaugen',
-      'Ölfilter nach Wartungsplan und bei Bedarf Dichtring der Ablassschraube erneuern',
-      'Motoröl nach Herstellerfreigabe einfüllen und Ölstand prüfen',
-      'Ölserviceanzeige zurücksetzen, sofern vorhanden',
+      'Altöl je nach Motor ablassen oder absaugen',
+      'Ölfilter ersetzen und bei Bedarf den Dichtring erneuern',
+      'Frisches Motoröl einfüllen, Ölstand und Dichtheit prüfen',
+      'Ölserviceanzeige zurücksetzen, sofern vorgesehen',
+    ],
+    jobs: [{ name: 'Ölwechsel mit Filter', unit: 'Filter und bis zu 4 l Öl', price: 89, detail: 'Für einen Kleinwagen inklusive Ölfilter, bis zu vier Litern freigegebenem Motoröl und Altölentsorgung. Der Preis hängt von Ölsorte und Füllmenge ab.' }],
+  },
+  {
+    id: 'bremsenwechsel',
+    title: 'Bremsen',
+    summary: 'Quietscht oder schleift es beim Bremsen? Wir sehen nach, wie weit Beläge und Scheiben abgenutzt sind und welche Teile gewechselt werden müssen.',
+    scope: [
+      'Beläge und Scheiben auf Verschleiß prüfen',
+      'Bremssättel, Schläuche und Leitungen kontrollieren',
+      'Verschlissene Beläge und Scheiben achsweise wechseln',
+      'Bremsflüssigkeit nach Herstellervorgabe erneuern',
+    ],
+    jobs: [
+      { name: 'Bremsbeläge vorn', unit: 'inkl. Einbau', price: 149, detail: 'Beide Vorderräder eines Kleinwagens, inklusive Belagsatz und Einbau. Bremsscheiben sind separat.' },
+      { id: 'scheiben', name: 'Scheiben und Beläge vorn', unit: 'inkl. Einbau', price: 299, detail: 'Zwei Bremsscheiben und ein Satz Bremsbeläge für die Vorderachse eines Kleinwagens, inklusive Einbau.' },
+      { id: 'fluessigkeit', name: 'Bremsflüssigkeit wechseln', price: 59, detail: 'Bremsflüssigkeit an einem Pkw erneuern und Bremssystem entlüften, inklusive Flüssigkeit.' },
+    ],
+  },
+  {
+    id: 'inspektion',
+    title: 'Inspektion',
+    boardLabel: 'Kleine Inspektion (Lohn)',
+    summary: 'Der Wartungsplan, der Kilometerstand und der letzte Service bestimmen, welche Arbeiten jetzt fällig sind. Bringen Sie bitte Ihr Serviceheft mit, falls vorhanden.',
+    scope: [
+      'Wartungsplan mit dem letzten Service abgleichen',
+      'Bremsen, Fahrwerk, Reifen und Beleuchtung kontrollieren',
+      'Fällige Öl- und Filterwechsel mit Ihnen abstimmen',
+      'Serviceanzeige zurücksetzen, sofern vorgesehen',
+    ],
+    jobs: [{ name: 'Kleine Inspektion', unit: 'nur Arbeitszeit', price: 119, detail: 'Arbeitszeit für die kleine Inspektion eines Pkw nach Wartungsplan. Öl und Filter berechnen wir nach Materialbedarf. Weitere Arbeiten stimmen wir vorher mit Ihnen ab.' }],
+  },
+  {
+    id: 'klimawartung',
+    title: 'Klimaservice',
+    summary: 'Die Anlage kühlt kaum oder aus der Lüftung kommt ein muffiger Geruch? Wir prüfen, ob eine Wartung genügt oder ob die Anlage undicht ist.',
+    scope: [
+      'Funktion und Kühlleistung prüfen',
+      'Anlage auf Undichtigkeiten kontrollieren',
+      'Bei der Wartung Kältemittel absaugen und die Anlage nach Herstellervorgabe befüllen',
+      'Bei Geruch Innenraumfilter und Verdampfer prüfen',
+    ],
+    jobs: [
+      { name: 'Klimawartung R134a', unit: 'bis zu 100 g zusätzlich', price: 99, detail: 'Für eine funktionsfähige Pkw-Anlage mit R134a, inklusive bis zu 100 g zusätzlichem Kältemittel. Bei anderen Kältemitteln oder einer leeren Anlage klären wir den Aufwand vorab.' },
+      { id: 'check', name: 'Klimaanlage prüfen', price: 25, detail: 'Funktionsprüfung und Messung der Kühlleistung. Ohne Befüllung oder Reparatur.' },
     ],
   },
   {
     id: 'fahrzeugdiagnose',
-    group: 'pruefung',
     title: 'Fahrzeugdiagnose',
-    shortTitle: 'Diagnose',
-    price: 20,
-    priceFor: 'das Auslesen des Fehlerspeichers',
-    summary: 'Leuchtet eine Warnlampe? Wir lesen den Fehlerspeicher aus und ordnen die Meldungen ein.',
+    summary: 'Eine Warnlampe leuchtet? Ein gespeicherter Fehlercode gibt uns einen ersten Hinweis. Um die Ursache zu finden, sind manchmal weitere Messungen nötig.',
     scope: [
-      'Fehlerspeicher auslesen und Fehlercodes auswerten',
-      'Bei Bedarf Messwerte prüfen und die Ursache eingrenzen',
-      'Nächste Schritte vorab mit Ihnen besprechen',
-      'Nach einer Reparatur die betroffene Funktion prüfen',
+      'Fehlerspeicher auslesen und die Meldungen erklären',
+      'Weitere Prüfungen und den Aufwand mit Ihnen abstimmen',
+      'Bei der Fehlersuche Messwerte und betroffene Bauteile prüfen',
+      'Nach der Reparatur die Funktion kontrollieren',
     ],
-    note: 'Ein Fehlercode allein zeigt oft noch nicht das defekte Bauteil. Eine weitergehende Fehlersuche stimmen wir vorher mit Ihnen ab.',
+    jobs: [
+      { name: 'Fehlerspeicher auslesen', price: 20, detail: 'Fehlercodes am Fahrzeug auslesen und erläutern. Weitere Messungen und Reparaturen sind separat.' },
+      { id: 'fehlersuche', name: 'Fehlersuche', price: null, detail: 'Wir grenzen den Fehler mit gezielten Prüfungen ein. Der Aufwand hängt von der Meldung und den Symptomen ab.' },
+    ],
   },
   {
-    id: 'klimawartung',
-    group: 'pruefung',
-    title: 'Klimaservice',
-    price: 70,
-    summary: 'Kühlt die Klimaanlage kaum noch oder riecht die Lüftung muffig? Wir prüfen und warten die Anlage.',
-    scope: [
-      'Funktion und Kühlleistung prüfen',
-      'Klimaanlage auf Undichtigkeiten kontrollieren',
-      'Bei Bedarf Kältemittel absaugen und die Anlage nach Herstellervorgabe neu befüllen',
-      'Bei Geruch Innenraumfilter und Verdampfer prüfen',
-    ],
+    id: 'batterie',
+    title: 'Starterbatterie',
+    summary: 'Dreht der Anlasser nur langsam? Wir prüfen, ob die 12-Volt-Batterie noch genügend Leistung für den nächsten Start hat.',
+    scope: ['Ladezustand und Startleistung testen', 'Anschlüsse auf festen Sitz und Korrosion prüfen', 'Bei Bedarf eine passende Ersatzbatterie mit Ihnen auswählen'],
+    jobs: [{ name: 'Batterietest', price: 15, detail: 'Eine 12-Volt-Starterbatterie im Pkw testen. Eine neue Batterie und der Einbau sind separat.' }],
+  },
+  {
+    id: 'beleuchtung',
+    title: 'Beleuchtung',
+    summary: 'Ein Scheinwerfer fällt aus oder das Bremslicht bleibt dunkel? Wir prüfen die betroffene Leuchte und die Stromversorgung.',
+    scope: ['Abblendlicht, Fernlicht und Blinker prüfen', 'Rückleuchten und Bremslicht kontrollieren', 'Defekte Leuchtmittel je nach Bauart wechseln'],
+    jobs: [{ name: 'Licht prüfen', price: 15, detail: 'Funktionsprüfung der Außenbeleuchtung an einem Pkw. Leuchtmittel, Einbau und elektrische Fehlersuche sind separat.' }],
   },
   {
     id: 'winter-check',
-    group: 'pruefung',
     title: 'Winter-Check',
-    price: null,
-    summary: 'Durchsicht vor der kalten Jahreszeit: Batterie, Licht, Heizung, Frostschutz und Reifen.',
-    scope: [
-      'Batterie und Beleuchtung testen',
-      'Heizung, Gebläse und Scheibenentfrostung prüfen',
-      'Wischerblätter und Scheibenwaschanlage kontrollieren',
-      'Frostschutz im Kühlmittel und Scheibenwaschwasser prüfen',
-      'Bremsen, Reifenprofil und Luftdruck kontrollieren',
-    ],
-    note: 'Bei winterlichen Straßenverhältnissen sind Reifen mit Alpine-Symbol vorgeschrieben; M+S allein reicht nicht aus.',
-  },
-  {
-    id: 'bremsenwechsel',
-    group: 'bremsen-fahrwerk',
-    title: 'Bremsen',
-    price: 40,
-    summary: 'Quietscht oder schleift es beim Bremsen? Wir prüfen die Bremsanlage und tauschen verschlissene Teile.',
-    scope: [
-      'Bremsbeläge und Bremsscheiben prüfen und bei Bedarf wechseln',
-      'Bremssättel, Bremsschläuche und Leitungen kontrollieren',
-      'Bremsflüssigkeit nach Herstellervorgabe wechseln',
-      'Bei einer ABS-Warnmeldung den Fehlerspeicher auslesen',
-    ],
+    summary: 'Vor dem ersten Frost prüfen wir, ob Ihr Auto zuverlässig startet, die Scheiben frei werden und der Frostschutz ausreicht.',
+    scope: ['Batterie und Licht testen', 'Heizung, Gebläse, Scheibenwischer und Waschanlage prüfen', 'Frostschutz im Kühlmittel und Waschwasser messen', 'Bremsen, Reifendruck und Profil kontrollieren'],
+    jobs: [{ name: 'Winter-Check für Pkw', price: 29, detail: 'Kontrollen an einem Pkw. Nachfüllmengen, Ersatzteile und Räderwechsel sind separat.' }],
   },
   {
     id: 'fahrwerk',
-    group: 'bremsen-fahrwerk',
     title: 'Fahrwerk',
-    price: null,
-    summary: 'Klappert es auf unebener Straße oder schwingt das Auto nach? Wir prüfen die Radaufhängung und tauschen verschlissene Teile.',
-    scope: [
-      'Querlenker, Gelenke und Buchsen prüfen',
-      'Stoßdämpfer und Federn kontrollieren',
-      'Koppelstangen und Stabilisatorlager prüfen',
-      'Defekte Teile ersetzen und Achsen vermessen, wenn erforderlich',
-    ],
-    note: 'Wir empfehlen, beide Stoßdämpfer einer Achse gemeinsam zu wechseln.',
+    summary: 'Poltert es auf Kopfsteinpflaster oder schwingt das Fahrzeug nach? Wir suchen nach Spiel in der Radaufhängung und prüfen die Stoßdämpfer.',
+    scope: ['Querlenker, Gelenke und Buchsen prüfen', 'Stoßdämpfer auf Schäden und Ölverlust kontrollieren', 'Koppelstangen und Stabilisatorlager prüfen', 'Defekte Teile nach Rücksprache wechseln'],
+    jobs: [{ name: 'Fahrwerk prüfen', price: 39, detail: 'Sicht- und Spielprüfung der Radaufhängung an Vorder- und Hinterachse. Ohne Achsvermessung und Ersatzteile.' }],
+  },
+  {
+    id: 'federn',
+    title: 'Fahrwerksfedern',
+    summary: 'Steht eine Seite des Autos tiefer als die andere? Eine gebrochene Feder ist oft erst auf der Hebebühne zu erkennen.',
+    scope: ['Federn und Federsitze auf Bruch und Korrosion prüfen', 'Zustand der gegenüberliegenden Feder beurteilen', 'Wechsel an der betroffenen Achse mit Ihnen abstimmen'],
+    jobs: [{ name: 'Federn hinten wechseln', unit: 'beide Federn inkl. Einbau', price: 249, detail: 'Beispiel für einen Kleinwagen mit getrennt montierten Federn und Dämpfern. Zwei Hinterachsfedern inklusive Einbau, ohne Achsvermessung.' }],
+  },
+  {
+    id: 'achsvermessung',
+    title: 'Achsvermessung',
+    summary: 'Steht das Lenkrad bei Geradeausfahrt schief oder nutzen sich die Reifen einseitig ab? Wir vergleichen die Stellung der Räder mit den Sollwerten Ihres Fahrzeugs.',
+    scope: ['Reifen und Fahrwerk vor der Messung prüfen', 'Achsgeometrie messen und Abweichungen erklären', 'Spur bei Bedarf und nach Rücksprache einstellen'],
+    jobs: [{ name: 'Achsen vermessen', price: 69, detail: 'Messung an Vorder- und Hinterachse eines Pkw. Einstellarbeiten und Reparaturen sind separat.' }],
   },
   {
     id: 'lenkung',
-    group: 'bremsen-fahrwerk',
-    title: 'Lenkung und Achsvermessung',
-    shortTitle: 'Lenkung',
-    price: null,
-    summary: 'Zieht Ihr Auto zur Seite oder steht das Lenkrad schief? Wir prüfen Lenkung und Achsgeometrie.',
-    scope: [
-      'Spurstangen, Spurstangenköpfe und Gelenke prüfen',
-      'Lenkgetriebe und Manschetten auf Schäden kontrollieren',
-      'Lenkgetriebe je nach Befund instand setzen oder austauschen',
-      'Bei hydraulischer Servolenkung Flüssigkeit prüfen und bei Bedarf wechseln',
-      'Achsen vermessen und bei Bedarf Spur einstellen',
-    ],
+    title: 'Lenkung',
+    summary: 'Hat das Lenkrad Spiel oder geht es beim Einparken ungewöhnlich schwer? Wir prüfen die mechanischen Teile und die Lenkunterstützung.',
+    scope: ['Spurstangen, Spurstangenköpfe und Gelenke prüfen', 'Lenkgetriebe und Manschetten auf Schäden kontrollieren', 'Bei hydraulischer Servolenkung den Flüssigkeitsstand prüfen'],
+    jobs: [{ name: 'Lenkung prüfen', price: 35, detail: 'Mechanische Prüfung der Lenkung an einem Pkw. Spur einstellen, Ersatzteile und Reparaturen sind separat.' }],
   },
   {
-    id: 'zahnriemen',
-    group: 'motor-antrieb',
-    title: 'Zahnriemenwechsel',
-    shortTitle: 'Zahnriemen',
-    price: null,
-    summary: 'Wir prüfen anhand der Herstellervorgaben, wann der Zahnriemen Ihres Motors fällig ist, und wechseln ihn.',
-    scope: [
-      'Laufleistung und Alter mit dem Wartungsplan abgleichen',
-      'Zahnriemen wechseln',
-      'Spann- und Umlenkrollen nach Herstellervorgabe erneuern',
-      'Vorab klären, ob die Wasserpumpe im selben Termin mitgewechselt werden sollte',
+    id: 'motor',
+    title: 'Motorreparatur',
+    summary: 'Der Motor läuft unruhig, verliert Öl oder braucht plötzlich mehr Kühlmittel? Beschreiben Sie uns, wann das Problem auftritt. Das hilft bei der Fehlersuche.',
+    scope: ['Fehlerspeicher und Messwerte auswerten', 'Motor auf Öl- und Kühlmittelverlust untersuchen', 'Zündanlage prüfen und bei Bedarf Zündkerzen wechseln', 'Je nach Befund Steuerkette oder Zylinderkopfdichtung erneuern'],
+    jobs: [{ name: 'Motorreparatur', price: null, detail: 'Nach der Diagnose besprechen wir mit Ihnen, welche Teile und wie viel Arbeitszeit die Reparatur erfordert.' }],
+  },
+  {
+    id: 'getriebe',
+    title: 'Getriebe',
+    summary: 'Ein Gang lässt sich schwer einlegen oder das Getriebe macht Geräusche? Wir prüfen, woher die Schaltprobleme kommen.',
+    scope: ['Schaltfunktion prüfen und nach Ölverlust suchen', 'Getriebeöl bei Automatikgetrieben nach Herstellervorgabe wechseln', 'Bei größeren Schäden einen Austausch mit Ihnen besprechen'],
+    jobs: [
+      { name: 'Getriebe prüfen', price: 39, detail: 'Schaltfunktion, Geräusche und Dichtheit an einem Pkw prüfen. Ölwechsel und Reparatur sind separat.' },
+      { id: 'oel', name: 'Automatikgetriebeöl wechseln', price: null, detail: 'Bauart, Ölmenge und Filter unterscheiden sich je nach Getriebe. Bitte nennen Sie uns Modell, Motor und Getriebeart.' },
     ],
   },
   {
     id: 'kupplung',
-    group: 'motor-antrieb',
     title: 'Kupplung',
-    price: null,
-    summary: 'Rutscht die Kupplung, trennt sie nicht richtig oder rupft sie beim Anfahren? Wir prüfen, ob ein Wechsel nötig ist.',
-    scope: [
-      'Kupplung und Kupplungsbetätigung prüfen',
-      'Ausrückgabel und Führungshülse prüfen, sofern vorhanden',
-      'Kupplungsscheibe, Druckplatte und Ausrücklager als Satz erneuern',
-      'Bei Fahrzeugen mit Zweimassenschwungrad (ZMS) dessen Zustand mitprüfen',
-    ],
+    summary: 'Steigt die Drehzahl beim Beschleunigen, ohne dass der Wagen schneller wird? Wir prüfen, ob die Kupplung rutscht oder die Betätigung klemmt.',
+    scope: ['Kupplungsbetätigung und Ausrückmechanik prüfen', 'Beim Wechsel Kupplungsscheibe, Druckplatte und Ausrücklager erneuern', 'Falls vorhanden, das Zweimassenschwungrad mitprüfen'],
+    jobs: [{ name: 'Kupplung wechseln', price: null, detail: 'Der Aufwand hängt vom Antrieb und vom Zugang zum Getriebe ab. Ein neues Zweimassenschwungrad kalkulieren wir bei Bedarf separat.' }],
   },
   {
-    id: 'motor',
-    group: 'motor-antrieb',
-    title: 'Motorreparatur',
-    price: null,
-    summary: 'Läuft der Motor unruhig, macht Geräusche oder verliert Öl oder Kühlmittel? Wir suchen die Ursache und reparieren ihn nach Rücksprache.',
-    scope: [
-      'Fehlerspeicher auslesen und Messwerte prüfen',
-      'Motor auf Öl- und Kühlmittelverlust untersuchen',
-      'Steuerkette wechseln',
-      'Zylinderkopfdichtung erneuern',
-      'Zündanlage prüfen und bei Bedarf Zündkerzen wechseln',
-    ],
-  },
-  {
-    id: 'getriebe',
-    group: 'motor-antrieb',
-    title: 'Getriebe',
-    price: null,
-    summary: 'Schaltet das Getriebe schwer, verliert es Öl oder macht Geräusche? Wir prüfen die Ursache und stimmen Wartung oder Reparatur mit Ihnen ab.',
-    scope: [
-      'Getriebe auf Undichtigkeiten, Schaltprobleme und Geräusche prüfen',
-      'Ölwechsel bei Automatikgetrieben nach Herstellervorgabe',
-      'Je nach Fahrzeug auch Kupplung und Zweimassenschwungrad prüfen',
-      'Getriebe bei Bedarf austauschen',
-    ],
-    note: 'Für Automatikgetriebe verwenden wir das vom Hersteller freigegebene Öl.',
-  },
-  {
-    id: 'auspuff',
-    group: 'motor-antrieb',
-    title: 'Auspuff',
-    price: null,
-    summary: 'Ist der Auspuff lauter als sonst oder klappert er? Wir prüfen die Abgasanlage auf Undichtigkeiten und lose Halter.',
-    scope: [
-      'Rohre und Schalldämpfer auf Schäden prüfen',
-      'Halterungen, Gummilager und Schellen kontrollieren',
-      'Undichte Stellen reparieren oder beschädigte Teile ersetzen',
-      'Katalysator prüfen und bei Bedarf austauschen',
-    ],
+    id: 'zahnriemen',
+    title: 'Zahnriemen',
+    summary: 'Wann der Zahnriemen fällig ist, hängt von Motor, Alter und Laufleistung ab. Wir gleichen diese Angaben mit dem Wartungsplan ab.',
+    scope: ['Wechselintervall prüfen', 'Zahnriemen und die vorgesehenen Spann- und Umlenkrollen wechseln', 'Klären, ob es sinnvoll ist, die Wasserpumpe gleich mitzuwechseln'],
+    jobs: [{ name: 'Zahnriemen wechseln', price: null, detail: 'Für ein Angebot brauchen wir die genaue Motorvariante und den Kilometerstand. Wir weisen aus, welche Rollen und ob eine Wasserpumpe enthalten sind.' }],
   },
   {
     id: 'wasserpumpe',
-    group: 'motor-antrieb',
     title: 'Wasserpumpe',
-    price: null,
-    summary: 'Ist die Wasserpumpe undicht oder defekt, tauschen wir sie aus – bei vielen Motoren auch zusammen mit dem Zahnriemen.',
-    scope: [
-      'Wasserpumpe prüfen und bei Bedarf ersetzen',
-      'Passendes Kühlmittel nach Herstellervorgabe auffüllen',
-      'Kühlsystem entlüften und auf Dichtheit prüfen',
-    ],
-    note: 'Auf Wunsch wechseln wir das Kühlmittel vollständig.',
+    summary: 'Sinkt der Kühlmittelstand, prüfen wir, ob die Wasserpumpe undicht ist oder an einer anderen Stelle Kühlmittel austritt.',
+    scope: ['Wasserpumpe und Anschlüsse auf Undichtigkeiten prüfen', 'Defekte Pumpe ersetzen und passendes Kühlmittel auffüllen', 'Kühlsystem entlüften und auf Dichtheit prüfen'],
+    jobs: [{ name: 'Wasserpumpe wechseln', price: null, detail: 'Der Einbau hängt davon ab, wie die Pumpe angetrieben wird und ob wir dafür den Zahnriemen abnehmen müssen.' }],
   },
   {
-    id: 'reifenwechsel',
-    group: 'reifen',
-    title: 'Reifenservice',
-    price: null,
-    priceFor: 'Reifen- und Räderwechsel',
-    summary: 'Saisonaler Räderwechsel, Reifenmontage, Einlagerung und neue Reifen.',
-    scope: [
-      'Kompletträder wechseln und mit vorgeschriebenem Drehmoment befestigen',
-      'Neue Reifen bestellen und auf die Felgen montieren',
-      'Räder nach der Reifenmontage auswuchten',
-      'Räder auf Anfrage einlagern',
-      'Altreifen entsorgen',
-    ],
+    id: 'auspuff',
+    title: 'Auspuff',
+    summary: 'Der Auspuff klappert oder ist lauter als sonst? Auf der Hebebühne sehen wir, ob eine Halterung lose oder ein Rohr undicht ist.',
+    scope: ['Rohre und Schalldämpfer auf Schäden prüfen', 'Halter, Gummilager und Schellen kontrollieren', 'Undichte Stellen reparieren oder beschädigte Teile ersetzen', 'Bei Bedarf den Katalysator prüfen'],
+    jobs: [{ name: 'Auspuff prüfen', price: 25, detail: 'Sichtprüfung der Abgasanlage und der Aufhängung an einem Pkw. Ohne Reparatur und Ersatzteile.' }],
   },
   {
     id: 'scheibenwechsel',
-    group: 'glas-karosserie',
-    title: 'Autoglas: Scheibe tauschen',
-    shortTitle: 'Autoglas',
-    price: null,
-    summary: 'Wir tauschen beschädigte Front-, Seiten- und Heckscheiben aus. Bei einer Frontscheibe klären wir vorab, ob die Kamera der Assistenzsysteme kalibriert werden muss.',
-    scope: [
-      'Beschädigte Scheibe ausbauen und neue Scheibe einsetzen',
-      'Ablauf einer vorgeschriebenen Kamerakalibrierung vorab mit Ihnen abstimmen',
+    title: 'Autoglas',
+    summary: 'Bei einem Steinschlag entscheiden Lage, Größe und Tiefe des Schadens, ob sich die Frontscheibe reparieren lässt oder ein Austausch nötig ist.',
+    scope: ['Schaden begutachten und Reparaturmöglichkeit prüfen', 'Geeignete Steinschläge in der Frontscheibe reparieren', 'Beschädigte Front-, Seiten- oder Heckscheibe bei Bedarf ersetzen', 'Eine vorgeschriebene Kalibrierung der Frontkamera vorab mit Ihnen abstimmen'],
+    jobs: [
+      { name: 'Steinschlag reparieren', price: 99, detail: 'Ein reparabler Steinschlag in der Frontscheibe außerhalb des Fahrersichtfelds. Wir prüfen die Stelle vorab.' },
+      { id: 'tausch', name: 'Scheibe tauschen', price: null, detail: 'Scheibentyp, Heizung, Sensoren und Kameras bestimmen den Aufwand. Bitte nennen Sie uns das Fahrzeug und die betroffene Scheibe.' },
     ],
   },
   {
-    id: 'unfallinstandsetzung',
-    group: 'glas-karosserie',
-    title: 'Unfallinstandsetzung',
-    shortTitle: 'Unfallreparatur',
-    price: null,
-    summary: 'Nach einem Unfall prüfen wir die Schäden an Ihrem Fahrzeug und besprechen, was repariert oder ersetzt werden sollte.',
-    scope: [
-      'Unfallschaden aufnehmen und Reparaturumfang besprechen',
-      'Beschädigte Karosserieteile instand setzen oder austauschen',
-      'Erforderliche Lackierarbeiten abstimmen',
-      'Je nach Schaden Fahrwerk, Lenkung, Beleuchtung und Scheiben prüfen',
-    ],
+    id: 'smart-repair',
+    title: 'Smart Repair',
+    summary: 'Eine kleine Delle in der Tür oder ein oberflächlicher Kratzer? Wir schauen uns die Stelle an und prüfen, ob sich der Schaden punktuell beheben lässt.',
+    scope: ['Größe, Tiefe und Lage der betroffenen Stelle prüfen', 'Mit Ihnen besprechen, welche lokale Ausbesserung möglich ist', 'Kleine Schäden nach Absprache ausbessern'],
+    jobs: [{ name: 'Kleine Delle entfernen', price: 89, detail: 'Eine gut zugängliche kleine Delle bei intaktem Lack. Ob sich die Stelle dafür eignet, sehen wir bei der Besichtigung.' }],
   },
   {
     id: 'abschleppen',
-    group: 'glas-karosserie',
-    title: 'Abschleppservice',
-    shortTitle: 'Abschleppen',
-    price: null,
-    summary: 'Wenn Ihr Auto nicht mehr fahrbereit ist, kann ein Abschlepppartner es zu uns in die Werkstatt bringen.',
-    scope: [
-      'Transport des Fahrzeugs durch den Abschleppdienst',
-      'Fehlersuche in unserer Werkstatt nach Rücksprache',
-      'Reparatur nach Ihrer Freigabe',
-    ],
-    note: 'Das Abschleppen führt ein externer Abschleppdienst durch, nicht KaRo Motors. Einsatzgebiet, Abholzeit und Kosten klären Sie bitte vorab mit dem Abschleppdienst.',
+    title: 'Abschleppen über Partner',
+    summary: 'Ihr Auto ist nicht mehr fahrbereit? Ein externer Abschleppdienst kann es zu uns in die Werkstatt bringen.',
+    scope: ['Abholort, Termin und Transportkosten direkt mit dem Abschlepppartner klären', 'Fahrzeugannahme mit unserer Werkstatt abstimmen', 'Fehlersuche und Reparatur bei uns separat vereinbaren'],
+    jobs: [{ name: 'Transport zur Werkstatt', price: null, detail: 'Den Transport berechnet der Abschleppdienst. Für die Annahme Ihres Fahrzeugs erreichen Sie uns telefonisch.' }],
   },
 ];
 
-export const serviceById = (id: string) => {
-  const service = services.find(entry => entry.id === id);
-  if (!service) throw new Error(`Unknown service: ${id}`);
-  return service;
-};
-
-export const formatPrice = (price: number) => `${price} €`;
+export const featured = services.slice(0, 6);
+export const further = services.slice(featured.length);
+export const serviceUrl = (id: string) => `/leistungen/${id}/`;
+export const jobKey = (service: Service, job: Job) => job.id ? `${service.id}-${job.id}` : service.id;

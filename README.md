@@ -2,7 +2,7 @@
 
 [Demo öffnen](https://sergeyshytikov.github.io/karo-motors-demo/)
 
-Deutschsprachiger Website-Entwurf für eine Kfz-Werkstatt in Hennigsdorf. Die Demo enthält die Startseite, Leistungen und Preise, Kontakt und Anfahrt sowie Impressum und Datenschutz. Der Rückrufwunsch öffnet einen E-Mail-Entwurf. Anrufe und versendete E-Mails gehen an die Werkstatt.
+Deutschsprachiger Website-Entwurf für eine Kfz-Werkstatt in Hennigsdorf. Die Demo enthält die Startseite, den Katalog „Services & Preise“ mit eigenen Seiten für die einzelnen Leistungen, Kontakt und Anfahrt sowie Impressum und Datenschutz. Der Rückrufwunsch öffnet einen E-Mail-Entwurf. Anrufe und versendete E-Mails gehen an die Werkstatt.
 
 ## Lokal öffnen
 
@@ -19,9 +19,15 @@ Danach lässt sich `dist/index.html` direkt im Browser öffnen. `npm run dev` st
 
 Ein Push auf den Branch `demo` baut die Website mit GitHub Actions und veröffentlicht den Inhalt von `dist/` auf GitHub Pages. Preise und Kontaktdaten stehen in [workshop.ts](src/data/workshop.ts).
 
+## Servicekatalog
+
+Alle Beträge sind unverbindliche Musterpreise für die Demo. Vor dem Einsatz als Werkstattpreisliste müssen die Beträge und der jeweilige Leistungsumfang bestätigt werden. In `services` stehen die sechs hervorgehobenen Services zuerst. Jede Leistung hat mindestens einen Eintrag in `jobs`. Der erste Eintrag liefert das Preisbeispiel für die Übersicht. Ein Preis von `null` bedeutet „Auf Anfrage“.
+
+Die URL einer Leistung folgt dem Muster `/leistungen/<id>/`. Die Links zum Rückruf übernehmen die gewählte Arbeit über `?leistung=`. Beim Hinzufügen einer Leistung braucht ihre ID ein passendes Piktogramm in `ServiceIcon.astro`.
+
 ## Fotos
 
-Die Fotos illustrieren die Demo. Die Startseite zeigt oben zwei Autos auf Hebebühnen und weiter unten ein Notebook im Fahrzeuginnenraum. „Leistungen & Preise“ zeigt ein Auto mit geöffneter Motorhaube zwischen Werkstattgeräten, „Kontakt & Anfahrt“ einen Schlagschrauber an der Radmutter. Alle Motive sind verkleinert und werden als WebP von derselben Website geladen.
+Die Fotos illustrieren die Demo. Die Startseite zeigt oben zwei Autos auf Hebebühnen und weiter unten ein Notebook im Fahrzeuginnenraum. „Services & Preise“ zeigt ein Auto mit geöffneter Motorhaube zwischen Werkstattgeräten, „Kontakt & Anfahrt“ einen Schlagschrauber an der Radmutter. Alle Motive sind verkleinert und werden als WebP von derselben Website geladen.
 
 - Fahrzeuge auf Hebebühnen: [Jae Park auf Pexels](https://www.pexels.com/photo/cars-in-car-repair-shop-4756887/).
 - Notebook im Fahrzeug: [ThisIsEngineering auf Pexels](https://www.pexels.com/photo/engineer-testing-sound-system-3862610/).
@@ -36,7 +42,7 @@ Das Logo in Kopf- und Fußzeile ist das eigene Logo der Werkstatt, die [PNG-Date
 
 ## Schriften und Icons
 
-Barlow und Barlow Semi Condensed liegen als WOFF2 in `public/fonts/` und stehen unter der [SIL Open Font License](public/fonts/OFL-Barlow.txt). Die Linien-Icons stammen von [Lucide](https://lucide.dev/) (ISC-Lizenz). Das WhatsApp-Symbol stammt aus [Bootstrap Icons 1.13.1](https://github.com/twbs/icons/blob/v1.13.1/icons/whatsapp.svg). Die MIT-Lizenz steht in der SVG-Datei. Farben und Schriftregeln stehen in [DESIGN.md](DESIGN.md).
+Barlow und Barlow Semi Condensed liegen als WOFF2 in `public/fonts/` und stehen unter der [SIL Open Font License](public/fonts/OFL-Barlow.txt). Die zweifarbigen Piktogramme in [ServiceIcon.astro](src/components/ServiceIcon.astro) sind eigene Entwürfe. Die übrigen Linien-Icons stammen von [Lucide](https://lucide.dev/) (ISC-Lizenz). Das WhatsApp-Symbol stammt aus [Bootstrap Icons 1.13.1](https://github.com/twbs/icons/blob/v1.13.1/icons/whatsapp.svg). Die MIT-Lizenz steht in der SVG-Datei. Farben und Schriftregeln stehen in [DESIGN.md](DESIGN.md).
 
 Das [Google-Maps-Symbol](https://www.gstatic.com/images/branding/product/2x/maps_48dp.png) neben „Route planen“ wird lokal aus `public/media/google-maps.png` geladen. Erst ein Klick öffnet Google Maps.
 

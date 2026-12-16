@@ -1,0 +1,60 @@
+---
+import type { Service } from '../../data/workshop';
+import { services, jobKey, workshop } from '../../data/workshop';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import ServiceIcon from '../../components/ServiceIcon.astro';
+import ExamplePrice from '../../components/ExamplePrice.astro';
+import '../../styles/service.css';
+
+export function getStaticPaths() {
+  return services.map(service => ({ params: { service: service.id }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const hasExamples = service.jobs.some(job => job.price !== null);
+---
+<Layout active="leistungen" detail title={`${service.title} in Hennigsdorf`} description={service.summary}>
+  <article class="service wrap">
+    <a class="text-link service__back" href="/leistungen/"><Icon name="arrow" /> Alle Services &amp; Preise</a>
+    <div class="service__grid">
+      <header class="service__intro">
+        <h1><ServiceIcon name={service.id} />{service.title}</h1>
+        <p>{service.summary}</p>
+      </header>
+
+      <section class="service__rates" aria-labelledby="rates-title">
+        <h2 id="rates-title">{hasExamples ? 'Arbeiten & Musterpreise' : 'Preis anfragen'}</h2>
+        {hasExamples && <p class="service__notice">Unverbindliche Beispiele. Fragen Sie uns nach dem Preis für Ihr Fahrzeug.</p>}
+        {service.jobs.map((job, i) => (
+          <details class="job" open={i === 0}>
+            <summary>
+              <span>{job.name}{job.unit && <small class="job__unit">{job.unit}</small>}</span>
+              <ExamplePrice price={job.price} />
+              <Icon name="chevron" />
+            </summary>
+            <div class="job__body">
+              <p>{job.detail}</p>
+              <a class="text-link" href={`/kontakt/?leistung=${jobKey(service, job)}#rueckruf`}>
+                Rückruf anfragen<span class="visually-hidden"> zu „{job.name}“</span> <Icon name="arrow" />
+              </a>
+            </div>
+          </details>
+        ))}
+      </section>
+
+      <section class="service__scope" aria-labelledby="scope-title">
+        <h2 id="scope-title">{service.id === 'abschleppen' ? 'So läuft der Transport ab' : 'Was wir machen'}</h2>
+        <ul>{service.scope.map(item => <li>{item}</li>)}</ul>
+        {service.note && <p>{service.note}</p>}
+      </section>
+    </div>
+    <div class="service__contact">
+      <h2>Fragen zu Ihrem Fahrzeug?</h2>
+      <a class="button primary" href={workshop.phoneHref}><Icon name="phone" /> {workshop.phone}</a>
+    </div>
+  </article>
+</Layout>

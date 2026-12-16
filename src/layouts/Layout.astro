@@ -10,12 +10,13 @@ interface Props {
   title: string;
   description: string;
   active?: string;
+  detail?: boolean;
 }
-const { title, description, active } = Astro.props;
+const { title, description, active, detail } = Astro.props;
 const showTag = active !== 'home';
 const navigation = [
   { id: 'home', text: 'Startseite', url: '/' },
-  { id: 'leistungen', text: 'Leistungen & Preise', url: '/leistungen/' },
+  { id: 'leistungen', text: 'Services & Preise', url: '/leistungen/' },
   { id: 'kontakt', text: 'Kontakt & Anfahrt', url: '/kontakt/' },
 ];
 const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entry => `${entry.short} ${entry.time}`);
@@ -84,7 +85,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
     {showTag && <div class="brand-strip"><p class="wrap">Kfz-Meisterwerkstatt</p></div>}
     <main id="inhalt" tabindex="-1">
       <slot />
-      {active && <ServiceBrands />}
+      {active && !detail && <ServiceBrands />}
       {active === 'home' && (
         <section class="visit" aria-labelledby="visit-title">
           <div class="wrap visit__inner">

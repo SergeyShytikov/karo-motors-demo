@@ -1,132 +1,42 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Icon from '../components/Icon.astro';
-import { services, groups, formatPrice } from '../data/workshop';
-import '../styles/prices.css';
-
-const sections = groups.map(group => ({ ...group, items: services.filter(service => service.group === group.id) }));
+import ServiceDirectory from '../components/ServiceDirectory.astro';
 ---
-
-<Layout active="leistungen" title="Leistungen & Preise in Hennigsdorf" description="Leistungen und Einstiegspreise von KaRo Motors in Hennigsdorf: HU/AU mit der GTÜ, Inspektion, Diagnose, Bremsen, Fahrwerk, Reifen und mehr.">
-  <header class="page-hero">
+<Layout active="leistungen" title="Services & Preise in Hennigsdorf" description="Werkstattservice in Hennigsdorf. Finden Sie die passende Arbeit, lesen Sie, was dazugehört, und fragen Sie den Preis für Ihr Auto an.">
+  <header class="page-hero services-hero">
     <picture class="page-hero__photo">
       <source media="(max-width: 40rem)" srcset="/media/workshop-service-small.webp" width="760" height="506" />
       <img src="/media/workshop-service.webp" alt="Beispielfoto: Auto mit geöffneter Motorhaube zwischen Werkstattgeräten" width="1536" height="1022" fetchpriority="high" />
     </picture>
     <div class="wrap page-hero__content">
       <div class="page-hero__copy">
-        <h1>Leistungen <em>&amp;&nbsp;Preise</em></h1>
-        <p>Für ein Angebot zu Ihrem Fahrzeug rufen Sie uns an oder bitten Sie um einen Rückruf.</p>
+        <h1>Services <em>&amp;&nbsp;Preise</em></h1>
+        <p>Wählen Sie einen Service, um den Umfang der Arbeiten zu sehen. Die Musterpreise in dieser Demo sind unverbindlich. Den Preis für Ihr Auto erfahren Sie bei uns in der Werkstatt.</p>
       </div>
     </div>
   </header>
-
-  <div class="wrap svc-layout">
-    <aside class="svc-aside">
-      <nav class="svc-nav" aria-label="Leistungsgruppen">
-        <ul>
-          {sections.map(group => <li><a href={`#${group.id}`}>{group.title}</a></li>)}
-        </ul>
-      </nav>
-      <a class="text-link svc-callback" href="/kontakt/#rueckruf" aria-label="Rückruf anfragen">
-        <span>Rückruf<span class="svc-callback__detail"> anfragen</span></span>
-        <Icon name="arrow" />
-      </a>
-    </aside>
-
-    <div class="svc-groups">
-      {sections.map(group => (
-        <section id={group.id} class="svc-group" aria-labelledby={`${group.id}-title`}>
-          <h2 id={`${group.id}-title`}>{group.title}</h2>
-          {group.items.map(service => (
-            <details id={service.id} class="svc">
-              <summary class="svc__head">
-                <h3 class="svc__title">{service.title}</h3>
-                {service.price !== null ? (
-                  <span class="svc__price"><small>ab</small> {formatPrice(service.price)}</span>
-                ) : (
-                  <span class="svc__on-request">auf Anfrage</span>
-                )}
-                <Icon name="chevron" class="svc__chevron" />
-              </summary>
-              <div class="svc__body">
-                <p class="svc__summary">{service.summary ?? 'Umfang und Preis besprechen wir mit Ihnen am Telefon.'}</p>
-                {service.scope && (
-                  <ul class="svc__scope">
-                    {service.scope.map(item => <li>{item}</li>)}
-                  </ul>
-                )}
-                {service.note && <p class="svc__note">{service.note}</p>}
-                {service.price !== null && service.priceFor && <p class="svc__price-for">Der Einstiegspreis gilt für: {service.priceFor}.</p>}
-              </div>
-            </details>
-          ))}
-        </section>
-      ))}
-    </div>
-  </div>
+  <ServiceDirectory />
 
   <script is:inline>
+    // Keep old links such as /leistungen/#reifenwechsel useful after the move to individual pages.
     (() => {
-      const catalog = document.querySelector('.svc-groups');
-      const navigation = document.querySelector('.svc-nav ul');
-      const groups = Array.from(navigation.querySelectorAll('a'), link => ({
-        link,
-        section: document.getElementById(link.hash.slice(1)),
-      }));
-      let activeLink = null;
-      let navigationWidth = 0;
-      let pendingFrame = 0;
-
-      const updateActiveGroup = () => {
-        pendingFrame = 0;
-        // Use the same offset that keeps anchor targets below the sticky navigation.
-        const root = document.documentElement;
-        const scrollPadding = getComputedStyle(root).scrollPaddingTop;
-        const readingLine = parseFloat(scrollPadding) + 8;
-        // On tall screens the last group can be visible without reaching the reading line.
-        const remainingScroll = root.scrollHeight - innerHeight - scrollY;
-        const cutoff = scrollY > 0 && remainingScroll <= 16 ? innerHeight : readingLine;
-        let nextLink = null;
-        if (catalog.getBoundingClientRect().bottom > readingLine) {
-          for (const { link, section } of groups) {
-            if (section.getBoundingClientRect().top > cutoff) break;
-            nextLink = link;
-          }
-        }
-
-        const width = navigation.clientWidth;
-        if (activeLink === nextLink && navigationWidth === width) return;
-        activeLink?.removeAttribute('aria-current');
-        nextLink?.setAttribute('aria-current', 'location');
-        activeLink = nextLink;
-        navigationWidth = width;
-
-        if (activeLink && navigation.scrollWidth > width) {
-          const linkBounds = activeLink.getBoundingClientRect();
-          const navBounds = navigation.getBoundingClientRect();
-          navigation.scrollLeft += linkBounds.left + linkBounds.width / 2 - navBounds.left - width / 2;
-        }
+      const previousGroups = new Map([
+        ['pruefung', 'hu-au'],
+        ['reifen', 'reifenwechsel'],
+        ['bremsen-fahrwerk', 'bremsenwechsel'],
+        ['motor-antrieb', 'motor'],
+        ['glas-karosserie', 'scheibenwechsel'],
+      ]);
+      const followServiceLink = () => {
+        const id = location.hash.slice(1);
+        if (!id) return;
+        const link = document.getElementById(previousGroups.get(id) ?? id);
+        if (!link?.matches('.board__list a, .directory__list a')) return;
+        if (previousGroups.has(id) && id !== 'reifen') link.focus();
+        else location.replace(link.href);
       };
-
-      const scheduleActiveGroup = () => {
-        if (!pendingFrame) pendingFrame = requestAnimationFrame(updateActiveGroup);
-      };
-
-      const openTarget = () => {
-        const id = decodeURIComponent(location.hash.slice(1));
-        const target = id && document.getElementById(id);
-        if (target instanceof HTMLDetailsElement) target.open = true;
-      };
-
-      addEventListener('scroll', scheduleActiveGroup, { passive: true });
-      addEventListener('resize', scheduleActiveGroup);
-      addEventListener('pageshow', scheduleActiveGroup);
-      catalog.addEventListener('toggle', scheduleActiveGroup, { capture: true });
-      scheduleActiveGroup();
-      openTarget();
-      addEventListener('hashchange', openTarget);
-      addEventListener('beforeprint', () => catalog.querySelectorAll('details').forEach(entry => { entry.open = true; }));
+      followServiceLink();
+      addEventListener('hashchange', followServiceLink);
     })();
   </script>
 </Layout>

@@ -1,4 +1,6 @@
 ---
+import { serviceUrl } from '../data/workshop';
+
 const brands = [
   { name: 'GTÜ', label: 'HU/AU vor Ort', service: 'hu-au', file: 'gtue-logo.png', width: 380, height: 180 },
   { name: 'Castrol Service', label: 'Ölwechsel', service: 'oelwechsel', file: 'castrol-service.webp', width: 435, height: 122 },
@@ -10,7 +12,7 @@ const brands = [
   <div class="wrap">
     <ul>
       {brands.map(brand => (
-        <li><a href={`/leistungen/#${brand.service}`} aria-label={`${brand.name} – ${brand.label}`}>
+        <li><a href={serviceUrl(brand.service)} aria-label={`${brand.name} – ${brand.label}`}>
           <span class="brand-mark"><img src={`/media/${brand.file}`} alt={brand.name} width={brand.width} height={brand.height} loading="lazy" /></span>
         </a></li>
       ))}

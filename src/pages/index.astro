@@ -2,30 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import RouteLabel from '../components/RouteLabel.astro';
-import { workshop, services, groups, homeCopy, serviceById, formatPrice, phoneServicesPerGroup } from '../data/workshop';
+import ServiceDirectory from '../components/ServiceDirectory.astro';
+import { workshop, homeCopy } from '../data/workshop';
 import '../styles/home.css';
-
-// The board columns are narrow, so some services get a shorter label there.
-const boardLabels: Record<string, string> = { 'hu-au': 'HU/AU', reifenwechsel: 'Räderwechsel' };
-const board = ['hu-au', 'inspektion', 'reifenwechsel', 'bremsenwechsel', 'oelwechsel', 'fahrzeugdiagnose', 'klimawartung']
-  .map(id => serviceById(id))
-  // A price board lists only services with a published price; the rest read "auf Anfrage" under Leistungen.
-  .filter((service): service is typeof service & { price: number } => service.price !== null)
-  .map(service => ({ ...service, label: boardLabels[service.id] ?? service.title }));
-// Featured services come first; phones show only the first phoneServicesPerGroup of each group.
-const index = groups.map(group => {
-  const featured = group.featured ?? [];
-  if (featured.length > phoneServicesPerGroup) throw new Error(`Too many featured services in ${group.id}`);
-  const lead = featured.map(id => serviceById(id));
-  const stray = lead.find(service => service.group !== group.id);
-  if (stray) throw new Error(`Featured service ${stray.id} is not in group ${group.id}`);
-  const rest = services.filter(service => service.group === group.id && !featured.includes(service.id));
-  return { ...group, items: [...lead, ...rest].map((service, position) => ({ ...service, phone: position < phoneServicesPerGroup })) };
-});
-// Desktop columns share row lines, so the grid needs the longest list length.
-const indexRows = Math.max(...index.map(group => group.items.length));
 ---
-<Layout active="home" title="Kfz-Meisterwerkstatt in Hennigsdorf" description="KaRo Motors in Hennigsdorf. Werkstattleistungen mit Einstiegspreisen, HU/AU mit der GTÜ vor Ort. Termin telefonisch vereinbaren.">
+<Layout active="home" title="Kfz-Meisterwerkstatt in Hennigsdorf" description="KaRo Motors in Hennigsdorf. HU/AU mit der GTÜ vor Ort, Reifenservice, Wartung und Reparaturen. Termin telefonisch vereinbaren.">
   <section class="hero" aria-labelledby="hero-title">
     <picture class="hero__photo">
       <source media="(max-width: 40rem)" srcset="/media/workshop-lifts-small.webp" width="760" height="422" />
@@ -44,36 +25,7 @@ const indexRows = Math.max(...index.map(group => group.items.length));
     </div>
   </section>
 
-  <section class="board wrap" aria-labelledby="board-title">
-    <h2 id="board-title" class="board__title">Einstiegspreise</h2>
-    <ul class="board__list" style={`--board-cols: ${board.length}`}>
-      {board.map(item => (
-        <li>
-          <a href={`/leistungen/#${item.id}`}>
-            <span class="board__name">{item.label}</span>
-            <span class="board__price"><small>ab</small> {formatPrice(item.price)}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="index wrap" aria-labelledby="index-title">
-    <div class="index__head">
-      <h2 id="index-title">Leistungen im Überblick</h2>
-      <a class="text-link" href="/leistungen/">Alle Leistungen & Preise <Icon name="arrow" /></a>
-    </div>
-    <div class="index__grid" style={`--index-rows: ${indexRows}`}>
-      {index.map(group => (
-        <div class="index__group">
-          <h3><a href={`/leistungen/#${group.id}`}><span>{group.title}</span><Icon name="arrow" /></a></h3>
-          <ul>
-            {group.items.map(item => <li class:list={{ 'index__more': !item.phone }}><a href={`/leistungen/#${item.id}`}>{item.shortTitle ?? item.title}</a></li>)}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </section>
+  <ServiceDirectory home />
 
   <section class="about wrap" aria-labelledby="about-title">
     <div class="about__image">

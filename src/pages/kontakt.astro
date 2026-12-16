@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import RouteLabel from '../components/RouteLabel.astro';
-import { services, workshop } from '../data/workshop';
+import { services, workshop, jobKey } from '../data/workshop';
 import '../styles/inner.css';
 
 const emailHref = `mailto:${workshop.email}`;
@@ -81,7 +81,13 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückruf a
               <label for="callback-service">Leistung <span>(optional)</span></label>
               <select id="callback-service" name="service">
                 <option value="">Bitte auswählen</option>
-                {services.map(service => <option value={service.id}>{service.title}</option>)}
+                {services.map(service => service.jobs.length === 1 ? (
+                  <option value={service.id}>{service.title}</option>
+                ) : (
+                  <optgroup label={service.title}>
+                    {service.jobs.map(job => <option value={jobKey(service, job)}>{job.name}</option>)}
+                  </optgroup>
+                ))}
               </select>
             </div>
             <div class="callback-form__field">

@@ -31,7 +31,7 @@ import ServiceDirectory from '../components/ServiceDirectory.astro';
         const id = location.hash.slice(1);
         if (!id) return;
         const link = document.getElementById(previousGroups.get(id) ?? id);
-        if (!link?.matches('.board__list a, .directory__list a')) return;
+        if (!link?.matches('.directory__list a')) return;
         if (previousGroups.has(id) && id !== 'reifen') link.focus();
         else location.replace(link.href);
       };

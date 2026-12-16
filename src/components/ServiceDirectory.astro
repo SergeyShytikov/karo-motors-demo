@@ -18,7 +18,7 @@ const { home = false } = Astro.props;
         <a id={service.id} href={serviceUrl(service.id)}>
           <ServiceIcon name={service.id} />
           <span class="service-name">{service.title}</span>
-          <span class="job-label">{service.boardLabel ?? service.jobs[0].name}</span>
+          <span class="job-label">{service.priceLabel ?? service.jobs[0].name}</span>
           <ExamplePrice price={service.jobs[0].price} />
         </a>
       </li>
@@ -37,7 +37,7 @@ const { home = false } = Astro.props;
           <ServiceIcon name={service.id} />
           <span class="directory__label">
             <span class="service-name">{service.title}</span>
-            {!home && service.jobs[0].name !== service.title && <span class="job-label">{service.jobs[0].name}</span>}
+            {!home && <span class="job-label">{service.priceLabel ?? service.jobs[0].name}</span>}
           </span>
           {!home && <ExamplePrice price={service.jobs[0].price} />}
           <Icon name="arrow" />

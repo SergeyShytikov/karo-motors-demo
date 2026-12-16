@@ -21,7 +21,7 @@ Ein Push auf den Branch `demo` baut die Website mit GitHub Actions und veröffen
 
 ## Servicekatalog
 
-Alle Beträge sind unverbindliche Musterpreise für die Demo. Vor dem Einsatz als Werkstattpreisliste müssen die Beträge und der jeweilige Leistungsumfang bestätigt werden. In `services` stehen die sechs hervorgehobenen Services zuerst. Jede Leistung hat mindestens einen Eintrag in `jobs`. Der erste Eintrag liefert das Preisbeispiel für die Übersicht. Ein Preis von `null` bedeutet „Auf Anfrage“.
+Alle Beträge sind unverbindliche Musterpreise für die Demo. „Ab“ bezeichnet den Einstiegspreis für die angegebene Arbeit. Eine Diagnose und die anschließende Reparatur sind getrennte Leistungen. Vor dem Einsatz als Werkstattpreisliste müssen die Beträge und der jeweilige Leistungsumfang bestätigt werden. In `services` stehen die sechs hervorgehobenen Services zuerst. Jede Leistung hat mindestens einen Eintrag in `jobs`. Der erste Eintrag liefert das Preisbeispiel für die Übersicht. Ein Preis von `null` bedeutet „Auf Anfrage“.
 
 Die URL einer Leistung folgt dem Muster `/leistungen/<id>/`. Die Links zum Rückruf übernehmen die gewählte Arbeit über `?leistung=`. Beim Hinzufügen einer Leistung braucht ihre ID ein passendes Piktogramm in `ServiceIcon.astro`.
 

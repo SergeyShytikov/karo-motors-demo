@@ -28,7 +28,7 @@ const hasExamples = service.jobs.some(job => job.price !== null);
 
       <section class="service__rates" aria-labelledby="rates-title">
         <h2 id="rates-title">{hasExamples ? 'Arbeiten & Musterpreise' : 'Preis anfragen'}</h2>
-        {hasExamples && <p class="service__notice">Unverbindliche Beispiele. Fragen Sie uns nach dem Preis für Ihr Fahrzeug.</p>}
+        {hasExamples && <p class="service__notice">Der Einstiegspreis gilt für die beschriebene Arbeit. Was darüber hinaus nötig ist und wie viel es kostet, klären wir vorab mit Ihnen.</p>}
         {service.jobs.map((job, i) => (
           <details class="job" open={i === 0}>
             <summary>

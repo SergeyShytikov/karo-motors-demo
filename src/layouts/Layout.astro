@@ -71,7 +71,7 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
         <nav id="hauptnavigation" class="site-nav" aria-label="Hauptnavigation">
           <ul>
             {navigation.map(({ id, text, url }) => (
-              <li><a href={url} aria-current={active === id ? 'page' : undefined}>{text}</a></li>
+              <li><a href={url} class:list={{ 'is-active': active === id }} aria-current={active === id && !detail ? 'page' : undefined}>{text}</a></li>
             ))}
           </ul>
           <div class="site-nav__contact">

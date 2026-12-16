@@ -13,101 +13,74 @@ const ratingLabel = `${reviews.rating} von 5 Sternen bei ${reviews.count} Bewert
 {compact ? (
   <section id="bewertungen" class="reviews-compact" aria-labelledby="contact-reviews-title">
     <h2 id="contact-reviews-title" class="contact-sub">Bewertungen</h2>
-    <div class="reviews-compact__card">
-      <a class="reviews-compact__link" href={reviews.url} rel="noreferrer" aria-label={`${workshop.name}: ${ratingLabel} lesen`}>
-        <span class="reviews-compact__brand"><em>KaRo</em> Motors</span>
-        <span class="reviews__line">
-          <img class="reviews__pin" src="/media/google-maps.png" alt="" width="20" height="20" />
+    <a class="reviews-compact__card" href={reviews.url} rel="noreferrer" aria-label={`${workshop.name}: ${ratingLabel}`}>
+      <span class="reviews-compact__brand"><em>KaRo</em> Motors</span>
+      <span class="reviews__line">
+        <img class="reviews__pin" src="/media/google-maps.png" alt="" width="20" height="20" />
+        <span class="reviews__score">{reviews.rating}</span>
+        <span class="reviews__stars" aria-hidden="true">
+          {stars.map(() => (
+            <svg class="reviews__star" viewBox="0 0 24 24" width="18" height="18" focusable="false">
+              <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor" />
+            </svg>
+          ))}
+        </span>
+        <span class="reviews__count">({reviews.count})</span>
+        <Icon name="arrow" class="reviews-compact__arrow" />
+      </span>
+    </a>
+  </section>
+) : (
+  <section class="reviews wrap" aria-labelledby="reviews-title">
+    <div class="reviews__card">
+      <div class="reviews__identity">
+        <h2 id="reviews-title" class="reviews__brand"><em>KaRo</em> Motors</h2>
+        <div class="reviews__line" aria-label={ratingLabel}>
           <span class="reviews__score">{reviews.rating}</span>
           <span class="reviews__stars" aria-hidden="true">
             {stars.map(() => (
-              <svg class="reviews__star" viewBox="0 0 24 24" width="18" height="18" focusable="false">
+              <svg class="reviews__star" viewBox="0 0 24 24" width="20" height="20" focusable="false">
                 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor" />
               </svg>
             ))}
           </span>
           <span class="reviews__count">({reviews.count})</span>
-          <Icon name="arrow" class="reviews-compact__arrow" />
-        </span>
-      </a>
-      <p class="reviews__meta">Google Maps · Stand {reviews.checkedDate}</p>
-      <details class="reviews__info">
-        <summary>
-          <span>Wie wird die Bewertung berechnet und geprüft?</span>
-          <Icon name="chevron" />
-        </summary>
-        <p>
-          Google berechnet den Durchschnitt aus allen veröffentlichten Bewertungen für {workshop.name}, vom ersten
-          Eintrag bis zum angegebenen Stand. Wir prüfen nicht selbst, ob die Verfasser bei uns Kunden waren.
-        </p>
-      </details>
-    </div>
-  </section>
-) : (
-  <section class="reviews wrap" aria-labelledby="reviews-title">
-    <div class="reviews__card">
-      <div class="reviews__bar">
-        <div class="reviews__identity">
-          <h2 id="reviews-title" class="reviews__brand"><em>KaRo</em> Motors</h2>
-          <div class="reviews__line" aria-label={ratingLabel}>
-            <span class="reviews__score">{reviews.rating}</span>
-            <span class="reviews__stars" aria-hidden="true">
-              {stars.map(() => (
-                <svg class="reviews__star" viewBox="0 0 24 24" width="20" height="20" focusable="false">
-                  <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor" />
-                </svg>
-              ))}
-            </span>
-            <span class="reviews__count">({reviews.count})</span>
-          </div>
-          <p class="reviews__meta">Google Maps · Stand {reviews.checkedDate}</p>
         </div>
-        <a class="button secondary reviews__action" href={reviews.url} rel="noreferrer">
-          <img class="reviews__pin" src="/media/google-maps.png" alt="" width="24" height="24" />
-          <span>Bewertungen auf Google Maps lesen</span>
-          <Icon name="arrow" />
-        </a>
       </div>
-      <details class="reviews__info">
-        <summary>
-          <span>Wie wird die Bewertung berechnet und geprüft?</span>
-          <Icon name="chevron" />
-        </summary>
-        <p>
-          Google berechnet den Durchschnitt aus allen veröffentlichten Bewertungen für {workshop.name}, vom ersten
-          Eintrag bis zum angegebenen Stand. Wir prüfen nicht selbst, ob die Verfasser bei uns Kunden waren.
-        </p>
-      </details>
+      <a class="button secondary reviews__action" href={reviews.url} rel="noreferrer" aria-label={`Bewertungen für ${workshop.name} auf Google Maps lesen`}>
+        <img class="reviews__pin" src="/media/google-maps.png" alt="" width="24" height="24" />
+        <span>Google Maps</span>
+        <Icon name="arrow" />
+      </a>
     </div>
   </section>
 )}
 
 <style>
   .reviews {
-    padding-top: clamp(2rem, 3.5vw, 3rem);
+    margin-bottom: clamp(2rem, 3.5vw, 3rem);
   }
   .reviews__card {
-    padding: clamp(1.15rem, 2.2vw, 1.5rem) clamp(1.15rem, 2.6vw, 2rem) 0;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-  }
-  .reviews__bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem 2rem;
-    padding-bottom: clamp(1rem, 2vw, 1.35rem);
+    gap: .85rem 1.5rem;
+    padding: .9rem clamp(1.1rem, 2.4vw, 1.75rem);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
   }
   .reviews__identity {
-    display: grid;
-    gap: .3rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem 1.25rem;
     min-width: 0;
   }
   .reviews__brand {
-    font-size: clamp(1.65rem, 2.3vw, 2.05rem);
-    line-height: 1.05;
+    font-size: clamp(1.55rem, 2.1vw, 1.9rem);
+    line-height: 1;
     letter-spacing: -0.015em;
   }
   .reviews__line {
@@ -142,26 +115,17 @@ const ratingLabel = `${reviews.rating} von 5 Sternen bei ${reviews.count} Bewert
     flex: none;
   }
   .reviews__count {
-    font-size: 1.02rem;
+    font-size: 1.05rem;
     font-weight: 500;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
-  .reviews__meta {
-    color: var(--muted);
-    font-size: .875rem;
-    line-height: 1.35;
-  }
   .reviews__action {
-    gap: .55rem;
-    min-height: 3rem;
-    padding: .6rem 1.1rem;
+    gap: .5rem;
+    min-height: 2.85rem;
+    padding: .5rem 1.05rem;
     font-size: 1.1rem;
-    max-width: 100%;
-  }
-  .reviews__action .reviews__pin {
-    width: 1.25rem;
-    height: 1.25rem;
+    white-space: nowrap;
   }
   .reviews__action :global(.icon) {
     width: 1rem;
@@ -172,59 +136,22 @@ const ratingLabel = `${reviews.rating} von 5 Sternen bei ${reviews.count} Bewert
   .reviews__action:hover :global(.icon) {
     translate: 3px 0;
   }
-  .reviews__info {
-    border-top: 1px solid var(--line);
-  }
-  .reviews__info summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-    min-height: 2.75rem;
-    padding-block: .55rem;
-    color: var(--muted);
-    font-size: .875rem;
-    line-height: 1.35;
-    cursor: pointer;
-    list-style: none;
-  }
-  .reviews__info summary::-webkit-details-marker {
-    display: none;
-  }
-  .reviews__info summary:hover {
-    color: var(--ink);
-  }
-  .reviews__info summary :global(.icon) {
-    width: 1rem;
-    height: 1rem;
-    color: var(--brand-text);
-    flex: none;
-    transition: rotate .2s ease;
-  }
-  .reviews__info[open] summary :global(.icon) {
-    rotate: 180deg;
-  }
-  .reviews__info p {
-    padding-bottom: .9rem;
-    color: var(--muted);
-    font-size: .9rem;
-    line-height: 1.5;
-    max-width: 58rem;
-  }
 
   /* Compact variant on Kontakt & Anfahrt */
   .reviews-compact__card {
-    max-inline-size: 26rem;
-    padding: .85rem 1rem 0;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-  }
-  .reviews-compact__link {
     display: grid;
-    gap: .3rem;
+    gap: .35rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: .8rem 1rem;
+    background: var(--paper);
+    border: 2px solid #c9ced4;
+    border-radius: var(--radius);
     text-decoration: none;
-    padding-bottom: .35rem;
+    transition: border-color .18s cubic-bezier(.16, 1, .3, 1);
+  }
+  .reviews-compact__card:hover {
+    border-color: var(--ink);
   }
   .reviews-compact__brand {
     font: 700 1.35rem/1.05 var(--display);
@@ -251,48 +178,28 @@ const ratingLabel = `${reviews.rating} von 5 Sternen bei ${reviews.count} Bewert
   .reviews-compact__card .reviews__count {
     font-size: .95rem;
   }
-  .reviews-compact__link :global(.reviews-compact__arrow) {
+  .reviews-compact__card :global(.reviews-compact__arrow) {
     width: .95rem;
     height: .95rem;
     margin-inline-start: .15rem;
     color: var(--brand-text);
     transition: translate .18s cubic-bezier(.16, 1, .3, 1);
   }
-  .reviews-compact__link:hover .reviews-compact__brand {
-    color: var(--brand-hover);
-  }
-  .reviews-compact__link:hover :global(.reviews-compact__arrow) {
+  .reviews-compact__card:hover :global(.reviews-compact__arrow) {
     translate: 3px 0;
-  }
-  .reviews-compact__card .reviews__meta {
-    padding-bottom: .75rem;
-  }
-  .reviews-compact__card .reviews__info summary {
-    font-size: .84rem;
-  }
-  .reviews-compact__card .reviews__info p {
-    font-size: .85rem;
   }
 
   @media (max-width: 40rem) {
+    .reviews__card {
+      padding: .85rem 1rem;
+    }
     .reviews__action {
       width: 100%;
-      justify-content: center;
-      gap: .45rem;
-      font-size: .98rem;
-      padding: .55rem .75rem;
-      text-align: center;
-      text-wrap: balance;
     }
   }
   @media (max-width: 24rem) {
     .reviews__card {
-      padding-inline: .9rem;
-    }
-    .reviews__action {
-      font-size: .94rem;
-      gap: .35rem;
-      padding-inline: .55rem;
+      padding-inline: .85rem;
     }
     .reviews-compact__card {
       padding-inline: .8rem;
@@ -300,12 +207,8 @@ const ratingLabel = `${reviews.rating} von 5 Sternen bei ${reviews.count} Bewert
   }
   @media print {
     .reviews__action,
-    .reviews__info summary :global(.icon),
-    .reviews-compact__link :global(.reviews-compact__arrow) {
+    .reviews-compact__card :global(.reviews-compact__arrow) {
       display: none;
-    }
-    .reviews__info::details-content {
-      content-visibility: visible;
     }
   }
 </style>

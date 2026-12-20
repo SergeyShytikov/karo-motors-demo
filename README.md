@@ -2,7 +2,7 @@
 
 [Demo öffnen](https://sergeyshytikov.github.io/karo-motors-demo/)
 
-Deutschsprachiger Website-Entwurf für eine Kfz-Werkstatt in Hennigsdorf. Die Demo enthält die Startseite, den Katalog „Services & Preise“ mit eigenen Seiten für die einzelnen Leistungen, Kontakt und Anfahrt sowie Impressum und Datenschutz. Der Rückrufwunsch öffnet einen E-Mail-Entwurf. Anrufe und versendete E-Mails gehen an die Werkstatt.
+Deutschsprachiger Website-Entwurf für eine Kfz-Werkstatt in Hennigsdorf. Die Demo enthält die Startseite, den Katalog „Leistungen & Preise“ mit eigenen Seiten für die einzelnen Leistungen, Kontakt und Anfahrt sowie Impressum und Datenschutz. Der Rückrufwunsch öffnet einen E-Mail-Entwurf. Anrufe und versendete E-Mails gehen an die Werkstatt.
 
 ## Lokal öffnen
 
@@ -11,9 +11,18 @@ Mit Node.js 24 und npm:
 ```sh
 npm ci
 npm run build
+npm run check
 ```
 
 Danach lässt sich `dist/index.html` direkt im Browser öffnen. `npm run dev` startet den Entwicklungsserver.
+
+`npm run check` prüft die zuletzt gebaute Version in `dist/`. Das Skript prüft auf allen 28 Seiten die Texte, Leerzeichen, lokalen Links, eingebundenen Ressourcen und Robots-Metadaten. Es kontrolliert auch die Partnerlogos, ausgewählte Angaben in Impressum und Datenschutz sowie die Zuordnung der 34 Rückruflinks zu den Arbeiten. Bei einem Fehler endet die Prüfung mit Exit-Code 1.
+
+Für GitHub Pages verwendet die Website Verzeichnis-URLs. So lässt sich diese Variante lokal prüfen:
+
+```sh
+DEMO_HOST=github-pages npm run build && npm run check
+```
 
 ## Veröffentlichung
 
@@ -21,13 +30,13 @@ Ein Push auf den Branch `demo` baut die Website mit GitHub Actions und veröffen
 
 ## Servicekatalog
 
-Alle Beträge sind unverbindliche Musterpreise für die Demo. „Ab“ bezeichnet den Einstiegspreis für die angegebene Arbeit. Eine Diagnose und die anschließende Reparatur sind getrennte Leistungen. Vor dem Einsatz als Werkstattpreisliste müssen die Beträge und der jeweilige Leistungsumfang bestätigt werden. In `services` stehen die sechs hervorgehobenen Services zuerst. Jede Leistung hat mindestens einen Eintrag in `jobs`. Der erste Eintrag liefert das Preisbeispiel für die Übersicht. Ein Preis von `null` bedeutet „Auf Anfrage“.
+„Ab“ bezeichnet den Einstiegspreis für die angegebene Arbeit. Eine Diagnose und die anschließende Reparatur sind getrennte Leistungen. Vor dem Einsatz als Werkstattpreisliste müssen die Beträge und der jeweilige Leistungsumfang bestätigt werden. In `services` stehen die sechs hervorgehobenen Leistungen zuerst. Jede Leistung hat mindestens einen Eintrag in `jobs`. Der erste Eintrag liefert den Einstiegspreis für die Übersicht. Ein Preis von `null` bedeutet „Auf Anfrage“.
 
 Die URL einer Leistung folgt dem Muster `/leistungen/<id>/`. Die Links zum Rückruf übernehmen die gewählte Arbeit über `?leistung=`. Beim Hinzufügen einer Leistung braucht ihre ID ein passendes Piktogramm in `ServiceIcon.astro`.
 
 ## Fotos
 
-Die Fotos illustrieren die Demo. Die Startseite zeigt oben zwei Autos auf Hebebühnen und weiter unten ein Notebook im Fahrzeuginnenraum. „Services & Preise“ zeigt ein Auto mit geöffneter Motorhaube zwischen Werkstattgeräten, „Kontakt & Anfahrt“ einen Schlagschrauber an der Radmutter. Alle Motive sind verkleinert und werden als WebP von derselben Website geladen.
+Die Fotos illustrieren die Demo. Die Startseite zeigt oben zwei Autos auf Hebebühnen und weiter unten ein Notebook im Fahrzeuginnenraum. „Leistungen & Preise“ zeigt ein Auto mit geöffneter Motorhaube zwischen Werkstattgeräten, „Kontakt & Anfahrt“ einen Schlagschrauber an der Radmutter. Alle Motive sind verkleinert und werden als WebP von derselben Website geladen.
 
 - Fahrzeuge auf Hebebühnen: [Jae Park auf Pexels](https://www.pexels.com/photo/cars-in-car-repair-shop-4756887/).
 - Notebook im Fahrzeug: [ThisIsEngineering auf Pexels](https://www.pexels.com/photo/engineer-testing-sound-system-3862610/).
@@ -46,8 +55,10 @@ Barlow und Barlow Semi Condensed liegen als WOFF2 in `public/fonts/` und stehen 
 
 Das [Google-Maps-Symbol](https://www.gstatic.com/images/branding/product/2x/maps_48dp.png) neben „Route planen“ und bei den Bewertungen wird lokal aus `public/media/google-maps.png` geladen. Bewertungsdurchschnitt und Anzahl liegen lokal in [workshop.ts](src/data/workshop.ts). Erst ein Klick öffnet Google Maps oder Instagram.
 
-## Marken vor dem Footer
+## Partner vor dem Footer
 
-Das [GTÜ-Logo](https://www.gtue.de/fm/871/gtue-logo_rot-grau.png) kennzeichnet die HU/AU vor Ort. Das [Castrol-Service-Logo](https://karo-motors.com/wp-content/uploads/2023/08/castrol.webp) stammt aus dem Bereich „Unsere Partner“ auf der [Website der Werkstatt](https://karo-motors.com/).
+Auf der Startseite, im Katalog und auf der Kontaktseite stehen unter „Unsere Partner“ drei lokal gespeicherte Logos.
 
-Die Markenleiste auf Startseite, Leistungs- und Kontaktseite verlinkt die zugehörigen Leistungen. Die Logos stammen von [MANN-FILTER](https://www.mann-filter.com/de-de.html) und [Bosch Mobility Aftermarket](https://www.boschaftermarket.com/de/de/).
+- Das [Logo](https://karo-motors.com/wp-content/uploads/2023/11/logo1-1.webp) stammt von der früheren Website der Werkstatt und führt zur Prüfstelle [Ingenieurbüro Kungel](https://www.ibkungel.de/).
+- Das [GTÜ-Logo](https://www.gtue.de/fm/871/gtue-logo_rot-grau.png) führt zur HU/AU vor Ort.
+- Das [Logo von Castrol Service](https://karo-motors.com/wp-content/uploads/2023/08/castrol.webp) stammt von der früheren Website der Werkstatt und führt zum Ölwechsel.

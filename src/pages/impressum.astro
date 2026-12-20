@@ -5,48 +5,49 @@ import { workshop } from '../data/workshop';
 
 <Layout title="Impressum" description="Angaben gemäß § 5 DDG zur Kfz-Werkstatt KaRo Motors in Hennigsdorf.">
   <article class="legal wrap">
-    <h1>Impressum</h1>
+    <h1>Impressum</h1>{' '}
 
-    <h2>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</h2>
+    <h2>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</h2>{' '}
     <address>
-      {workshop.name}<br />
-      Inhaber: {workshop.owner}<br />
-      {workshop.street}<br />
-      {workshop.city}<br />
+      {workshop.name}<br />{' '}
+      Inhaber: {workshop.owner}<br />{' '}
+      {workshop.street}<br />{' '}
+      {workshop.city}<br />{' '}
       Deutschland
-    </address>
+    </address>{' '}
 
-    <h2>Kontakt</h2>
+    <h2>Kontakt</h2>{' '}
     <p>
-      Telefon (mobil): <a href={workshop.phoneHref}>{workshop.phone}</a><br />
-      Telefon (Festnetz): <a href="tel:+4933024945199">+49 3302 4945199</a><br />
+      Telefon (mobil): <a href={workshop.phoneHref}>{workshop.phone}</a><br />{' '}
+      Telefon (Festnetz): <a href="tel:+4933024945199">+49 3302 4945199</a><br />{' '}
       E-Mail: <a href={`mailto:${workshop.email}`}>{workshop.email}</a>
-    </p>
+    </p>{' '}
 
-    <h2>Umsatzsteuer-ID</h2>
-    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: DE323012719</p>
+    <h2>Umsatzsteuer-ID</h2>{' '}
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: DE323012719</p>{' '}
 
-    <h2>Zuständige Kammer</h2>
+    <h2>Zuständige Kammer</h2>{' '}
     <address>
-      Handwerkskammer Potsdam<br />
-      Charlottenstraße 34–36<br />
-      14467 Potsdam<br />
+      Handwerkskammer Potsdam<br />{' '}
+      Charlottenstraße 34–36<br />{' '}
+      14467 Potsdam<br />{' '}
       Deutschland
-    </address>
+    </address>{' '}
 
-    <h2>Berufsbezeichnung und berufsrechtliche Regelungen</h2>
+    <h2>Berufsbezeichnung und berufsrechtliche Regelungen</h2>{' '}
     <p>
-      Technischer Betriebsleiter: {workshop.owner}<br />
-      Berufsbezeichnung: Kraftfahrzeugtechnikermeister<br />
-      Verliehen in: Bundesrepublik Deutschland<br />
-      Der Betrieb ist in die Handwerksrolle der Handwerkskammer Potsdam eingetragen.
-    </p>
+      Technischer Betriebsleiter: {workshop.owner}<br />{' '}
+      Berufsbezeichnung: Kraftfahrzeugtechnikermeister<br />{' '}
+      Verliehen in: Bundesrepublik Deutschland<br />{' '}
+      Der Betrieb ist mit dem Kraftfahrzeugtechniker-Handwerk (Anlage A Nr. 20 HwO) in die Handwerksrolle der
+      Handwerkskammer Potsdam eingetragen.
+    </p>{' '}
     <p>
-      Es gelten folgende berufsrechtliche Regelungen: Handwerksordnung (HwO)<br />
+      Berufsrechtliche Regelungen: Gesetz zur Ordnung des Handwerks (Handwerksordnung – HwO)<br />{' '}
       Einsehbar unter: <a href="https://www.gesetze-im-internet.de/hwo/" rel="noreferrer">gesetze-im-internet.de/hwo</a>
-    </p>
+    </p>{' '}
 
-    <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
+    <h2>Verbraucherstreitbeilegung (§ 36 VSBG)</h2>{' '}
     <p>Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
   </article>
 </Layout>

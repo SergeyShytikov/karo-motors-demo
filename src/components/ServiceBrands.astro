@@ -1,35 +1,77 @@
 ---
 import { serviceUrl } from '../data/workshop';
 
-const brands = [
-  { name: 'GTÜ', label: 'HU/AU vor Ort', service: 'hu-au', file: 'gtue-logo.png', width: 380, height: 180 },
-  { name: 'Castrol Service', label: 'Ölwechsel', service: 'oelwechsel', file: 'castrol-service.webp', width: 435, height: 122 },
-  { name: 'MANN-FILTER', label: 'Filter', service: 'inspektion', file: 'mann-filter-logo.svg', width: 133, height: 67 },
-  { name: 'Bosch', label: 'Bremsenteile', service: 'bremsenwechsel', file: 'bosch-logo.svg', width: 433, height: 97 },
+const partners = [
+  {
+    name: 'Ingenieurbüro Kungel',
+    label: 'GTÜ-Prüfstelle',
+    href: 'https://www.ibkungel.de/',
+    external: true,
+    file: 'kungel-logo.webp',
+    width: 361,
+    height: 117,
+  },
+  {
+    name: 'GTÜ',
+    label: 'HU/AU vor Ort',
+    href: serviceUrl('hu-au'),
+    external: false,
+    file: 'gtue-logo.png',
+    width: 380,
+    height: 180,
+    compact: true,
+  },
+  {
+    name: 'Castrol Service',
+    label: 'Ölwechsel',
+    href: serviceUrl('oelwechsel'),
+    external: false,
+    file: 'castrol-service.webp',
+    width: 435,
+    height: 122,
+  },
 ];
 ---
-<section class="brands" aria-label="Marken und Prüfservice">
+<section class="brands" aria-labelledby="partners-title">
   <div class="wrap">
+    <h2 id="partners-title" class="brands__title">Unsere Partner</h2>{' '}
     <ul>
-      {brands.map(brand => (
-        <li><a href={serviceUrl(brand.service)} aria-label={`${brand.name} – ${brand.label}`}>
-          <span class="brand-mark"><img src={`/media/${brand.file}`} alt={brand.name} width={brand.width} height={brand.height} loading="lazy" /></span>
-        </a></li>
+      {partners.map(partner => (
+        <li>
+          <a
+            href={partner.href}
+            rel={partner.external ? 'noreferrer' : undefined}
+            aria-label={`${partner.name} – ${partner.label}`}
+          >
+            <span class:list={['brand-mark', { 'brand-mark--compact': partner.compact }]}>
+              <img
+                src={`/media/${partner.file}`}
+                alt={partner.name}
+                width={partner.width}
+                height={partner.height}
+                loading="lazy"
+              />
+            </span>
+          </a>
+        </li>
       ))}
     </ul>
   </div>
 </section>
 
 <style>
-  .brands { padding-block: clamp(1.75rem, 3vw, 3rem); background: white; }
-  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-  a { display: grid; justify-items: center; padding: .5rem; }
-  a:hover { background: var(--paper); }
-  .brand-mark { display: flex; align-items: center; justify-content: center; height: 2.75rem; }
-  img { width: auto; height: auto; max-height: 100%; max-width: min(8.5rem, 100%); }
+  .brands { padding-block: clamp(2rem, 3.5vw, 3.25rem); background: var(--paper); }
+  .brands__title { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); font-size: clamp(1.5rem, 2.4vw, 2rem); text-align: center; }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem clamp(2.25rem, 5vw, 4.5rem); margin: 0; padding: 0; list-style: none; }
+  a { display: flex; align-items: center; justify-content: center; padding: .6rem 1rem; border-radius: var(--radius); transition: background-color .18s cubic-bezier(.16, 1, .3, 1); }
+  a:hover { background: var(--mist); }
+  .brand-mark { display: flex; align-items: center; justify-content: center; height: 3.75rem; }
+  img { width: auto; height: auto; max-height: 100%; max-width: min(12.5rem, 100%); mix-blend-mode: multiply; }
+  .brand-mark--compact img { max-height: 85%; }
   @media (max-width: 600px) {
-    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; }
-    .brand-mark { height: 2.25rem; }
-    img { max-width: min(6.5rem, 100%); }
+    ul { gap: .75rem 1.25rem; }
+    a { padding: .5rem .65rem; }
+    .brand-mark { height: 2.75rem; }
+    img { max-width: min(clamp(7.75rem, 38vw, 10rem), 100%); }
   }
 </style>

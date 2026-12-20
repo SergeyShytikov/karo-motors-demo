@@ -6,8 +6,42 @@ import GoogleReviews from '../components/GoogleReviews.astro';
 import ServiceDirectory from '../components/ServiceDirectory.astro';
 import { workshop, homeCopy } from '../data/workshop';
 import '../styles/home.css';
+
+const [postalCode, ...localityParts] = workshop.city.split(' ');
+const addressLocality = localityParts.join(' ');
+if (!postalCode || !addressLocality) throw new Error(`Invalid workshop.city: ${workshop.city}`);
+
+const weekdays = new Map([
+  ['Mo–Fr', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']],
+  ['Sa', ['Saturday']],
+]);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  name: workshop.name,
+  url: 'https://karo-motors.de/',
+  telephone: workshop.phone,
+  email: workshop.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: workshop.street,
+    postalCode,
+    addressLocality,
+    addressCountry: 'DE',
+  },
+  openingHoursSpecification: workshop.hours
+    .filter(entry => entry.time !== 'Geschlossen')
+    .map(({ short, time }) => {
+      const dayOfWeek = weekdays.get(short);
+      if (!dayOfWeek) throw new Error(`Unknown opening hours label: ${short}`);
+      const [opens, closes] = time.split('–');
+      return { '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes };
+    }),
+  sameAs: [workshop.instagramUrl],
+};
 ---
-<Layout active="home" title="Kfz-Meisterwerkstatt in Hennigsdorf" description="KaRo Motors in Hennigsdorf. HU/AU mit der GTÜ vor Ort, Reifenservice, Wartung und Reparaturen. Termin telefonisch vereinbaren.">
+<Layout active="home" title="Kfz-Meisterwerkstatt in Hennigsdorf" description="KaRo Motors ist Ihre Kfz-Meisterwerkstatt in Hennigsdorf für Wartung, Reparaturen und Reifenservice. Die GTÜ führt die HU/AU bei uns vor Ort durch.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
   <section class="page-hero hero" aria-labelledby="hero-title">
     <picture class="page-hero__photo">
       <source media="(max-width: 40rem)" srcset="/media/workshop-lifts-small.webp" width="760" height="422" />
@@ -15,31 +49,31 @@ import '../styles/home.css';
     </picture>
     <div class="wrap page-hero__content">
       <div class="hero__copy">
-        <h1 id="hero-title"><span>Kfz-Meisterwerkstatt</span> <em>in Hennigsdorf.</em></h1>
-        <p class="hero__intro">{homeCopy.intro}</p>
+        <h1 id="hero-title"><span>Kfz-Meisterwerkstatt</span> <em>in Hennigsdorf.</em></h1>{' '}
+        <p class="hero__intro">{homeCopy.intro}</p>{' '}
         <div class="hero__actions">
-          <a class="button primary hero__call" href={workshop.phoneHref}><Icon name="phone" />{workshop.phone}</a>
-          <a class="button secondary" href={workshop.routeUrl} rel="noreferrer"><RouteLabel /></a>
+          <a class="button primary hero__call" href={workshop.phoneHref}><Icon name="phone" />{workshop.phone}</a>{' '}
+          <a class="button secondary" href={workshop.routeUrl} rel="noreferrer"><RouteLabel /></a>{' '}
         </div>
         <a class="text-link hero__callback" href="/kontakt/#rueckruf">Rückruf anfragen <Icon name="arrow" /></a>
       </div>
     </div>
-  </section>
+  </section>{' '}
 
-  <ServiceDirectory home />
+  <ServiceDirectory home />{' '}
 
-  <GoogleReviews />
+  <GoogleReviews />{' '}
 
   <section class="about wrap" aria-labelledby="about-title">
     <div class="about__image">
       <img src="/media/diagnostic-laptop.webp" srcset="/media/diagnostic-laptop-small.webp 760w, /media/diagnostic-laptop.webp 1536w" sizes="(max-width: 48rem) 100vw, 50vw" alt="Beispielfoto: Notebook mit Messkurven im Fahrzeuginnenraum" width="1536" height="1025" loading="lazy" />
     </div>
     <div class="about__copy">
-      <h2 id="about-title">{homeCopy.aboutTitle}</h2>
-      <p>{homeCopy.aboutBody}</p>
-      <p class="about__owner"><strong>{workshop.owner}</strong>Inhaber von KaRo Motors</p>
+      <h2 id="about-title">{homeCopy.aboutTitle}</h2>{' '}
+      <p>{homeCopy.aboutBody}</p>{' '}
+      <p class="about__owner"><strong>{workshop.owner}</strong>{' '}<span>Inhaber von KaRo Motors</span></p>{' '}
       <div class="about__links">
-        <a class="text-link" href="/kontakt/">Kontakt &amp; Anfahrt <Icon name="arrow" /></a>
+        <a class="text-link" href="/kontakt/">Kontakt &amp; Anfahrt <Icon name="arrow" /></a>{' '}
         <a class="about__instagram" href={workshop.instagramUrl} rel="noreferrer">
           <img src="/media/instagram.svg" alt="" width="20" height="20" />
           <span>{workshop.instagramHandle}</span>

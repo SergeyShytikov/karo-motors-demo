@@ -5,30 +5,30 @@ import { workshop } from '../data/workshop';
 
 <Layout title="Datenschutz" description="Datenschutzhinweise für karo-motors.de und die Kontaktaufnahme mit KaRo Motors in Hennigsdorf.">
   <article class="legal wrap">
-    <h1>Datenschutz</h1>
+    <h1>Datenschutz</h1>{' '}
     <p>
       Diese Datenschutzhinweise informieren Sie über die Verarbeitung personenbezogener Daten beim Besuch von{' '}
       <strong>karo-motors.de</strong> sowie bei der Kontaktaufnahme mit unserer Werkstatt.
-    </p>
+    </p>{' '}
 
-    <h2>Verantwortlicher</h2>
+    <h2>Verantwortlicher</h2>{' '}
     <address>
-      {workshop.name}<br />
-      Inhaber: {workshop.owner}<br />
-      {workshop.street}<br />
-      {workshop.city}<br />
-      Deutschland<br />
-      Telefon: <a href={workshop.phoneHref}>{workshop.phone}</a><br />
+      {workshop.name}<br />{' '}
+      Inhaber: {workshop.owner}<br />{' '}
+      {workshop.street}<br />{' '}
+      {workshop.city}<br />{' '}
+      Deutschland<br />{' '}
+      Telefon: <a href={workshop.phoneHref}>{workshop.phone}</a><br />{' '}
       E-Mail: <a href={`mailto:${workshop.email}`}>{workshop.email}</a>
-    </address>
+    </address>{' '}
 
-    <h2>Hosting über GoDaddy und Server-Logfiles</h2>
+    <h2>Hosting über GoDaddy und Server-Logfiles</h2>{' '}
     <p>
       Unsere Website <strong>karo-motors.de</strong> wird bei der GoDaddy.com, LLC, 100 S. Mill Ave, Suite 1600,
       Tempe, AZ 85281, USA gehostet (EU-Vertreter gemäß Art. 27 DSGVO: GoDaddy Deutschland GmbH, c/o Spaces,
       Gertrudenstraße 30–36, 50667 Köln, Deutschland). GoDaddy verarbeitet technische Zugriffsdaten als
       Auftragsverarbeiter gemäß Art. 28 DSGVO auf Grundlage des Datenverarbeitungszusatzes (DPA).
-    </p>
+    </p>{' '}
     <p>
       Beim Aufruf der Website speichert der Webserver automatisch Server-Logfiles (insbesondere IP-Adresse,
       Datum und Uhrzeit des Abrufs, abgerufene Datei, Statuscode, übertragene Datenmenge, Referrer-URL sowie
@@ -36,36 +36,36 @@ import { workshop } from '../data/workshop';
       DSGVO (berechtigtes Interesse an einer sicheren, stabilen Auslieferung der Website und der Abwehr von
       Angriffen). Logfiles werden nur so lange gespeichert, wie dies für Sicherheit und Fehleranalyse erforderlich
       ist, und anschließend automatisch gelöscht oder anonymisiert.
-    </p>
+    </p>{' '}
     <p>
       Eine Übermittlung personenbezogener Daten in die USA ist im Rahmen des Hostings möglich. Die GoDaddy
       Operating Company, LLC ist nach dem EU-U.S. Data Privacy Framework (Angemessenheitsbeschluss der
       EU-Kommission nach Art. 45 DSGVO) zertifiziert; ergänzend gelten EU-Standardvertragsklauseln gemäß
       Art. 46 Abs. 2 Buchst. c DSGVO.
-    </p>
+    </p>{' '}
     <p>
       Weitere Informationen: <a href="https://www.godaddy.com/de/legal/agreements/privacy-policy" rel="noreferrer">Datenschutzerklärung von GoDaddy</a> ·{' '}
       <a href="https://www.godaddy.com/de/legal/agreements/european-supplemental-privacy-notice" rel="noreferrer">Ergänzende Hinweise für Europa</a> ·{' '}
       <a href="https://www.godaddy.com/de/legal/agreements/data-processing-addendum" rel="noreferrer">Datenverarbeitungszusatz (DPA)</a>
-    </p>
+    </p>{' '}
 
-    <h2>Keine Cookies, keine Webanalyse</h2>
+    <h2>Keine Cookies, keine Webanalyse</h2>{' '}
     <p>
       Diese Website überträgt Inhalte verschlüsselt (HTTPS/TLS). Alle Bilder und Schriftarten liegen lokal auf
       unserem Server; es werden keine externen Schriftarten, Karten, Social-Media-Plugins oder Analysedienste
       eingebunden. Die Website setzt selbst keine Cookies und verwendet keinen Webspeicher (Local Storage oder Session
       Storage) im Browser.
-    </p>
+    </p>{' '}
 
-    <h2>Rückrufanfrage über die Website</h2>
+    <h2>Rückrufanfrage über die Website</h2>{' '}
     <p>
-      Wenn Sie im Formular <strong>E-Mail-Entwurf öffnen</strong> wählen, übergibt Ihr Browser Ihren Namen, Ihre
+      Wenn Sie im Formular auf <strong>E-Mail-Entwurf öffnen</strong> klicken, übergibt Ihr Browser Ihren Namen, Ihre
       Telefonnummer sowie freiwillige Angaben zu Leistung und Nachricht an Ihr E-Mail-Programm. Die Website selbst
       versendet und speichert Ihre Eingaben nicht. Erst wenn Sie die E-Mail absenden, erreicht Ihre Anfrage unsere
       Werkstatt.
-    </p>
+    </p>{' '}
 
-    <h2>Kontakt per Telefon oder E-Mail</h2>
+    <h2>Kontakt per Telefon oder E-Mail</h2>{' '}
     <p>
       Wenn Sie uns anrufen oder eine E-Mail senden, verarbeiten wir die von Ihnen übermittelten Kontakt- und
       Inhaltsdaten (zum Beispiel Name, Telefonnummer, E-Mail-Adresse, Fahrzeugdaten und Ihr Anliegen), um Ihre
@@ -74,20 +74,20 @@ import { workshop } from '../data/workshop';
       Vertragserfüllung); ohne Rückrufnummer oder E-Mail-Adresse können wir Sie nicht kontaktieren. Bei allgemeinen
       Anfragen beruht die Verarbeitung auf Art. 6 Abs. 1 Buchst. f DSGVO (berechtigtes Interesse an der
       Bearbeitung von Kundenanfragen).
-    </p>
+    </p>{' '}
     <p>
       Für den Empfang und Versand von E-Mails setzen wir unseren E-Mail-Dienstleister als technischen Empfänger
       ein; eine darüber hinausgehende Weitergabe an Dritte erfolgt nur, wenn dies zur Vertragsabwicklung oder
       gesetzlich erforderlich ist.
-    </p>
+    </p>{' '}
     <p>
       Kommt kein Auftrag zustande, löschen wir Ihre Anfrage, sobald sie abschließend geklärt ist und keine
       weiteren Rückfragen zu erwarten sind. Unterlagen zu erteilten Aufträgen und Rechnungen bewahren wir
       entsprechend den gesetzlichen handels- und steuerrechtlichen Aufbewahrungspflichten (insbesondere nach HGB
       und AO) auf.
-    </p>
+    </p>{' '}
 
-    <h2>Kontakt über WhatsApp</h2>
+    <h2>Kontakt über WhatsApp</h2>{' '}
     <p>
       Der Link <strong>WhatsApp</strong> führt zu einem Chat mit unserer Werkstatt. Es ist kein WhatsApp-Widget
       eingebunden; erst wenn Sie den Link öffnen, stellt Ihr Gerät eine Verbindung zu WhatsApp Ireland Limited
@@ -96,68 +96,69 @@ import { workshop } from '../data/workshop';
       Buchst. b DSGVO (Termin- oder Auftragsanfrage) beziehungsweise Art. 6 Abs. 1 Buchst. f DSGVO (allgemeine
       Anfragen). Die Nutzung von WhatsApp ist freiwillig; Sie können uns jederzeit auch telefonisch oder per E-Mail
       erreichen. Für die Speicherdauer gelten dieselben Kriterien wie bei E-Mail-Anfragen.
-    </p>
+    </p>{' '}
     <p>
       Hinweis: Bei der Nutzung von WhatsApp können Daten im Rahmen der Meta-Unternehmensgruppe auch in Drittländer
       (insbesondere die USA) übermittelt werden. Weitere Informationen finden Sie in der{' '}
       <a href="https://www.whatsapp.com/legal/privacy-policy-eea?lang=de" rel="noreferrer">Datenschutzrichtlinie von WhatsApp</a>.
-    </p>
+    </p>{' '}
 
-    <h2>Instagram</h2>
+    <h2>Instagram</h2>{' '}
     <p>
       Auf unserer Website verlinken wir auf unser Profil <strong>{workshop.instagramHandle}</strong> bei Instagram.
       Es sind weder ein Instagram-Plugin noch ein Feed eingebunden; erst wenn Sie den Link öffnen, stellt Ihr Gerät
       eine Verbindung zu Instagram her (Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland).
       Dabei kann Meta insbesondere Ihre IP-Adresse, technische Angaben zu Ihrem Browser oder Gerät sowie – sofern Sie
       bei Instagram eingeloggt sind – die Zuordnung zu Ihrem Konto verarbeiten.
-    </p>
+    </p>{' '}
     <p>
       Wenn Sie uns über Instagram schreiben, verarbeiten wir die übermittelten Angaben zur Bearbeitung Ihres Anliegens
       auf Grundlage von Art. 6 Abs. 1 Buchst. b DSGVO (Termin- oder Auftragsanfrage) beziehungsweise Art. 6 Abs. 1
       Buchst. f DSGVO (allgemeine Anfragen). Eine Übermittlung von Daten im Rahmen der Meta-Unternehmensgruppe in
-      Drittländer (insbesondere die USA) ist möglich. Weitere Informationen finden Sie in der{' '}
+      Drittländer (insbesondere die USA) ist möglich. Für die Speicherdauer gelten dieselben Kriterien wie bei
+      E-Mail-Anfragen. Weitere Informationen finden Sie in der{' '}
       <a href="https://privacycenter.instagram.com/policy?hl=de" rel="noreferrer">Datenschutzrichtlinie von Instagram (Meta)</a>.
-    </p>
+    </p>{' '}
 
-    <h2>Google Maps – Route und Bewertungen</h2>
+    <h2>Google Maps – Route und Bewertungen</h2>{' '}
     <p>
-      Auf unserer Website zeigen wir den Bewertungsdurchschnitt und die Anzahl der Bewertungen für {workshop.name} auf
-      Google Maps an. Diese Angaben laden wir von unserem eigenen Server. Wir binden weder eine Karte noch ein
-      Bewertungswidget von Google ein.
-    </p>
+      Auf unserer Website zeigen wir den Bewertungsdurchschnitt und die Anzahl der Google-Maps-Bewertungen
+      für {workshop.name} an. Wir übernehmen diese Angaben manuell auf unsere Website; sie werden zusammen mit der Seite
+      von unserem eigenen Server geladen. Wir binden keine Karten, Bewertungswidgets oder sonstigen Inhalte von
+      Google ein. Beim bloßen Aufruf unserer Website stellt Ihr Browser deshalb keine Verbindung zu Google her.
+    </p>{' '}
     <p>
-      Wenn Sie <strong>Route planen</strong> oder den Link zu <strong>Google Maps</strong> öffnen, wechseln Sie zu
-      Google Maps (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei kann Google unter
-      anderem Ihre IP-Adresse und Angaben zu Ihrem Browser oder Gerät erhalten.
-    </p>
-    <p>
-      <a href="https://policies.google.com/privacy?hl=de" rel="noreferrer">Datenschutzerklärung von Google</a>
-    </p>
+      Erst wenn Sie auf <strong>Route planen</strong> oder den Link zu den Bewertungen klicken, öffnet sich Google
+      Maps (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Ab diesem Zeitpunkt erhält Google
+      unter anderem Ihre IP-Adresse und Angaben zu Ihrem Browser oder Gerät. Für die weitere Verarbeitung gilt die{' '}
+      <a href="https://policies.google.com/privacy?hl=de" rel="noreferrer">Datenschutzerklärung von Google</a>.
+    </p>{' '}
 
-    <h2>Ihre Rechte</h2>
+    <h2>Ihre Rechte</h2>{' '}
     <p>
       Sie haben nach Maßgabe der DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17),
-      Einschränkung der Verarbeitung (Art. 18) sowie Datenübertragbarkeit (Art. 20 DSGVO).
-    </p>
+      Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20) sowie das Widerspruchsrecht
+      nach Art. 21 DSGVO.
+    </p>{' '}
 
-    <h2>Widerspruchsrecht nach Art. 21 DSGVO</h2>
+    <h2>Widerspruchsrecht nach Art. 21 DSGVO</h2>{' '}
     <p>
       <strong>
         Wenn wir Ihre personenbezogenen Daten auf Grundlage von Art. 6 Abs. 1 Buchst. f DSGVO (berechtigtes
         Interesse) verarbeiten, haben Sie das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben,
         jederzeit Widerspruch gegen diese Verarbeitung einzulegen.
       </strong>{' '}
-      Wir verarbeiten die personenbezogenen Daten dann nicht mehr, es sei denn, es liegen zwingende schutzwürdige
-      Gründe für die Verarbeitung vor oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung
-      von Rechtsansprüchen.
-    </p>
+      Wir verarbeiten Ihre personenbezogenen Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige
+      Gründe für die Verarbeitung nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die
+      Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.
+    </p>{' '}
 
-    <h2>Beschwerderecht bei einer Aufsichtsbehörde</h2>
+    <h2>Beschwerderecht bei einer Aufsichtsbehörde</h2>{' '}
     <p>
       Sie haben nach Art. 77 DSGVO das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Für
       Brandenburg zuständig ist die Landesbeauftragte für den Datenschutz und für das Recht auf Akteneinsicht,
       Stahnsdorfer Damm 77, 14532 Kleinmachnow.
-    </p>
+    </p>{' '}
     <p>
       <a href="https://www.lda.brandenburg.de/lda/de/service/formulare-und-musterschreiben/beschwerdeformular/" rel="noreferrer">Beschwerdeformular der Landesbeauftragten Brandenburg</a>
     </p>

@@ -7,107 +7,107 @@ import { services, workshop, jobKey } from '../data/workshop';
 import '../styles/inner.css';
 
 const emailHref = `mailto:${workshop.email}`;
-const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückruf anfragen')}`;
+const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückrufanfrage')}`;
 ---
 
 <Layout
   title="Kontakt & Anfahrt in Hennigsdorf"
-  description="KaRo Motors in Hennigsdorf erreichen. Telefonnummer, Öffnungszeiten und Anfahrt zur Kfz-Meisterwerkstatt."
+  description="Telefonnummer, Öffnungszeiten und Anfahrt zur Kfz-Meisterwerkstatt KaRo Motors in Hennigsdorf. Rufen Sie uns an oder bitten Sie um einen Rückruf."
   active="kontakt"
 >
   <header class="page-hero">
     <picture class="page-hero__photo page-hero__photo--contact">
       <source media="(max-width: 40rem)" srcset="/media/impact-wrench-small.webp" width="760" height="507" />
-      <img src="/media/impact-wrench.webp" alt="Beispielfoto: Schlagschrauber an der Radmutter eines Autoreifens" width="1536" height="1024" fetchpriority="high" />
+      <img src="/media/impact-wrench.webp" alt="Beispielfoto: Schlagschrauber an der Radmutter eines Pkw-Rads" width="1536" height="1024" fetchpriority="high" />
     </picture>
     <div class="wrap page-hero__content">
       <div class="page-hero__copy">
-        <h1 id="contact-title">Kontakt <em>&amp;&nbsp;Anfahrt</em></h1>
+        <h1 id="contact-title">Kontakt <em>&amp;&nbsp;Anfahrt</em></h1>{' '}
         <p>Rufen Sie uns an, planen Sie die Route oder bitten Sie um einen Rückruf.</p>
       </div>
     </div>
-  </header>
+  </header>{' '}
   <div class="inner-page">
     <section class="wrap contact" aria-labelledby="contact-title">
 
       <div class="contact-card">
         <div class="contact-details">
           <section aria-labelledby="contact-direct-title">
-            <h2 id="contact-direct-title">Werkstatt erreichen</h2>
-            <a class="button primary contact-details__phone" href={workshop.phoneHref}><Icon name="phone" />{workshop.phone}</a>
+            <h2 id="contact-direct-title">Werkstatt erreichen</h2>{' '}
+            <a class="button primary contact-details__phone" href={workshop.phoneHref}><Icon name="phone" />{workshop.phone}</a>{' '}
             <div class="contact-details__links">
-              <a class="contact-details__email" href={emailHref}>{workshop.email}</a>
+              <a class="contact-details__email" href={emailHref}>{workshop.email}</a>{' '}
               <a class="contact-details__instagram" href={workshop.instagramUrl} rel="noreferrer">
                 <img src="/media/instagram.svg" alt="" width="20" height="20" />
                 <span>Instagram ({workshop.instagramHandle})</span>
               </a>
             </div>
-          </section>
+          </section>{' '}
 
           <section id="anfahrt" aria-labelledby="contact-address-title">
-            <h2 id="contact-address-title" class="contact-sub">Adresse</h2>
-            <address>{workshop.street}<br />{workshop.city}</address>
+            <h2 id="contact-address-title" class="contact-sub">Adresse</h2>{' '}
+            <address>{workshop.street}<br />{' '}{workshop.city}</address>{' '}
             <a class="button secondary" href={workshop.routeUrl} rel="noreferrer">
               <RouteLabel />
             </a>
-          </section>
+          </section>{' '}
 
-          <GoogleReviews compact />
+          <GoogleReviews compact />{' '}
 
           <section id="oeffnungszeiten" aria-labelledby="contact-hours-title">
-            <h2 id="contact-hours-title" class="contact-sub">Öffnungszeiten</h2>
+            <h2 id="contact-hours-title" class="contact-sub">Öffnungszeiten</h2>{' '}
             <dl class="contact-hours">
               {workshop.hours.map(entry => (
                 <div>
-                  <dt>{entry.days}</dt>
-                  <dd>{entry.time}</dd>
+                  <dt>{entry.days}</dt>{' '}
+                  <dd>{entry.time}</dd>{' '}
                 </div>
               ))}
             </dl>
-          </section>
+          </section>{' '}
         </div>
 
         <section id="rueckruf" class="callback" aria-labelledby="callback-title">
-          <h2 id="callback-title">Rückruf anfragen</h2>
+          <h2 id="callback-title">Rückruf anfragen</h2>{' '}
           <div id="callback-fallback">
-            <p>Schreiben Sie uns Ihren Namen, Ihre Telefonnummer und Ihr Anliegen.</p>
-            <a class="button primary" href={callbackEmailHref}>E-Mail-Entwurf öffnen</a>
+            <p>Schreiben Sie uns Ihren Namen, Ihre Telefonnummer und Ihr Anliegen.</p>{' '}
+            <a class="button primary" href={callbackEmailHref}>E-Mail-Entwurf öffnen</a>{' '}
           </div>
           <form id="callback-form" class="callback-form" data-email={workshop.email} hidden>
             <div class="callback-form__pair">
               <div class="callback-form__field">
-                <label for="callback-name">Name</label>
+                <label for="callback-name">Name</label>{' '}
                 <input id="callback-name" name="name" autocomplete="name" maxlength="100" required />
-                <p id="callback-name-error" class="callback-form__error" hidden></p>
+                <p id="callback-name-error" class="callback-form__error" hidden></p>{' '}
               </div>
               <div class="callback-form__field">
-                <label for="callback-tel">Telefonnummer</label>
+                <label for="callback-tel">Telefonnummer</label>{' '}
                 <input id="callback-tel" name="tel" type="tel" autocomplete="tel" maxlength="40" required />
-                <p id="callback-tel-error" class="callback-form__error" hidden></p>
+                <p id="callback-tel-error" class="callback-form__error" hidden></p>{' '}
               </div>
             </div>
             <div class="callback-form__field">
-              <label for="callback-service">Leistung <span>(optional)</span></label>
+              <label for="callback-service">Leistung <span>(optional)</span></label>{' '}
               <select id="callback-service" name="service">
-                <option value="">Bitte auswählen</option>
-                {services.map(service => service.jobs.length === 1 ? (
-                  <option value={service.id}>{service.title}</option>
+                <option value="">Bitte auswählen</option>{' '}
+                {services.filter(service => service.id !== 'beleuchtung').map(service => service.jobs.length === 1 ? (
+                  <><option value={jobKey(service, service.jobs[0])}>{service.jobs[0].name}</option>{' '}</>
                 ) : (
                   <optgroup label={service.title}>
-                    {service.jobs.map(job => <option value={jobKey(service, job)}>{job.name}</option>)}
+                    {service.jobs.map(job => <><option value={jobKey(service, job)}>{job.name}</option>{' '}</>)}
                   </optgroup>
                 ))}
-              </select>
+              </select>{' '}
             </div>
             <div class="callback-form__field">
-              <label for="callback-message">Nachricht <span>(optional)</span></label>
-              <textarea id="callback-message" name="message" rows="3" maxlength="400"></textarea>
+              <label for="callback-message">Nachricht <span>(optional)</span></label>{' '}
+              <textarea id="callback-message" name="message" rows="3" maxlength="400"></textarea>{' '}
             </div>
-            <p id="callback-help" class="callback-help">Ihr E-Mail-Programm öffnet einen Entwurf. Dort können Sie Ihre Anfrage prüfen und absenden.</p>
-            <button type="submit" class="button primary" aria-describedby="callback-help">E-Mail-Entwurf öffnen</button>
+            <p id="callback-help" class="callback-help">Ihr E-Mail-Programm öffnet einen Entwurf. Dort können Sie Ihre Anfrage prüfen und absenden.</p>{' '}
+            <button type="submit" class="button primary" aria-describedby="callback-help">E-Mail-Entwurf öffnen</button>{' '}
             <p id="callback-status" class="callback-help" role="status" hidden>
               Falls sich kein E-Mail-Programm öffnet, <a href={workshop.phoneHref}>rufen Sie uns an</a>.
-            </p>
+            </p>{' '}
           </form>
           <a class="callback__privacy" href="/datenschutz/">Datenschutzhinweise</a>
         </section>
@@ -127,9 +127,11 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückruf a
       const phoneError = document.getElementById('callback-tel-error');
       const status = document.getElementById('callback-status');
 
+      const serviceAliases = new Map([['beleuchtung', 'batterie']]);
       const requestedService = new URLSearchParams(window.location.search).get('leistung');
-      if (requestedService && Array.from(serviceField.options).some(option => option.value === requestedService)) {
-        serviceField.value = requestedService;
+      const mappedService = requestedService ? (serviceAliases.get(requestedService) ?? requestedService) : null;
+      if (mappedService && Array.from(serviceField.options).some(option => option.value === mappedService)) {
+        serviceField.value = mappedService;
       }
 
       function showError(field, error, message) {
@@ -175,7 +177,7 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückruf a
 
         const service = serviceField.value ? serviceField.selectedOptions[0].text : '';
         const message = messageField.value.trim();
-        const subject = service ? `Rückruf anfragen – ${service}` : 'Rückruf anfragen';
+        const subject = service ? `Rückrufanfrage – ${service}` : 'Rückrufanfrage';
         const body = ['Guten Tag,', '', 'bitte rufen Sie mich zurück.', '', `Name: ${name}`, `Telefon: ${phone}`];
         if (service) body.push(`Leistung: ${service}`);
         if (message) body.push('', message);

@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ServiceDirectory from '../components/ServiceDirectory.astro';
 ---
-<Layout active="leistungen" title="Services & Preise in Hennigsdorf" description="Werkstattservice in Hennigsdorf. Finden Sie die passende Arbeit, lesen Sie, was dazugehört, und fragen Sie den Preis für Ihr Auto an.">
+<Layout active="leistungen" title="Leistungen & Preise in Hennigsdorf" description="Werkstattleistungen und Preise bei KaRo Motors in Hennigsdorf. Erfahren Sie, welche Arbeiten im Preis enthalten sind, und fragen Sie einen Termin an.">
   <header class="page-hero services-hero">
     <picture class="page-hero__photo">
       <source media="(max-width: 40rem)" srcset="/media/workshop-service-small.webp" width="760" height="506" />
@@ -10,11 +10,11 @@ import ServiceDirectory from '../components/ServiceDirectory.astro';
     </picture>
     <div class="wrap page-hero__content">
       <div class="page-hero__copy">
-        <h1>Services <em>&amp;&nbsp;Preise</em></h1>
+        <h1>Leistungen <em>&amp;&nbsp;Preise</em></h1>{' '}
         <p>Der Preis richtet sich nach Fahrzeug und Aufwand.</p>
       </div>
     </div>
-  </header>
+  </header>{' '}
   <ServiceDirectory />
 
   <script is:inline>

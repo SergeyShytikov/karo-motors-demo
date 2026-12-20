@@ -15,29 +15,29 @@ const groups = home
 ---
 {home && (
   <section class="board wrap" aria-labelledby="board-title">
-    <h2 id="board-title" class="board__title">Häufige Services</h2>
+    <h2 id="board-title" class="board__title">Häufige Leistungen</h2>{' '}
     <ul class="board__list">
       {featured.map(service => (
         <li>
           <a id={service.id} href={serviceUrl(service.id)}>
             <ServiceIcon name={service.id} />
-            <span class="service-name">{service.title}</span>
+            <span class="service-name">{service.title}</span>{' '}
             <ExamplePrice price={service.jobs[0].price} />
-          </a>
+          </a>{' '}
         </li>
       ))}
     </ul>
   </section>
-)}
+)}{' '}
 <section class:list={['directory', 'wrap', { 'directory--catalog': !home }]} aria-labelledby="directory-title">
   {home ? (
     <div class="directory__head">
-      <h2 id="directory-title">Weitere Services</h2>
-      <a class="text-link" href="/leistungen/">Alle Services &amp; Preise <Icon name="arrow" /></a>
+      <h2 id="directory-title">Weitere Leistungen</h2>{' '}
+      <a class="text-link" href="/leistungen/">Alle Leistungen &amp; Preise <Icon name="arrow" /></a>
     </div>
   ) : (
-    <h2 id="directory-title" class="visually-hidden">Alle Services</h2>
-  )}
+    <h2 id="directory-title" class="visually-hidden">Alle Leistungen</h2>
+  )}{' '}
   {groups.map(entries => (
     <ul class:list={['directory__list', { 'directory__list--compact': home }]}>
       {entries.map(service => (
@@ -46,11 +46,11 @@ const groups = home
             <ServiceIcon name={service.id} />
             <span class="directory__label">
               <span class="service-name">{service.title}</span>
-              {!home && <span class="job-label">{service.priceLabel ?? service.jobs[0].name}</span>}
+              {!home && <>{' '}<span class="job-label">{service.priceLabel ?? service.jobs[0].name}</span></>}
             </span>
-            {!home && <ExamplePrice price={service.jobs[0].price} />}
+            {!home && <>{' '}<ExamplePrice price={service.jobs[0].price} /></>}
             <Icon name="arrow" />
-          </a>
+          </a>{' '}
         </li>
       ))}
     </ul>

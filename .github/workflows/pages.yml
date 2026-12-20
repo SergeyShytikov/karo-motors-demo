@@ -28,11 +28,8 @@ jobs:
         env:
           DEMO_HOST: github-pages
           ASTRO_TELEMETRY_DISABLED: '1'
-      - name: Check the five pages
-        run: |
-          for page in index leistungen/index kontakt/index impressum/index datenschutz/index; do
-            test -s "dist/$page.html"
-          done
+      - name: Check built site
+        run: npm run check
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

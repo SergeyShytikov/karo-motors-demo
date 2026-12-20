@@ -32,7 +32,7 @@ export const workshop = {
 export const homeCopy = {
   intro: 'HU/AU durch die GTÜ bei uns im Haus, Inspektion, Reifenservice, Bremsen, Diagnose und Reparaturen. Vereinbaren Sie Ihren Termin telefonisch, per WhatsApp oder Rückrufanfrage.',
   aboutTitle: 'Ihre freie Werkstatt vor Ort.',
-  aboutBody: 'Wir warten und reparieren Fahrzeuge in der Philipp-Pforr-Straße 9A. Unser Kfz-Meisterbetrieb ist in der Handwerksrolle der Handwerkskammer Potsdam eingetragen.',
+  aboutBody: 'Wir warten und reparieren Fahrzeuge in der Philipp-Pforr-Straße 9A. Unsere Kfz-Meisterwerkstatt ist in der Handwerksrolle der Handwerkskammer Potsdam eingetragen.',
 };
 
 // Base starting prices, shown as "ab". The first job is shown in the overview, never a price for the whole category.

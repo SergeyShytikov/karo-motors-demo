@@ -12,6 +12,7 @@ const allowedWords = new Set(['KaRo', 'WhatsApp', 'GoDaddy', 'GmbH', 'HwO']);
 const forbidden = [
   /Musterpreis/i, /bis 17 Zoll/i, /R134a/i, /\bMANN-FILTER\b/i, /\bBosch\b/i,
   /Services & Preise/i, /Häufige Services/i, /Weitere Services/i, /Website-Demo/i,
+  /Meisterbetrieb/i, /KFZ-/,
 ];
 const dist = process.env.CHECK_SITE_DIST
   ? path.resolve(process.env.CHECK_SITE_DIST) + path.sep

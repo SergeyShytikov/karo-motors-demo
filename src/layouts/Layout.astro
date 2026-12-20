@@ -96,7 +96,10 @@ const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entr
               <a class="visit__phone" href={workshop.phoneHref}>{workshop.phone}</a>{' '}
             </div>
             <div class="visit__actions">
-              <a class="button on-brand" href={workshop.routeUrl} rel="noreferrer"><RouteLabel /></a>{' '}
+              <a class="button on-brand visit__whatsapp" href={workshop.whatsappHref} rel="noreferrer" aria-label="Termin per WhatsApp anfragen">
+                <img src="/media/whatsapp.svg" alt="" width="22" height="22" />
+                <span>WhatsApp</span>
+              </a>{' '}
               <a class="button on-brand-outline" href="/kontakt/#rueckruf">Rückruf anfragen</a>
             </div>
           </div>

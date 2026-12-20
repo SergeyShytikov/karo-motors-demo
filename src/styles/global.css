@@ -129,6 +129,8 @@ img, svg { display: block; max-width: 100%; }
 .visit__phone { display: inline-block; font: 700 clamp(1.7rem, 2.6vw, 2.3rem)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -0.015em; text-decoration: none; white-space: nowrap; }
 .visit__phone:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
 .visit__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.visit__whatsapp { color: var(--ink); }
+.visit__whatsapp img { width: 1.25rem; height: 1.25rem; flex: none; }
 .visit :focus-visible { outline-color: #fff; }
 
 /* One frame for the homepage, services and contact. */

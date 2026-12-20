@@ -8,26 +8,15 @@ interface Props {
 const { compact = false } = Astro.props;
 const { reviews } = workshop;
 const stars = Array.from({ length: reviews.stars });
-const ratingLabel = `${reviews.rating} von 5 Sternen bei ${reviews.count} Bewertungen auf Google Maps`;
+const ratingLabel = `${reviews.rating} von 5 Sternen bei ${reviews.count} Bewertungen auf Google Maps, Stand ${reviews.checkedMonth}`;
 ---
 {compact ? (
   <section id="bewertungen" class="reviews-compact" aria-labelledby="contact-reviews-title">
     <h2 id="contact-reviews-title" class="contact-sub">Bewertungen</h2>{' '}
-    <a class="reviews-compact__card" href={reviews.url} rel="noreferrer" aria-label={`${workshop.name}: ${ratingLabel}`}>
-      <span class="reviews-compact__brand"><em>KaRo</em> Motors</span>{' '}
-      <span class="reviews__line">
-        <img class="reviews__pin" src="/media/google-maps.png" alt="" width="20" height="20" />
-        <span class="reviews__score">{reviews.rating}</span>{' '}
-        <span class="reviews__stars" aria-hidden="true">
-          {stars.map(() => (
-            <svg class="reviews__star" viewBox="0 0 24 24" width="18" height="18" focusable="false">
-              <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor" />
-            </svg>
-          ))}
-        </span>
-        <span class="reviews__count">({reviews.count})</span>
-        <Icon name="arrow" class="reviews-compact__arrow" />
-      </span>
+    <a class="button secondary reviews-compact__link" href={reviews.url} rel="noreferrer">
+      <img class="reviews__pin" src="/media/google-maps.png" alt="" width="20" height="20" />
+      <span>Bewertungen auf Google Maps lesen</span>
+      <Icon name="arrow" />
     </a>
   </section>
 ) : (
@@ -43,8 +32,8 @@ const ratingLabel = `${reviews.rating} von 5 Sternen bei ${reviews.count} Bewert
                 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor" />
               </svg>
             ))}
-          </span>
-          <span class="reviews__count">({reviews.count})</span>
+          </span>{' '}
+          <span class="reviews__count">({reviews.count})*</span>
         </div>
       </div>{' '}
       <a class="button secondary reviews__action" href={reviews.url} rel="noreferrer" aria-label={`Bewertungen für ${workshop.name} auf Google Maps lesen`}>
@@ -52,7 +41,10 @@ const ratingLabel = `${reviews.rating} von 5 Sternen bei ${reviews.count} Bewert
         <span>Google Maps</span>
         <Icon name="arrow" />
       </a>
-    </div>
+    </div>{' '}
+    <p class="reviews__note">
+      * Google Maps, Stand {reviews.checkedMonth}. Keine Prüfung, ob die Bewertungen von Werkstattkunden stammen.
+    </p>
   </section>
 )}
 
@@ -137,55 +129,30 @@ const ratingLabel = `${reviews.rating} von 5 Sternen bei ${reviews.count} Bewert
     translate: 3px 0;
   }
 
-  /* Compact variant on Kontakt & Anfahrt */
-  .reviews-compact__card {
-    display: grid;
-    gap: .35rem;
-    width: fit-content;
+  .reviews__note {
+    margin-top: .45rem;
+    padding-inline: .25rem;
+    font-size: .8125rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  /* Compact link on Kontakt & Anfahrt */
+  .reviews-compact__link {
+    gap: .5rem;
     max-width: 100%;
-    padding: .8rem 1rem;
-    background: var(--paper);
-    border: 2px solid #c9ced4;
-    border-radius: var(--radius);
-    text-decoration: none;
-    transition: border-color .18s cubic-bezier(.16, 1, .3, 1);
+    min-height: 2.85rem;
+    padding: .5rem 1.05rem;
+    font-size: 1.05rem;
+    text-align: left;
   }
-  .reviews-compact__card:hover {
-    border-color: var(--ink);
-  }
-  .reviews-compact__brand {
-    font: 700 1.35rem/1.05 var(--display);
-    color: var(--ink);
-    letter-spacing: -0.015em;
-  }
-  .reviews-compact__brand em {
-    font-weight: 800;
-    font-style: italic;
-    color: var(--brand-text);
-    letter-spacing: -0.015em;
-  }
-  .reviews-compact__card .reviews__pin {
-    width: 1.15rem;
-    height: 1.15rem;
-  }
-  .reviews-compact__card .reviews__score {
-    font-size: 1.0625rem;
-  }
-  .reviews-compact__card .reviews__star {
-    width: 1.05rem;
-    height: 1.05rem;
-  }
-  .reviews-compact__card .reviews__count {
-    font-size: .95rem;
-  }
-  .reviews-compact__card :global(.reviews-compact__arrow) {
-    width: .95rem;
-    height: .95rem;
-    margin-inline-start: .15rem;
+  .reviews-compact__link :global(.icon) {
+    width: 1rem;
+    height: 1rem;
     color: var(--brand-text);
     transition: translate .18s cubic-bezier(.16, 1, .3, 1);
   }
-  .reviews-compact__card:hover :global(.reviews-compact__arrow) {
+  .reviews-compact__link:hover :global(.icon) {
     translate: 3px 0;
   }
 
@@ -201,13 +168,10 @@ const ratingLabel = `${reviews.rating} von 5 Sternen bei ${reviews.count} Bewert
     .reviews__card {
       padding-inline: .85rem;
     }
-    .reviews-compact__card {
-      padding-inline: .8rem;
-    }
   }
   @media print {
     .reviews__action,
-    .reviews-compact__card :global(.reviews-compact__arrow) {
+    .reviews-compact__link :global(.icon) {
       display: none;
     }
   }

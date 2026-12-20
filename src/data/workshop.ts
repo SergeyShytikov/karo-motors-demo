@@ -23,14 +23,14 @@ export const workshop = {
     rating: '4,9',
     stars: 5,
     count: 279,
-    // Internal record; not shown publicly.
     checkedDate: '16.12.2026',
+    checkedMonth: '12/2026',
     url: 'https://www.google.com/maps/place//data=!4m4!3m3!1s0x47a8ff8a1beb2ce1:0xf94f8814878878e2!9m1!1b1?hl=de',
   },
 };
 
 export const homeCopy = {
-  intro: 'HU/AU mit der GTÜ vor Ort, Inspektion, Reifenservice, Bremsen, Diagnose und Reparaturen. Rufen Sie uns an und vereinbaren Sie einen Termin.',
+  intro: 'HU/AU durch die GTÜ bei uns im Haus, Inspektion, Reifenservice, Bremsen, Diagnose und Reparaturen. Vereinbaren Sie Ihren Termin telefonisch, per WhatsApp oder Rückrufanfrage.',
   aboutTitle: 'Ihre freie Werkstatt vor Ort.',
   aboutBody: 'Wir warten und reparieren Fahrzeuge in der Philipp-Pforr-Straße 9A. Unser Kfz-Meisterbetrieb ist in der Handwerksrolle der Handwerkskammer Potsdam eingetragen.',
 };
@@ -72,7 +72,7 @@ export const services: Service[] = [
     note: 'Über die Prüfplakette entscheidet der Prüfingenieur. Bitte bringen Sie die Zulassungsbescheinigung Teil I mit, zur Nachprüfung auch den Prüfbericht.',
     jobs: [
       { name: 'HU/AU für Pkw', unit: 'inkl. Prüfgebühr', price: 165, detail: 'Hauptuntersuchung mit Abgasuntersuchung für einen Pkw, inklusive Prüfgebühr. Vorab-Check, Reparaturen und Nachprüfung werden separat berechnet.' },
-      { id: 'vorab-check', name: 'Vorab-Check zur HU', price: 34.99, detail: 'Sicht- und Funktionsprüfung vor dem HU-Termin. Die HU/AU selbst wird separat berechnet.' },
+      { id: 'vorab-check', name: 'Vorab-Check zur HU', price: 35, detail: 'Sicht- und Funktionsprüfung vor dem HU-Termin. Die HU/AU selbst wird separat berechnet.' },
     ],
   },
   {
@@ -91,7 +91,7 @@ export const services: Service[] = [
       { name: 'Räderwechsel', unit: '4 Räder inkl. Auswuchten', price: 52, detail: 'Vier Pkw-Kompletträder wechseln und auswuchten. Dabei prüfen wir Luftdruck und Profiltiefe. Die Einlagerung kostet extra.' },
       { id: 'einlagerung', name: 'Räder einlagern', unit: '4 Räder pro Saison', price: 65, detail: 'Ein Satz mit vier Pkw-Rädern für eine Saison. Der Räderwechsel wird separat berechnet.' },
       { id: 'montage', name: 'Reifenmontage', unit: 'pro Reifen auf Stahlfelge', price: 15, detail: 'Einen mitgebrachten Pkw-Reifen auf eine Stahlfelge ziehen und das Rad auswuchten. Bei Alufelgen und Sondergrößen kann der Preis abweichen. Die Entsorgung des alten Reifens kostet extra.' },
-      { id: 'auswuchten', name: 'Räder auswuchten', unit: 'pro losem Rad', price: 11.50, detail: 'Ein einzelnes, bereits abmontiertes Pkw-Rad auswuchten. Beim Räderwechsel und bei der Reifenmontage ist das Auswuchten schon enthalten.' },
+      { id: 'auswuchten', name: 'Räder auswuchten', unit: 'pro losem Rad', price: 12, detail: 'Ein einzelnes, bereits abmontiertes Pkw-Rad auswuchten. Beim Räderwechsel und bei der Reifenmontage ist das Auswuchten schon enthalten.' },
       { id: 'entsorgung', name: 'Altreifen entsorgen', unit: 'pro Reifen ohne Felge', price: 10, detail: 'Entsorgung eines Pkw-Reifens ohne Felge. Die Demontage von der Felge wird separat berechnet.' },
     ],
   },
@@ -107,7 +107,7 @@ export const services: Service[] = [
       'Frisches Motoröl einfüllen, Ölstand und Dichtheit prüfen',
       'Ölserviceanzeige zurücksetzen, sofern vorhanden',
     ],
-    jobs: [{ name: 'Ölwechsel mit Filter', unit: 'inkl. Motoröl und Filter', price: 99, detail: 'Wir wechseln Motoröl und Ölfilter und entsorgen das Altöl.' }],
+    jobs: [{ name: 'Ölwechsel mit Filter', unit: 'inkl. Motoröl und Filter', price: 100, detail: 'Wir wechseln Motoröl und Ölfilter und entsorgen das Altöl.' }],
   },
   {
     id: 'bremsenwechsel',
@@ -124,7 +124,7 @@ export const services: Service[] = [
     jobs: [
       { name: 'Bremsbeläge vorn', unit: 'inkl. Einbau', price: 180, detail: 'Ein Satz Bremsbeläge für die Vorderachse eines Pkw, inklusive Einbau. Sind auch die Bremsscheiben verschlissen, besprechen wir den Wechsel vorab mit Ihnen.' },
       { id: 'scheiben', name: 'Scheiben und Beläge vorn', unit: 'inkl. Einbau', price: 280, detail: 'Zwei Bremsscheiben und ein Satz Bremsbeläge für die Vorderachse eines Pkw, inklusive Einbau. Der Preis hängt von der Bremsanlage ab.' },
-      { id: 'fluessigkeit', name: 'Bremsflüssigkeit wechseln', price: 74.99, detail: 'Bremsflüssigkeit erneuern und das Bremssystem entlüften, inklusive Bremsflüssigkeit. Ist dafür ein Diagnosetester nötig, klären wir den Mehraufwand vorab.' },
+      { id: 'fluessigkeit', name: 'Bremsflüssigkeit wechseln', price: 75, detail: 'Bremsflüssigkeit erneuern und das Bremssystem entlüften, inklusive Bremsflüssigkeit. Ist dafür ein Diagnosetester nötig, klären wir den Mehraufwand vorab.' },
     ],
   },
   {
@@ -141,7 +141,7 @@ export const services: Service[] = [
       'Weitere fällige Arbeiten vorab mit Ihnen abstimmen',
       'Serviceanzeige zurücksetzen, sofern vorhanden',
     ],
-    jobs: [{ name: 'Kleine Inspektion', unit: 'inkl. Ölwechsel mit Ölfilter', price: 149, detail: 'Wir wechseln Motoröl und Ölfilter und führen eine Sicht- und Funktionsprüfung durch. Je nach Wartungsplan können weitere Filter, Zündkerzen oder andere Arbeiten fällig sein. Die Kosten dafür besprechen wir, bevor wir anfangen.' }],
+    jobs: [{ name: 'Kleine Inspektion', unit: 'inkl. Ölwechsel mit Ölfilter', price: 150, detail: 'Wir wechseln Motoröl und Ölfilter und führen eine Sicht- und Funktionsprüfung durch. Je nach Wartungsplan können weitere Filter, Zündkerzen oder andere Arbeiten fällig sein. Die Kosten dafür besprechen wir, bevor wir anfangen.' }],
   },
   {
     id: 'klimawartung',
@@ -155,7 +155,7 @@ export const services: Service[] = [
       'Bei Geruch Innenraumfilter und Verdampfer prüfen',
     ],
     jobs: [
-      { name: 'Klimawartung', price: 99.99, detail: 'Für eine funktionierende Pkw-Klimaanlage. Wir prüfen die Kühlleistung, saugen das Kältemittel ab, befüllen die Anlage nach Herstellervorgabe und prüfen sie erneut. Kältemittel wird je nach Bedarf separat berechnet. Ist die Anlage leer, suchen wir zuerst die Ursache.' },
+      { name: 'Klimawartung', price: 100, detail: 'Für eine funktionierende Pkw-Klimaanlage. Wir prüfen die Kühlleistung, saugen das Kältemittel ab, befüllen die Anlage nach Herstellervorgabe und prüfen sie erneut. Kältemittel wird je nach Bedarf separat berechnet. Ist die Anlage leer, suchen wir zuerst die Ursache.' },
       { id: 'check', name: 'Klimaanlage prüfen', unit: 'Kurzcheck, 15 Minuten', price: 20, detail: 'Funktions-, Druck- und Dichtheitsprüfung sowie Messung der Kühlleistung. Ohne Befüllung oder Reparatur.' },
     ],
   },
@@ -172,7 +172,7 @@ export const services: Service[] = [
     ],
     jobs: [
       { name: 'Fehlerspeicher auslesen', price: 20, detail: 'Wir lesen die Fehlercodes aus und erklären sie Ihnen. Weitere Messungen, Ersatzteile und Einbau kosten extra.' },
-      { id: 'fehlersuche', name: 'Fehlersuche', price: 49, detail: 'Welche Messungen wir durchführen, vereinbaren wir vorab mit Ihnen. Muss etwa ein Sensor ersetzt werden, nennen wir Ihnen die Kosten für das Ersatzteil und den Einbau. Wir tauschen ihn erst nach Ihrer Freigabe aus.' },
+      { id: 'fehlersuche', name: 'Fehlersuche', price: 50, detail: 'Welche Messungen wir durchführen, vereinbaren wir vorab mit Ihnen. Muss etwa ein Sensor ersetzt werden, nennen wir Ihnen die Kosten für das Ersatzteil und den Einbau. Wir tauschen ihn erst nach Ihrer Freigabe aus.' },
     ],
   },
   {
@@ -182,7 +182,7 @@ export const services: Service[] = [
     priceLabel: 'Licht- & Batterie-Check',
     summary: 'Dreht der Anlasser nur langsam? Wir prüfen, ob die 12-Volt-Batterie noch genug Leistung für den Start hat, auch bei Kälte.',
     scope: ['Ladezustand und Startleistung testen', 'Anschlüsse auf festen Sitz und Korrosion prüfen', 'Bei Bedarf mit Ihnen eine passende Ersatzbatterie auswählen'],
-    jobs: [{ name: 'Licht und Batterie prüfen', price: 11.99, detail: 'Wir testen die 12-Volt-Starterbatterie, die Lichtmaschine und die Außenbeleuchtung. Eine neue Batterie und der Einbau kosten extra.' }],
+    jobs: [{ name: 'Licht und Batterie prüfen', price: 12, detail: 'Wir testen die 12-Volt-Starterbatterie, die Lichtmaschine und die Außenbeleuchtung. Eine neue Batterie und der Einbau kosten extra.' }],
   },
   {
     id: 'beleuchtung',
@@ -191,7 +191,7 @@ export const services: Service[] = [
     priceLabel: 'Licht- & Batterie-Check',
     summary: 'Ein Scheinwerfer ist ausgefallen oder das Bremslicht bleibt dunkel? Wir prüfen die betroffene Leuchte und ihre Stromversorgung.',
     scope: ['Abblendlicht, Fernlicht und Blinker prüfen', 'Rückleuchten und Bremslicht kontrollieren', 'Defekte Leuchtmittel je nach Bauart wechseln'],
-    jobs: [{ name: 'Licht und Batterie prüfen', price: 11.99, detail: 'Der gemeinsame Check umfasst Außenbeleuchtung, Starterbatterie und Lichtmaschine. Leuchtmittel und Einbau kosten extra.' }],
+    jobs: [{ name: 'Licht und Batterie prüfen', price: 12, detail: 'Der gemeinsame Check umfasst Außenbeleuchtung, Starterbatterie und Lichtmaschine. Leuchtmittel und Einbau kosten extra.' }],
   },
   {
     id: 'winter-check',
@@ -199,7 +199,7 @@ export const services: Service[] = [
     title: 'Winter-Check',
     summary: 'Vor dem ersten Frost prüfen wir, ob Ihr Auto zuverlässig anspringt, die Scheiben frei werden und der Frostschutz ausreicht.',
     scope: ['Batterie und Beleuchtung testen', 'Heizung, Gebläse, Scheibenwischer und Scheibenwaschanlage prüfen', 'Frostschutz in Kühlmittel und Scheibenwaschwasser messen', 'Bremsen, Reifendruck und Profiltiefe kontrollieren'],
-    jobs: [{ name: 'Winter-Check für Pkw', price: 39.99, detail: 'Das Nachfüllen von Flüssigkeiten, Ersatzteile und der Räderwechsel kosten extra.' }],
+    jobs: [{ name: 'Winter-Check für Pkw', price: 40, detail: 'Das Nachfüllen von Flüssigkeiten, Ersatzteile und der Räderwechsel kosten extra.' }],
   },
   {
     id: 'fahrwerk',
@@ -224,7 +224,7 @@ export const services: Service[] = [
     title: 'Achsvermessung',
     summary: 'Steht das Lenkrad bei Geradeausfahrt schief oder nutzen sich die Reifen einseitig ab? Wir vergleichen die Stellung der Räder mit den Sollwerten Ihres Fahrzeugs.',
     scope: ['Reifen und Fahrwerk vor der Messung prüfen', 'Achsgeometrie messen und Abweichungen erklären', 'Spur bei Bedarf und nach Rücksprache einstellen'],
-    jobs: [{ name: 'Achsvermessung mit Einstellung', price: 89.95, detail: 'Vorder- und Hinterachse vermessen und bei Bedarf die Spur einstellen. Müssen vorher defekte Teile ersetzt werden, besprechen wir die Kosten mit Ihnen.' }],
+    jobs: [{ name: 'Achsvermessung mit Einstellung', price: 90, detail: 'Vorder- und Hinterachse vermessen und bei Bedarf die Spur einstellen. Müssen vorher defekte Teile ersetzt werden, besprechen wir die Kosten mit Ihnen.' }],
   },
   {
     id: 'lenkung',
@@ -242,7 +242,7 @@ export const services: Service[] = [
     priceLabel: 'Nur Motordiagnose',
     summary: 'Der Motor läuft unruhig, verliert Öl oder braucht plötzlich mehr Kühlmittel? Beschreiben Sie uns, wann das Problem auftritt. Das erleichtert die Fehlersuche.',
     scope: ['Fehlerspeicher und Messwerte auswerten', 'Motor auf Öl- und Kühlmittelverlust untersuchen', 'Zündanlage prüfen und bei Bedarf Zündkerzen wechseln', 'Je nach Befund Steuerkette oder Zylinderkopfdichtung erneuern'],
-    jobs: [{ name: 'Motordiagnose', price: 49, detail: 'Wir lesen die Fehlercodes aus und prüfen die Messwerte. Was die Reparatur kostet, hängt vom Befund ab. Für Teile und Einbau erhalten Sie ein separates Angebot.' }],
+    jobs: [{ name: 'Motordiagnose', price: 50, detail: 'Wir lesen die Fehlercodes aus und prüfen die Messwerte. Was die Reparatur kostet, hängt vom Befund ab. Für Teile und Einbau erhalten Sie ein separates Angebot.' }],
   },
   {
     id: 'getriebe',
@@ -253,7 +253,7 @@ export const services: Service[] = [
     scope: ['Schaltfunktion prüfen und nach Ölverlust suchen', 'Getriebeöl bei Automatikgetrieben nach Herstellervorgabe wechseln', 'Bei größeren Schäden einen Austausch mit Ihnen besprechen'],
     jobs: [
       { name: 'Getriebe prüfen', unit: 'Erstprüfung, 30 Minuten', price: 40, detail: 'Schaltfunktion, Geräusche und Dichtheit an einem Pkw prüfen. Ölwechsel und Reparatur werden separat berechnet.' },
-      { id: 'oel', name: 'Automatikgetriebeöl wechseln', unit: 'ohne Spülung', price: 349, detail: 'Ölwechsel am Automatikgetriebe ohne Spülung. Ölmenge und Filter hängen vom Getriebetyp ab. Bitte nennen Sie uns Modell, Motor und Getriebeart.' },
+      { id: 'oel', name: 'Automatikgetriebeöl wechseln', unit: 'ohne Spülung', price: 350, detail: 'Ölwechsel am Automatikgetriebe ohne Spülung. Ölmenge und Filter hängen vom Getriebetyp ab. Bitte nennen Sie uns Modell, Motor und Getriebeart.' },
     ],
   },
   {

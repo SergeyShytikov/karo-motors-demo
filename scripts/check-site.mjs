@@ -40,7 +40,7 @@ function check(name) {
 
 const inventory = check('5 основных страниц и 23 страницы из services');
 const copy = check('Текст, title, description и варианты формы');
-const meta = check('title, description, JSON-LD и скрытая дата отзывов');
+const meta = check('title, description, JSON-LD и пометка отзывов Google');
 const partners = check('Партнёры и логотипы');
 const external = check('Отсутствие внешних ресурсов при загрузке');
 const local = check('Локальные файлы и якоря');
@@ -134,7 +134,7 @@ const hasClass = (node, name) => node.attr.class?.split(/\s+/).includes(name);
 
 function container(node) {
   if (['header', 'main', 'footer', 'address', 'dl', 'nav'].includes(node.tag)) return node.tag;
-  for (const name of ['topbar', 'about__owner', 'reviews__card', 'reviews-compact__card']) {
+  for (const name of ['topbar', 'about__owner', 'reviews__card', 'reviews__note', 'reviews-compact__link']) {
     if (hasClass(node, name)) return '.' + name;
   }
   if (node.tag === 'a') {
@@ -259,13 +259,24 @@ function checkMeta(file, page) {
   if (descriptions.length !== 1 || !clean(descriptions[0].attr.content ?? '')) {
     meta.fail(file, 'ожидался ровно один непустой meta description, найдено ' + descriptions.length);
   }
-  // The review check date is an internal record and must not reach visitors.
-  const hidden = workshop.reviews.checkedDate;
-  const body = page.bodyNode;
-  const names = body ? page.visible.filter(n => n.start >= body.start && n.end <= body.end)
-    .flatMap(n => [n.attr['aria-label'], n.attr.alt, n.attr.title]).filter(Boolean) : [];
-  if (page.body.includes(hidden) || names.some(value => value.includes(hidden))) {
-    meta.fail(file, 'дата проверки отзывов видна на странице', hidden);
+  if (file === home) {
+    const stand = 'Stand ' + workshop.reviews.checkedMonth;
+    const note = page.visible.find(n => hasClass(n, 'reviews__note'));
+    if (!note || !note.text.includes(stand) || !note.text.includes('Keine Prüfung, ob die Bewertungen von Werkstattkunden stammen.')) {
+      meta.fail(file, 'под карточкой отзывов нет даты сверки или пометки о непроверке', note ? clean(note.text) : '(нет .reviews__note)');
+    }
+  }
+  if (file === contact) {
+    const section = page.visible.find(n => n.tag === 'section' && n.attr.id === 'bewertungen');
+    if (!section) {
+      meta.fail(file, 'нет блока #bewertungen');
+    } else {
+      const hasLink = page.visible.some(n => n.tag === 'a' && n.attr.href === workshop.reviews.url && ancestor(n, p => p === section));
+      if (!hasLink) meta.fail(file, 'в #bewertungen нет ссылки на отзывы Google Maps');
+      if (section.text.includes(workshop.reviews.rating) || section.text.includes(String(workshop.reviews.count))) {
+        meta.fail(file, 'на странице контактов дублируется ручной рейтинг', clean(section.text));
+      }
+    }
   }
 }
 

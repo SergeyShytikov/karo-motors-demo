@@ -21,7 +21,8 @@ const contact = 'kontakt/index.html';
 const imprint = 'impressum/index.html';
 const privacy = 'datenschutz/index.html';
 const partnerPages = [home, 'leistungen/index.html', contact];
-const servicePages = new Set(services.map(service => 'leistungen/' + service.id + '/index.html'));
+const serviceByFile = new Map(services.map(service => ['leistungen/' + service.id + '/index.html', service]));
+const servicePages = new Set(serviceByFile.keys());
 const expected = new Set([...partnerPages, imprint, privacy, ...servicePages]);
 const files = new Set();
 const pages = new Map();
@@ -138,7 +139,7 @@ function container(node) {
     if (hasClass(node, name)) return '.' + name;
   }
   if (node.tag === 'a') {
-    for (const name of ['board__list', 'directory__list']) {
+    for (const name of ['board__list', 'directory__list', 'service-more__list']) {
       if (ancestor(node, p => hasClass(p, name))) return '.' + name + ' a';
     }
   }
@@ -388,6 +389,28 @@ function localTarget(file, src) {
     return files.has(target) ? target : undefined;
   } catch {
     // checkLink reports malformed URLs.
+  }
+}
+
+function checkServiceMore(file, page) {
+  const service = serviceByFile.get(file);
+  if (!service) return;
+  const expectedRelated = services.filter(candidate => candidate.group === service.group && candidate.id !== service.id);
+  const nav = page.visible.find(n => n.tag === 'nav' && hasClass(n, 'service-more'));
+  if (!nav) {
+    local.fail(file, 'нет блока навигации .service-more');
+    return;
+  }
+  const hasCatalogLink = page.visible.some(n => n.tag === 'a' && ancestor(n, p => p === nav)
+    && !ancestor(n, p => hasClass(p, 'service-more__list'))
+    && localTarget(file, n.attr.href ?? '') === 'leistungen/index.html');
+  if (!hasCatalogLink) local.fail(file, 'в .service-more нет ссылки на каталог /leistungen/');
+  const list = page.visible.find(n => n.tag === 'ul' && hasClass(n, 'service-more__list') && ancestor(n, p => p === nav));
+  const links = list ? page.visible.filter(n => n.tag === 'a' && ancestor(n, p => p === list)) : [];
+  const actual = links.map(a => localTarget(file, a.attr.href ?? '') + ':' + clean(a.text));
+  const expectedEntries = expectedRelated.map(other => 'leistungen/' + other.id + '/index.html:' + other.title);
+  if (actual.length !== expectedEntries.length || actual.some((entry, i) => entry !== expectedEntries[i])) {
+    local.fail(file, 'неверный список соседних услуг в .service-more', actual.join(', ') || '(пусто)');
   }
 }
 
@@ -656,6 +679,7 @@ async function run() {
     checkText(file, page);
     checkMeta(file, page);
     checkLinks(file, page);
+    if (servicePages.has(file)) checkServiceMore(file, page);
     if (partnerPages.includes(file)) checkPartners(file, page);
   }
   if (pages.has(home)) checkSchema(pages.get(home));

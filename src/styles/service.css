@@ -2,7 +2,7 @@
 .service__back .icon { rotate: 180deg; }
 .service__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(2.5rem, 6vw, 6rem); row-gap: 2rem; align-items: start; margin-block: 1.75rem 3rem; }
 .service h1 { display: flex; align-items: center; gap: 1.2rem; font-size: clamp(2.5rem, 4.3vw, 4rem); line-height: 1; hyphens: auto; overflow-wrap: anywhere; }
-.service-icon { flex: none; width: 1.2em; height: 1.2em; }
+.service h1 .service-icon { flex: none; width: 1.2em; height: 1.2em; }
 .service__intro p { margin-top: 1.35rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.5; }
 .service h2 { font-size: clamp(1.55rem, 2.25vw, 2rem); }
 .service__scope ul { margin-top: 1rem; display: grid; gap: .6rem; list-style: disc; padding-left: 1.2rem; }
@@ -23,12 +23,31 @@
 .job__body p { font-size: 1rem; }
 .job__body a { margin-top: .25rem; }
 .service__contact { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.service-more { margin-top: 2.5rem; padding-top: 1.75rem; background: linear-gradient(90deg, var(--brand) 3rem, var(--line) 3rem) top / 100% 2px no-repeat; }
+.service-more__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; margin-bottom: .85rem; }
+.service .service-more h2 { font-size: clamp(1.35rem, 1.9vw, 1.65rem); }
+.service-more__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.4rem, 3.2vw, 3rem); }
+.service-more__list li { border-top: 1px solid var(--line); }
+.service-more__list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .8rem; min-height: 3.5rem; padding: .75rem .35rem; text-decoration: none; transition: background-color .18s ease; }
+.service-more__list a:hover { background: var(--brand-tint); }
+.service-more__list a:focus-visible { outline-offset: -2px; }
+.service-more .service-icon { flex: none; width: 2rem; height: 2rem; }
+.service-more .service-name { font: 700 1.22rem/1.15 var(--display); overflow-wrap: anywhere; hyphens: auto; }
+.service-more__list .icon { width: 1rem; height: 1rem; color: var(--brand-text); transition: translate .18s ease; }
+.service-more__list a:hover .icon { translate: 3px 0; }
 @media (max-width: 55rem) {
   .service { max-width: 42rem; padding-top: .7rem; }
   .service__grid { grid-template-columns: minmax(0, 1fr); margin-block: 1rem 2rem; gap: 1.75rem; }
   .service__rates { grid-area: auto; }
   .service h1 { gap: .75rem; font-size: clamp(1.9rem, 7.7vw, 3rem); }
   .service__intro p { margin-top: 1rem; }
+  .service-more__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .service-more { margin-top: 2rem; padding-top: 1.5rem; }
+  .service-more__list { grid-template-columns: minmax(0, 1fr); }
+  .service-more .service-icon { width: 1.75rem; height: 1.75rem; }
+  .service-more .service-name { font-size: 1.15rem; }
 }
 @media (max-width: 30rem) {
   .service__rates { padding: 1.25rem 1rem .5rem; }
@@ -36,7 +55,7 @@
   .job summary > span:first-child { font-size: 1.2rem; }
 }
 @media print {
-  .service__back, .job .icon, .job__body a, .service__contact { display: none; }
+  .service__back, .job .icon, .job__body a, .service__contact, .service-more { display: none; }
   .job::details-content { content-visibility: visible; }
   .job { break-inside: avoid; }
 }

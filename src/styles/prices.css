@@ -11,6 +11,8 @@
 .service-name { font: 700 clamp(1.25rem, 1.6vw, 1.55rem)/1.12 var(--display); overflow-wrap: anywhere; }
 .job-label { color: var(--muted); line-height: 1.25; font-size: .96rem; }
 .board__list a:hover, .directory__list a:hover { background: var(--brand-tint); }
+.board__note { padding: .8rem clamp(.8rem, 1.35vw, 1.35rem) 1rem; border-top: 1px solid var(--line); }
+.directory__note { margin-top: 1.5rem; }
 .board__list a:focus-visible, .directory__list a:focus-visible { outline-offset: -2px; }
 
 .directory { padding-block: clamp(3rem, 5vw, 5rem); }

@@ -11,11 +11,12 @@ const amount = price?.toLocaleString('de-DE', {
 {price === null ? (
   <span class="by-request">Auf Anfrage</span>
 ) : (
-  <strong class="example-price"><span>ab</span> {amount}&nbsp;€</strong>
+  <strong class="example-price"><span>ab</span> {amount}&nbsp;€<sup>*</sup></strong>
 )}
 <style>
   strong { white-space: nowrap; font: 700 1.65rem/1.1 var(--display); font-variant-numeric: tabular-nums; color: var(--brand-text); }
   strong span { font-size: .68em; }
+  strong sup { font-size: .55em; line-height: 0; vertical-align: .75em; margin-left: .05em; }
   @media (max-width: 24rem) {
     strong { font-size: 1.4rem; }
   }

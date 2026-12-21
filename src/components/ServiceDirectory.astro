@@ -3,6 +3,7 @@ import { featured, further, serviceGroups, services, serviceUrl } from '../data/
 import Icon from './Icon.astro';
 import ServiceIcon from './ServiceIcon.astro';
 import ExamplePrice from './ExamplePrice.astro';
+import PriceNote from './PriceNote.astro';
 import '../styles/prices.css';
 
 interface Props {
@@ -26,7 +27,8 @@ const groups = home
           </a>{' '}
         </li>
       ))}
-    </ul>
+    </ul>{' '}
+    <PriceNote class="board__note" />
   </section>
 )}{' '}
 <section class:list={['directory', 'wrap', { 'directory--catalog': !home }]} aria-labelledby="directory-title">
@@ -55,4 +57,5 @@ const groups = home
       ))}
     </ul>
   ))}
+  {!home && <PriceNote class="directory__note" />}
 </section>

@@ -1,0 +1,8 @@
+---
+// Explains the asterisk next to every "ab" price. Shown once under each block of prices.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+<p class:list={['price-note', className]}>* Alle Preise inkl. MwSt. „ab“ ist der Mindestpreis. Den Endpreis für Ihr Fahrzeug nennen wir Ihnen vor Arbeitsbeginn. Preisstand 12/2026.</p>

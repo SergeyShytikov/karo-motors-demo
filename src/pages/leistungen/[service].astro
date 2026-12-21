@@ -5,6 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import ServiceIcon from '../../components/ServiceIcon.astro';
 import ExamplePrice from '../../components/ExamplePrice.astro';
+import PriceNote from '../../components/PriceNote.astro';
 import '../../styles/service.css';
 
 export function getStaticPaths() {
@@ -45,6 +46,7 @@ const related = services.filter(candidate => candidate.group === service.group &
             </div>{' '}
           </details>
         ))}
+        {hasExamples && <PriceNote class="service__price-note" />}
       </section>{' '}
 
       <section class="service__scope" aria-labelledby="scope-title">

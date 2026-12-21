@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { jobKey, services, workshop } from '../src/data/workshop.ts';
 
-const allowedWords = new Set(['KaRo', 'WhatsApp', 'GoDaddy', 'GmbH', 'HwO']);
+const allowedWords = new Set(['KaRo', 'WhatsApp', 'GoDaddy', 'GmbH', 'HwO', 'MwSt']);
 const forbidden = [
   /Musterpreis/i, /bis 17 Zoll/i, /R134a/i, /\bMANN-FILTER\b/i, /\bBosch\b/i,
   /Services & Preise/i, /Häufige Services/i, /Weitere Services/i, /Website-Demo/i,
@@ -184,7 +184,7 @@ const structural = [
   ...['dt', 'dd', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'address', 'div', 'section', 'header', 'footer', 'nav', 'dl', 'summary', 'td', 'th', 'option']
     .map(tag => ['<' + tag + '>', n => n.tag === tag]),
 ];
-const glueAfter = /^[.,;:!?)\]“”’'…%]/;
+const glueAfter = /^[.,;:!?)\]“”’'…%*]/;
 const glueBefore = /[(\[„‚/]$/;
 
 function checkBoundaries(file, page) {

@@ -25,7 +25,7 @@ export const workshop = {
     count: 279,
     checkedDate: '16.12.2026',
     checkedMonth: '12/2026',
-    url: 'https://www.google.com/maps/place//data=!4m4!3m3!1s0x47a8ff8a1beb2ce1:0xf94f8814878878e2!9m1!1b1?hl=de',
+    url: 'https://www.google.com/maps?cid=17964727060358789346&hl=de',
   },
 };
 

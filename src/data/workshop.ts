@@ -22,8 +22,8 @@ export const workshop = {
   reviews: {
     rating: '4,9',
     stars: 5,
-    count: 279,
-    checkedDate: '16.12.2026',
+    count: 287,
+    checkedDate: '23.12.2026',
     checkedMonth: '12/2026',
     url: 'https://www.google.com/maps?cid=17964727060358789346&hl=de',
   },

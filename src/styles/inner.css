@@ -203,6 +203,20 @@
   background-repeat: no-repeat;
 }
 
+.callback-form__field :is(input, select) {
+  height: 3.1rem;
+}
+
+/* iOS Safari sizes native date fields itself and ignores the column width. */
+.callback-form__field input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.callback-form__field input[type="date"]::-webkit-date-and-time-value {
+  text-align: start;
+}
+
 .callback-form__field textarea {
   resize: vertical;
 }
@@ -266,4 +280,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+}
+
+/* A full date does not fit into half a column on the narrowest phones. */
+@media (max-width: 22rem) {
+  .callback-form__pair--short:has(input[type="date"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

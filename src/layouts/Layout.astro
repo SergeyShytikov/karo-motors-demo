@@ -16,7 +16,7 @@ const { title, description, active, detail } = Astro.props;
 const showTag = active !== 'home';
 const navigation = [
   { id: 'home', text: 'Startseite', url: '/' },
-  { id: 'leistungen', text: 'Leistungen & Preise', url: '/leistungen/' },
+  { id: 'leistungen', text: 'Leistungen', url: '/leistungen/' },
   { id: 'kontakt', text: 'Kontakt & Anfahrt', url: '/kontakt/' },
 ];
 const hoursShort = workshop.hours.filter(entry => entry.short !== 'So').map(entry => `${entry.short} ${entry.time}`);

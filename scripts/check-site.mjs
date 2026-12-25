@@ -11,7 +11,7 @@ import { jobKey, services, workshop } from '../src/data/workshop.ts';
 const allowedWords = new Set(['KaRo', 'WhatsApp', 'GoDaddy', 'GmbH', 'HwO', 'MwSt']);
 const forbidden = [
   /Musterpreis/i, /bis 17 Zoll/i, /R134a/i, /\bMANN-FILTER\b/i, /\bBosch\b/i,
-  /Services & Preise/i, /Häufige Services/i, /Weitere Services/i, /Website-Demo/i,
+  /(?:Services|Leistungen) & Preise/i, /Häufige Services/i, /Weitere Services/i, /Website-Demo/i,
   /Meisterbetrieb/i, /KFZ-/, /Steinschlag reparieren/i,
 ];
 const dist = process.env.CHECK_SITE_DIST
@@ -177,7 +177,6 @@ function scanSpacing(file, label, text, offset = 0, seen = new Set()) {
 const structural = [
   ['.service-name', n => hasClass(n, 'service-name')],
   ['.example-price', n => hasClass(n, 'example-price')],
-  ['.by-request', n => hasClass(n, 'by-request')],
   ['.job__unit', n => hasClass(n, 'job__unit')],
   ['.visually-hidden', n => hasClass(n, 'visually-hidden')],
   ['<br>', n => n.tag === 'br'],
@@ -228,6 +227,10 @@ function checkText(file, page) {
     }
   }
   scan('body', page.body);
+  // Prices belong to the six tiles on the home page and nowhere else.
+  const prices = page.body.match(/€/g)?.length ?? 0;
+  const expectedPrices = file === home ? services.filter(service => service.startPrice).length : 0;
+  if (prices !== expectedPrices) copy.fail(file, 'ожидалось цен: ' + expectedPrices + ', найдено ' + prices);
   let foundRobots = false;
   for (const { tag, attr, text } of page.visible) {
     if (tag === 'title') {

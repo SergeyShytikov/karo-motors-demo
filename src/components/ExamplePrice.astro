@@ -1,18 +1,14 @@
 ---
 interface Props {
-  price: number | null;
+  price: number;
 }
 const { price } = Astro.props;
-const amount = price?.toLocaleString('de-DE', {
+const amount = price.toLocaleString('de-DE', {
   minimumFractionDigits: Number.isInteger(price) ? 0 : 2,
   maximumFractionDigits: 2,
 });
 ---
-{price === null ? (
-  <span class="by-request">Auf Anfrage</span>
-) : (
-  <strong class="example-price"><span>ab</span> {amount}&nbsp;€<sup>*</sup></strong>
-)}
+<strong class="example-price"><span>ab</span> {amount}&nbsp;€<sup>*</sup></strong>
 <style>
   strong { white-space: nowrap; font: 700 1.65rem/1.1 var(--display); font-variant-numeric: tabular-nums; color: var(--brand-text); }
   strong span { font-size: .68em; }
@@ -20,5 +16,4 @@ const amount = price?.toLocaleString('de-DE', {
   @media (max-width: 24rem) {
     strong { font-size: 1.4rem; }
   }
-  .by-request { color: var(--muted); font-weight: 600; font-size: .95rem; }
 </style>

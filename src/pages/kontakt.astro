@@ -99,6 +99,50 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückrufan
                 ))}
               </select>{' '}
             </div>
+            <fieldset class="callback-form__group">
+              <legend>Ihr Fahrzeug <span>(optional)</span></legend>{' '}
+              <div class="callback-form__field">
+                <label for="callback-vehicle">Marke und Modell</label>{' '}
+                <input id="callback-vehicle" name="vehicle" maxlength="60" />{' '}
+              </div>
+              <div class="callback-form__pair callback-form__pair--short">
+                <div class="callback-form__field">
+                  <label for="callback-hsn">HSN <span>(Feld 2.1)</span></label>{' '}
+                  <input id="callback-hsn" name="hsn" inputmode="numeric" autocomplete="off" maxlength="4" />
+                  <p id="callback-hsn-error" class="callback-form__error" hidden></p>{' '}
+                </div>
+                <div class="callback-form__field">
+                  <label for="callback-tsn">TSN <span>(Feld 2.2)</span></label>{' '}
+                  <input id="callback-tsn" name="tsn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="3" />
+                  <p id="callback-tsn-error" class="callback-form__error" hidden></p>{' '}
+                </div>
+              </div>
+              <p class="callback-help">Beide stehen im Fahrzeugschein. Bei Feld 2.2 zählen die ersten 3 Zeichen.</p>{' '}
+              <div class="callback-form__field">
+                <label for="callback-year">Jahr der Erstzulassung</label>{' '}
+                <input id="callback-year" name="year" inputmode="numeric" autocomplete="off" maxlength="4" />
+                <p id="callback-year-error" class="callback-form__error" hidden></p>{' '}
+              </div>
+            </fieldset>
+            <fieldset class="callback-form__group">
+              <legend>Wunschtermin <span>(optional)</span></legend>{' '}
+              <div class="callback-form__pair callback-form__pair--short">
+                <div class="callback-form__field">
+                  <label for="callback-date">Tag</label>{' '}
+                  <input id="callback-date" name="date" type="date" />
+                  <p id="callback-date-error" class="callback-form__error" hidden></p>{' '}
+                </div>
+                <div class="callback-form__field">
+                  <label for="callback-time">Tageszeit</label>{' '}
+                  <select id="callback-time" name="time">
+                    <option value="">Egal</option>{' '}
+                    <option value="vormittags">Vormittags</option>{' '}
+                    <option value="nachmittags">Nachmittags</option>{' '}
+                  </select>{' '}
+                </div>
+              </div>
+              <p class="callback-help">Der Termin gilt erst nach unserer Bestätigung.</p>{' '}
+            </fieldset>
             <div class="callback-form__field">
               <label for="callback-message">Nachricht <span>(optional)</span></label>{' '}
               <textarea id="callback-message" name="message" rows="3" maxlength="400"></textarea>{' '}
@@ -123,6 +167,16 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückrufan
       const phoneField = form.elements.namedItem('tel');
       const serviceField = form.elements.namedItem('service');
       const messageField = form.elements.namedItem('message');
+      const vehicleField = form.elements.namedItem('vehicle');
+      const hsnField = form.elements.namedItem('hsn');
+      const tsnField = form.elements.namedItem('tsn');
+      const yearField = form.elements.namedItem('year');
+      const dateField = form.elements.namedItem('date');
+      const timeField = form.elements.namedItem('time');
+      const hsnError = document.getElementById('callback-hsn-error');
+      const tsnError = document.getElementById('callback-tsn-error');
+      const yearError = document.getElementById('callback-year-error');
+      const dateError = document.getElementById('callback-date-error');
       const nameError = document.getElementById('callback-name-error');
       const phoneError = document.getElementById('callback-tel-error');
       const status = document.getElementById('callback-status');
@@ -147,8 +201,14 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückrufan
         }
       }
 
-      nameField.addEventListener('input', () => showError(nameField, nameError, ''));
-      phoneField.addEventListener('input', () => showError(phoneField, phoneError, ''));
+      const now = new Date();
+      const pad = number => String(number).padStart(2, '0');
+      const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      dateField.min = today;
+
+      for (const [field, error] of [[nameField, nameError], [phoneField, phoneError], [hsnField, hsnError], [tsnField, tsnError], [yearField, yearError], [dateField, dateError]]) {
+        field.addEventListener('input', () => showError(field, error, ''));
+      }
 
       form.addEventListener('submit', event => {
         event.preventDefault();
@@ -167,11 +227,38 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückrufan
           phoneMessage = 'Bitte prüfen Sie Ihre Telefonnummer. Geben Sie auch die Vorwahl an.';
         }
 
-        showError(nameField, nameError, nameMessage);
-        showError(phoneField, phoneError, phoneMessage);
+        const hsn = hsnField.value.trim();
+        const tsn = tsnField.value.trim().toUpperCase();
+        const year = yearField.value.trim();
+        const date = dateField.value;
+        const hsnMessage = !hsn || /^\d{4}$/.test(hsn) ? '' : 'Die HSN hat 4 Ziffern.';
+        const tsnMessage = !tsn || /^[A-Z0-9]{3}$/.test(tsn) ? '' : 'Die TSN hat 3 Zeichen.';
+        const yearMessage = !year || (/^\d{4}$/.test(year) && year >= 1900 && year <= now.getFullYear())
+          ? '' : 'Bitte geben Sie das Jahr mit 4 Ziffern an.';
+        let dateMessage = '';
 
-        if (nameMessage || phoneMessage) {
-          (nameMessage ? nameField : phoneField).focus();
+        // A half-typed date reads as an empty value, only validity reports it.
+        if (dateField.validity?.badInput) {
+          dateMessage = 'Bitte geben Sie das Datum vollständig an.';
+        } else if (date && date < today) {
+          dateMessage = 'Bitte wählen Sie einen Tag ab heute.';
+        } else if (date && new Date(`${date}T12:00`).getDay() === 0) {
+          dateMessage = 'Sonntags geschlossen.';
+        }
+
+        const checks = [
+          [nameField, nameError, nameMessage],
+          [phoneField, phoneError, phoneMessage],
+          [hsnField, hsnError, hsnMessage],
+          [tsnField, tsnError, tsnMessage],
+          [yearField, yearError, yearMessage],
+          [dateField, dateError, dateMessage],
+        ];
+        checks.forEach(([field, error, text]) => showError(field, error, text));
+
+        const invalid = checks.find(([, , text]) => text);
+        if (invalid) {
+          invalid[0].focus();
           return;
         }
 
@@ -180,6 +267,13 @@ const callbackEmailHref = `${emailHref}?subject=${encodeURIComponent('Rückrufan
         const subject = service ? `Rückrufanfrage – ${service}` : 'Rückrufanfrage';
         const body = ['Guten Tag,', '', 'bitte rufen Sie mich zurück.', '', `Name: ${name}`, `Telefon: ${phone}`];
         if (service) body.push(`Leistung: ${service}`);
+
+        const vehicle = vehicleField.value.trim();
+        const appointment = [date.split('-').reverse().join('.'), timeField.value].filter(Boolean).join(', ');
+        const details = [['Fahrzeug', vehicle], ['HSN', hsn], ['TSN', tsn], ['Erstzulassung', year], ['Wunschtermin', appointment]];
+        for (const [label, value] of details) {
+          if (value) body.push(`${label}: ${value}`);
+        }
         if (message) body.push('', message);
 
         const draftQuery = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.join('\r\n'))}`;

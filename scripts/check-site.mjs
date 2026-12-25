@@ -467,6 +467,7 @@ function runCallbackScript(page, source, search, submit) {
     tel: element('callback-tel'),
     service,
     message: element('callback-message'),
+    ...Object.fromEntries(['vehicle', 'hsn', 'tsn', 'year', 'date', 'time'].map(key => [key, element('callback-' + key)])),
   };
   const form = element('callback-form', {
     hidden: true,
@@ -479,6 +480,7 @@ function runCallbackScript(page, source, search, submit) {
     'callback-name-error': element('callback-name-error'),
     'callback-tel-error': element('callback-tel-error'),
     'callback-status': element('callback-status', { hidden: true }),
+    ...Object.fromEntries(['hsn', 'tsn', 'year', 'date'].map(key => ['callback-' + key + '-error', element('callback-' + key + '-error', { hidden: true })])),
   };
   const location = { search, href: 'https://site.invalid/kontakt/' + search };
   const context = vm.createContext({
@@ -491,6 +493,7 @@ function runCallbackScript(page, source, search, submit) {
   if (submit) {
     fields.name.value = 'Max Muster';
     fields.tel.value = '+49 30 1234567';
+    for (const [key, value] of Object.entries(submit.values ?? {})) fields[key].value = value;
     const handler = listeners.get('callback-form:submit');
     if (!handler) throw new Error('нет обработчика submit');
     handler({ preventDefault() {} });
@@ -563,6 +566,20 @@ function checkCallbackScript(page) {
     if (expectedName ? leistung.join() !== 'Leistung: ' + expectedName : leistung.length) {
       callbacks.fail(contact, 'строка Leistung в body для ' + label, leistung.join(' | ') || '(нет)');
     }
+  }
+
+  // Vehicle data and the preferred appointment reach the draft, bad input blocks it.
+  const values = { vehicle: 'VW Golf', hsn: '0603', tsn: 'abc', year: '2015', date: '2099-01-05', time: 'vormittags' };
+  const expected = ['Fahrzeug: VW Golf', 'HSN: 0603', 'TSN: ABC', 'Erstzulassung: 2015', 'Wunschtermin: 05.01.2099, vormittags'];
+  try {
+    const lines = parseMailto(runCallbackScript(page, source, '', { values }).href)?.body?.split('\r\n') ?? [];
+    for (const line of expected) if (!lines.includes(line)) callbacks.fail(contact, 'нет строки в письме', line);
+    for (const bad of [{ hsn: '12' }, { tsn: 'A' }, { year: '15' }, { date: '2099-01-04' }, { date: '2000-01-03' }]) {
+      const { href } = runCallbackScript(page, source, '', { values: bad });
+      if (href.startsWith('mailto:')) callbacks.fail(contact, 'форма приняла неверное значение', JSON.stringify(bad));
+    }
+  } catch (error) {
+    callbacks.fail(contact, 'скрипт формы упал на данных о машине', error.message);
   }
 }
 

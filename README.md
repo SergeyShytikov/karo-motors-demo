@@ -16,7 +16,7 @@ npm run check
 
 Danach lässt sich `dist/index.html` direkt im Browser öffnen. `npm run dev` startet den Entwicklungsserver.
 
-`npm run check` prüft die zuletzt gebaute Version in `dist/`. Das Skript prüft auf allen 28 Seiten die Texte, Leerzeichen, lokalen Links, eingebundenen Ressourcen und Robots-Metadaten. Es kontrolliert auch die Partnerlogos, ausgewählte Angaben in Impressum und Datenschutz sowie die Zuordnung der 34 Rückruflinks zu den Arbeiten. Bei einem Fehler endet die Prüfung mit Exit-Code 1.
+`npm run check` prüft die zuletzt gebaute Version in `dist/`. Das Skript prüft auf allen 28 Seiten die Texte, Leerzeichen, lokalen Links, eingebundenen Ressourcen und Robots-Metadaten. Es kontrolliert auch die Partnerlogos, ausgewählte Angaben in Impressum und Datenschutz sowie die Zuordnung der 33 Rückruflinks zu den Arbeiten. Bei einem Fehler endet die Prüfung mit Exit-Code 1.
 
 Für GitHub Pages verwendet die Website Verzeichnis-URLs. So lässt sich diese Variante lokal prüfen:
 
@@ -60,5 +60,5 @@ Das [Google-Maps-Symbol](https://www.gstatic.com/images/branding/product/2x/maps
 Auf der Startseite, im Katalog und auf der Kontaktseite stehen unter „Unsere Partner“ drei lokal gespeicherte Logos.
 
 - Das [Logo](https://karo-motors.com/wp-content/uploads/2023/11/logo1-1.webp) stammt von der früheren Website der Werkstatt und führt zur Prüfstelle [Ingenieurbüro Kungel](https://www.ibkungel.de/).
-- Das [GTÜ-Logo](https://www.gtue.de/fm/871/gtue-logo_rot-grau.png) führt zur HU/AU vor Ort.
+- Das [Zeichen „GTÜ-Prüfstützpunkt“](https://www.kurth-autokrane.de/wp-content/uploads/2020/08/gtue-logo-plakette_pruefstuetzpunkt_RGB.png) wurde am 25.12.2026 von einer fremden Website heruntergeladen, auf 720 px Breite verkleinert und führt zur HU/AU vor Ort.
 - Das [Logo von Castrol Service](https://karo-motors.com/wp-content/uploads/2023/08/castrol.webp) stammt von der früheren Website der Werkstatt und führt zum Ölwechsel.

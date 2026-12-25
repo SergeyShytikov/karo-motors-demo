@@ -12,14 +12,14 @@ const partners = [
     height: 117,
   },
   {
-    name: 'GTÜ',
-    label: 'HU/AU vor Ort',
+    name: 'GTÜ-Prüfstützpunkt',
+    label: 'HU/AU durch Prüfingenieure der GTÜ',
     href: serviceUrl('hu-au'),
     external: false,
-    file: 'gtue-logo.png',
-    width: 380,
-    height: 180,
-    compact: true,
+    file: 'gtue-pruefstuetzpunkt.png',
+    width: 720,
+    height: 285,
+    large: true,
   },
   {
     name: 'Castrol Service',
@@ -43,7 +43,7 @@ const partners = [
             rel={partner.external ? 'noreferrer' : undefined}
             aria-label={`${partner.name} – ${partner.label}`}
           >
-            <span class:list={['brand-mark', { 'brand-mark--compact': partner.compact }]}>
+            <span class:list={['brand-mark', { 'brand-mark--large': partner.large }]}>
               <img
                 src={`/media/${partner.file}`}
                 alt={partner.name}
@@ -67,11 +67,14 @@ const partners = [
   a:hover { background: var(--mist); }
   .brand-mark { display: flex; align-items: center; justify-content: center; height: 3.75rem; }
   img { width: auto; height: auto; max-height: 100%; max-width: min(12.5rem, 100%); mix-blend-mode: multiply; }
-  .brand-mark--compact img { max-height: 85%; }
+  .brand-mark--large { height: 5.25rem; }
+  .brand-mark--large img { max-width: min(13.5rem, 100%); }
   @media (max-width: 600px) {
     ul { gap: .75rem 1.25rem; }
     a { padding: .5rem .65rem; }
     .brand-mark { height: 2.75rem; }
+    .brand-mark--large { height: 4.75rem; }
     img { max-width: min(clamp(7.75rem, 38vw, 10rem), 100%); }
+    .brand-mark--large img { max-width: min(12rem, 100%); }
   }
 </style>

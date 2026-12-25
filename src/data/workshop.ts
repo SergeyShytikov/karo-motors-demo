@@ -182,7 +182,7 @@ export const services: Service[] = [
     priceLabel: 'Licht- & Batterie-Check',
     summary: 'Dreht der Anlasser nur langsam? Wir prüfen, ob die 12-Volt-Batterie noch genug Leistung für den Start hat, auch bei Kälte.',
     scope: ['Ladezustand und Startleistung testen', 'Anschlüsse auf festen Sitz und Korrosion prüfen', 'Bei Bedarf mit Ihnen eine passende Ersatzbatterie auswählen'],
-    jobs: [{ name: 'Licht und Batterie prüfen', price: 12, detail: 'Wir testen die 12-Volt-Starterbatterie, die Lichtmaschine und die Außenbeleuchtung. Eine neue Batterie und der Einbau kosten extra.' }],
+    jobs: [{ name: 'Licht und Batterie prüfen', price: 35, detail: 'Wir testen die 12-Volt-Starterbatterie, die Lichtmaschine und die Außenbeleuchtung. Eine neue Batterie und der Einbau kosten extra.' }],
   },
   {
     id: 'beleuchtung',
@@ -191,7 +191,7 @@ export const services: Service[] = [
     priceLabel: 'Licht- & Batterie-Check',
     summary: 'Ein Scheinwerfer ist ausgefallen oder das Bremslicht bleibt dunkel? Wir prüfen die betroffene Leuchte und ihre Stromversorgung.',
     scope: ['Abblendlicht, Fernlicht und Blinker prüfen', 'Rückleuchten und Bremslicht kontrollieren', 'Defekte Leuchtmittel je nach Bauart wechseln'],
-    jobs: [{ name: 'Licht und Batterie prüfen', price: 12, detail: 'Der gemeinsame Check umfasst Außenbeleuchtung, Starterbatterie und Lichtmaschine. Leuchtmittel und Einbau kosten extra.' }],
+    jobs: [{ name: 'Licht und Batterie prüfen', price: 35, detail: 'Der gemeinsame Check umfasst Außenbeleuchtung, Starterbatterie und Lichtmaschine. Leuchtmittel und Einbau kosten extra.' }],
   },
   {
     id: 'winter-check',
@@ -214,9 +214,9 @@ export const services: Service[] = [
     id: 'federn',
     group: 'fahrwerk',
     title: 'Fahrwerksfedern',
-    summary: 'Steht eine Seite des Autos tiefer als die andere? Eine gebrochene Feder ist oft erst auf der Hebebühne zu erkennen.',
-    scope: ['Federn und Federsitze auf Bruch und Korrosion prüfen', 'Zustand der gegenüberliegenden Feder beurteilen', 'Wechsel an der betroffenen Achse mit Ihnen abstimmen'],
-    jobs: [{ name: 'Federn hinten wechseln', unit: 'beide Federn inkl. Einbau', price: 300, detail: 'Zwei Federn an der Hinterachse eines Pkw, inklusive Einbau. Eine anschließende Achsvermessung wird separat berechnet.' }],
+    summary: 'Steht Ihr Auto schief oder auf einer Seite tiefer als sonst? Wir prüfen die Federn vorn und hinten und wechseln defekte Federn bei Bedarf achsweise.',
+    scope: ['Federn und Federsitze vorn und hinten auf Bruch und Korrosion prüfen', 'Bei Bedarf beide Federn einer Achse wechseln', 'Den Wechsel vorher mit Ihnen abstimmen'],
+    jobs: [{ name: 'Federn wechseln', unit: 'eine Achse (vorn oder hinten), inkl. Einbau', price: 300, detail: 'Zwei Federn an der Vorder- oder Hinterachse eines Pkw, inklusive Einbau. Eine anschließende Achsvermessung wird separat berechnet.' }],
   },
   {
     id: 'achsvermessung',
@@ -268,15 +268,16 @@ export const services: Service[] = [
   {
     id: 'zahnriemen',
     group: 'antrieb',
-    title: 'Zahnriemen',
+    title: 'Zahnriemen & Steuerkette',
     priceLabel: 'Nur Arbeitslohn, Teile extra',
-    summary: 'Wann der Zahnriemen fällig ist, hängt von Motor, Alter und Laufleistung ab. Wir gleichen diese Angaben mit dem Wartungsplan ab.',
+    summary: 'Den Zahnriemen wechseln wir nach Wartungsplan. Rasselt die Steuerkette oder meldet der Motor einen Fehler, prüfen wir sie und wechseln sie bei Bedarf.',
     scope: [
-      'Wechselintervall laut Wartungsplan prüfen',
+      'Wechselintervall des Zahnriemens laut Wartungsplan prüfen',
       'Zahnriemen, Spann- und Umlenkrollen sowie die Wasserpumpe in der Regel gemeinsam wechseln',
+      'Steuerkette, Kettenspanner und Führungsschienen prüfen und bei Bedarf wechseln',
       'Passende Teile für Ihren Motor auswählen und die Teilekosten vorab nennen',
     ],
-    jobs: [{ name: 'Zahnriemen wechseln', unit: 'Arbeitslohn, Teile extra', price: 600, detail: 'Arbeitslohn für den Wechsel. Zahnriemen, Rollen und Wasserpumpe tauschen wir in der Regel zusammen. Die Ersatzteile berechnen wir separat nach Fahrzeugmodell. Für ein Angebot nennen Sie uns bitte die Motorvariante und den Kilometerstand.' }],
+    jobs: [{ name: 'Zahnriemen oder Steuerkette wechseln', unit: 'Arbeitslohn, Teile extra', price: 600, detail: 'Arbeitslohn für den Wechsel. Beim Zahnriemen tauschen wir Rollen und Wasserpumpe in der Regel mit, bei der Steuerkette Spanner und Führungsschienen. Die Ersatzteile berechnen wir separat nach Fahrzeugmodell. Für ein Angebot nennen Sie uns bitte die Motorvariante und den Kilometerstand.' }],
   },
   {
     id: 'wasserpumpe',
@@ -300,12 +301,10 @@ export const services: Service[] = [
     id: 'scheibenwechsel',
     group: 'karosserie',
     title: 'Autoglas',
-    summary: 'Bei einem Steinschlag entscheiden Lage, Größe und Tiefe des Schadens, ob sich die Frontscheibe reparieren lässt oder ausgetauscht werden muss.',
-    scope: ['Schaden begutachten und Reparaturmöglichkeit prüfen', 'Geeignete Steinschläge in der Frontscheibe reparieren', 'Beschädigte Front-, Seiten- oder Heckscheibe bei Bedarf ersetzen', 'Eine vorgeschriebene Kalibrierung der Frontkamera vorab mit Ihnen abstimmen'],
-    jobs: [
-      { name: 'Steinschlag reparieren', price: 100, detail: 'Ein reparabler Steinschlag in der Frontscheibe außerhalb des Sichtfelds des Fahrers. Wir prüfen die Stelle vorab.' },
-      { id: 'tausch', name: 'Scheibe tauschen', price: null, detail: 'Scheibentyp, Heizung, Sensoren und Kameras bestimmen den Aufwand. Bitte nennen Sie uns das Fahrzeug und die betroffene Scheibe.' },
-    ],
+    summary: 'Scheibe gerissen oder beschädigt? Wir tauschen Front-, Seiten- und Heckscheiben aus, auch bei Versicherungsschäden. Steinschläge und Risse reparieren wir nicht.',
+    scope: ['Front-, Seiten- oder Heckscheibe ausbauen und ersetzen', 'Eine vorgeschriebene Kalibrierung der Frontkamera vorab mit Ihnen abstimmen', 'Auf Wunsch einen Kostenvoranschlag für Ihre Versicherung erstellen'],
+    note: 'Die Rechnung geht an Sie. Ob und in welcher Höhe Ihre Versicherung die Kosten übernimmt, regelt Ihr Versicherungsvertrag.',
+    jobs: [{ id: 'tausch', name: 'Autoscheibe tauschen', price: null, detail: 'Scheibentyp, Heizung, Sensoren und Kameras bestimmen den Aufwand. Bitte nennen Sie uns das Fahrzeug und die betroffene Scheibe.' }],
   },
   {
     id: 'smart-repair',

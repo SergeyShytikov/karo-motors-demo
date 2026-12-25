@@ -12,7 +12,7 @@ const allowedWords = new Set(['KaRo', 'WhatsApp', 'GoDaddy', 'GmbH', 'HwO', 'MwS
 const forbidden = [
   /Musterpreis/i, /bis 17 Zoll/i, /R134a/i, /\bMANN-FILTER\b/i, /\bBosch\b/i,
   /Services & Preise/i, /Häufige Services/i, /Weitere Services/i, /Website-Demo/i,
-  /Meisterbetrieb/i, /KFZ-/,
+  /Meisterbetrieb/i, /KFZ-/, /Steinschlag reparieren/i,
 ];
 const dist = process.env.CHECK_SITE_DIST
   ? path.resolve(process.env.CHECK_SITE_DIST) + path.sep
@@ -47,7 +47,7 @@ const partners = check('Партнёры и логотипы');
 const external = check('Отсутствие внешних ресурсов при загрузке');
 const local = check('Локальные файлы и якоря');
 const spacing = check('Пробелы в textContent и на границах элементов');
-const callbacks = check('34 ссылки на обратный звонок и выбор услуги');
+const callbacks = check('33 ссылки на обратный звонок и выбор услуги');
 const legal = check('Impressum и Datenschutz');
 const robots = check('noindex, nofollow и robots.txt');
 
@@ -431,7 +431,7 @@ function checkPartners(file, page) {
   const wrapsLogo = kungel.some(a => nodes.some(n => n.tag === 'img' && ancestor(n, p => p === a)
     && /^media\/kungel-logo\.\w+$/i.test(localTarget(file, n.attr.src ?? '') ?? '')));
   if (kungel.length && !wrapsLogo) partners.fail(file, 'ссылка на ibkungel.de не оборачивает kungel-logo.*');
-  for (const logo of ['gtue-logo.png', 'castrol-service.webp', 'kungel-logo.*']) {
+  for (const logo of ['gtue-pruefstuetzpunkt.png', 'castrol-service.webp', 'kungel-logo.*']) {
     const found = logo === 'kungel-logo.*'
       ? [...images].some(src => /^media\/kungel-logo\.\w+$/i.test(src))
       : images.has('media/' + logo);
@@ -567,7 +567,7 @@ function checkCallbackScript(page) {
 }
 
 function checkCallbacks(page) {
-  if (callbackLinks.length !== 34) callbacks.fail('leistungen/', 'ожидалось 34 ссылки, найдено ' + callbackLinks.length);
+  if (callbackLinks.length !== 33) callbacks.fail('leistungen/', 'ожидалось 33 ссылки, найдено ' + callbackLinks.length);
   const select = page.visible.find(n => n.tag === 'select' && n.attr.id === 'callback-service');
   if (!select) callbacks.fail(contact, 'нет select#callback-service');
   const options = new Map();
